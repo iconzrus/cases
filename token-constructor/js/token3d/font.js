@@ -4,7 +4,7 @@
 import * as opentype from 'opentype.js';
 
 const FONT_URLS = [
-  'https://cdn.jsdelivr.net/npm/@expo-google-fonts/russo-one@0.2.3/RussoOne_400Regular.ttf',
+  new URL('../../vendor/fonts/RussoOne-Regular.ttf', import.meta.url).href,
   'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/russoone/RussoOne-Regular.ttf',
 ];
 

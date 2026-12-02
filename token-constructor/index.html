@@ -8,9 +8,9 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "opentype.js": "https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.min.js"
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "opentype.js": "./vendor/opentype.module.min.js"
   }
 }
 </script>
@@ -149,6 +149,14 @@
 </main>
 
 <div id="toast" class="toast hidden"></div>
-<script type="module" src="js/main.js?v=3d1"></script>
+<script>
+  setTimeout(function () {
+    var b = document.getElementById('load3d');
+    if (b && b.offsetParent !== null && /Загрузка/.test(b.textContent)) {
+      b.textContent = '3D не загрузился. Обновите страницу (Ctrl+F5) или откройте сайт в свежем Chrome.';
+    }
+  }, 12000);
+</script>
+<script type="module" src="js/main.js?v=3d2"></script>
 </body>
 </html>
