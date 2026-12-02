@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор жетонов</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Конструктор жетонов</h1>
+  <p class="subtitle">Выберите заготовку и рисунок, результат сразу справа</p>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="tokens">Жетоны</button>
+    <button class="tab" data-tab="sport">Спорт: фото с собой</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-tokens" class="tab-page">
+    <div class="columns">
+      <div class="col">
+        <h2>1. Заготовка</h2>
+        <div class="blank-list" id="blankList"></div>
+      </div>
+      <div class="col">
+        <h2>2. Рисунок</h2>
+        <div class="chips" id="designChips"></div>
+        <div class="design-grid" id="designGrid"></div>
+      </div>
+      <div class="col">
+        <h2>3. Результат</h2>
+        <div class="preview-wrap anim" id="previewWrap">
+          <div class="swing" id="swingWrap">
+            <canvas id="bgCanvas" class="layer"></canvas>
+            <canvas id="tokenCanvas" class="layer"></canvas>
+            <canvas id="glintCanvas" class="layer"></canvas>
+          </div>
+        </div>
+        <div class="result-info" id="resultInfo"></div>
+        <label class="field">Размер рисунка
+          <input type="range" id="sizeRange" min="50" max="90" value="70">
+        </label>
+        <label class="field">Металл
+          <select id="metalSelect">
+            <option value="steel">Сталь</option>
+            <option value="brass">Латунь</option>
+            <option value="black">Чёрный</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="animToggle" checked> Анимация</label>
+        <button class="primary" id="orderBtn">Хочу такой</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-sport" class="tab-page hidden">
+    <div class="sport-layout">
+      <div class="col">
+        <h2>Шаблон</h2>
+        <div class="template-list" id="templateList"></div>
+      </div>
+      <div class="col">
+        <h2>Ваше фото</h2>
+        <input type="file" id="photoInput" accept="image/*" class="visually-hidden">
+        <button class="primary" id="uploadBtn">Загрузить фото</button>
+        <label class="field">Имя на карточке
+          <input type="text" id="cardName" maxlength="14" placeholder="ИМЯ">
+        </label>
+        <label class="field">Позиция
+          <select id="positionSelect">
+            <option>НАП</option>
+            <option>ПЗ</option>
+            <option>ЗАЩ</option>
+            <option>ВР</option>
+          </select>
+        </label>
+        <label class="field">Стиль
+          <select id="styleSelect">
+            <option value="gold">Золото</option>
+            <option value="night">Ночь</option>
+          </select>
+        </label>
+        <p class="note">Фото не загружается на сервер, обработка в браузере</p>
+      </div>
+      <div class="col">
+        <h2>Результат</h2>
+        <div class="preview-wrap sport" id="sportWrap">
+          <canvas id="sportCanvas" class="layer" width="640" height="900"></canvas>
+        </div>
+        <button class="primary" id="downloadBtn">Скачать картинку</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
