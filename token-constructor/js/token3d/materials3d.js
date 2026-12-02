@@ -8,36 +8,34 @@ export function brushedTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const x = c.getContext('2d');
-  x.fillStyle = '#b4b4b4';
+  x.fillStyle = '#b8b8b8';
   x.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 1100; i++) {
-    const y = Math.random() * 512;
-    const x0 = Math.random() * 512;
-    const len = 60 + Math.random() * 240;
-    const l = (120 + Math.random() * 130) | 0;
-    x.strokeStyle = `rgba(${l},${l},${l},0.32)`;
-    x.lineWidth = 1 + Math.random() * 1.8;
-    x.beginPath();
-    x.moveTo(x0 - len / 2, y);
-    x.lineTo(x0 + len / 2, y);
-    x.stroke();
+  // Бесшовность: каждый штрих рисуется ещё и с копиями, сдвинутыми на размер
+  // тайла по X и Y, — края тайла совпадают, шва при RepeatWrapping нет.
+  const S = 512;
+  const streak = (x0, y, len, w, l, a) => {
+    for (const dx of [0, -S, S]) for (const dy of [0, -S, S]) {
+      x.strokeStyle = `rgba(${l},${l},${l},${a})`;
+      x.lineWidth = w;
+      x.beginPath();
+      x.moveTo(x0 - len / 2 + dx, y + dy);
+      x.lineTo(x0 + len / 2 + dx, y + dy);
+      x.stroke();
+    }
+  };
+  // Длинные горизонтальные штрихи.
+  for (let i = 0; i < 1400; i++) {
+    streak(Math.random() * S, Math.random() * S, 60 + Math.random() * 240,
+      0.6 + Math.random() * 1.0, (125 + Math.random() * 125) | 0, 0.3);
   }
   // Короткие тонкие штрихи поверх — мелкое браширование.
-  for (let i = 0; i < 900; i++) {
-    const y = Math.random() * 512;
-    const x0 = Math.random() * 512;
-    const len = 8 + Math.random() * 40;
-    const l = (90 + Math.random() * 160) | 0;
-    x.strokeStyle = `rgba(${l},${l},${l},0.25)`;
-    x.lineWidth = 0.8 + Math.random() * 1.2;
-    x.beginPath();
-    x.moveTo(x0 - len / 2, y);
-    x.lineTo(x0 + len / 2, y);
-    x.stroke();
+  for (let i = 0; i < 1100; i++) {
+    streak(Math.random() * S, Math.random() * S, 8 + Math.random() * 40,
+      0.5 + Math.random() * 0.7, (100 + Math.random() * 150) | 0, 0.22);
   }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  // UV экструзии — в мм: один тайл ≈ 22 мм, штрихи 1–2 px ≈ 0.05–0.1 мм.
+  // UV экструзии — в мм: один тайл ≈ 22 мм, штрихи ≈ 0.02–0.07 мм.
   t.repeat.set(1 / 22, 1 / 22);
   t.anisotropy = 8;
   return t;
@@ -52,10 +50,13 @@ export function makeMaterials(brushed) {
     ...extra,
   });
   return {
-    steel: phys({ color: 0xb4bac1, roughness: 0.3, anisotropy: 0.55, envMapIntensity: 1.2 }),
+    // Светлая контрастная сталь как в референсе: светлый базовый цвет, низкая
+    // шероховатость и сильная анизотропия дают яркую бегущую полосу блика
+    // на грани при вращении; clearcoat подсвечивает фаски.
+    steel: phys({ color: 0xd2d7dc, roughness: 0.21, anisotropy: 0.8, envMapIntensity: 1.5, clearcoat: 0.2, clearcoatRoughness: 0.25 }),
     black: phys({ color: 0x23262c, roughness: 0.42, anisotropy: 0.4, envMapIntensity: 1.2 }),
     gold: phys({ color: 0xd4af37, roughness: 0.28, anisotropy: 0.45, envMapIntensity: 1.2 }),
-    chain: phys({ color: 0xb9bfc6, roughness: 0.3, envMapIntensity: 1.1 }),
+    chain: phys({ color: 0xc7ccd3, roughness: 0.3, envMapIntensity: 1.1 }),
   };
 }
 
@@ -63,7 +64,7 @@ export function setupRenderer(renderer, scene) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0; // ярче, как в референсе: светлая сталь, белые блики на фасках
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 }
 

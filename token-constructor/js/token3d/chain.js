@@ -1,44 +1,53 @@
-// Цепочка из шариков (InstancedMesh) и студийный фон: свечение за жетоном,
-// тёмный градиент-задник, мягкая тень.
+// Цепочка из шариков (InstancedMesh) и светлая студийная сцена:
+// бесшовный светлый фон-градиент, глянцевый светлый пол, контактная тень.
 import * as THREE from 'three';
-import { radialTexture, glowTexture } from './materials3d.js';
+import { gradientTexture } from './materials3d.js';
 
 export function buildBackdrop(scene) {
-  // Тёмный графит: радиальный градиент, углы уходят в чёрный.
+  // Светло-серый бесшовный фон: вертикальный градиент #f2f4f6 → #c9ced4.
+  // toneMapped = false, чтобы цвет прорези совпадал с фоном попиксельно.
   const backdrop = new THREE.Mesh(
     new THREE.PlaneGeometry(600, 420),
-    new THREE.MeshBasicMaterial({ map: radialTexture([
-      [0, '#272b31'], [0.55, '#16181d'], [1, '#0a0b0e'],
-    ]) }),
+    new THREE.MeshBasicMaterial({
+      map: gradientTexture([[0, '#f6f7f9'], [1, '#e4e8ec']], 8, 512),
+      toneMapped: false,
+    }),
   );
-  backdrop.position.z = -140;
+  backdrop.position.set(0, 210, -140); // нижний край вплотную к полу (y = 0)
   scene.add(backdrop);
 
-  // Панель контрового света за жетоном: чуть больше жетона (28×50 → 40×62),
-  // мягкий спад яркости к краям. Прорези читаются светом, панель не заливает кадр.
-  const glow = new THREE.Mesh(
-    new THREE.PlaneGeometry(46, 68),
-    new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false }),
+  // Глянцевый светлый пол в цвет нижней части фона; полупрозрачный — под ним
+  // видно зеркального «перевёрнутого» двойника жетона (слабое отражение).
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(600, 320),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xdfe3e8, metalness: 0, roughness: 0.16, envMapIntensity: 0.55,
+      transparent: true, opacity: 0.82, depthWrite: false,
+    }),
   );
-  glow.material.color.setScalar(1.6);
-  glow.position.set(0, -1, -28);
-  scene.add(glow);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, 0, 20); // от фона (z = -140) вперёд до z = 180
+  floor.renderOrder = 1; // пол рисуется после отражения, но до контактной тени
+  scene.add(floor);
 
-  // Контактная тень под жетоном: мягкий тёмный эллипс на «полу» задника.
+  // Контактная тень: мягкий тёмный эллипс сразу под жетоном (запечённая).
   const sc = document.createElement('canvas');
-  sc.width = 256; sc.height = 96;
+  sc.width = 256; sc.height = 128;
   const sx = sc.getContext('2d');
-  const g = sx.createRadialGradient(128, 48, 8, 128, 48, 96);
-  g.addColorStop(0, 'rgba(0,0,0,0.5)');
-  g.addColorStop(1, 'rgba(0,0,0,0)');
+  const g = sx.createRadialGradient(128, 64, 6, 128, 64, 110);
+  g.addColorStop(0, 'rgba(30,34,40,0.55)');
+  g.addColorStop(0.5, 'rgba(30,34,40,0.22)');
+  g.addColorStop(1, 'rgba(30,34,40,0)');
   sx.scale(1, 0.5);
   sx.fillStyle = g;
-  sx.fillRect(0, -48, 256, 192);
+  sx.fillRect(0, -64, 256, 256);
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(120, 45),
-    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, opacity: 0.55 }),
+    new THREE.PlaneGeometry(96, 40),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }),
   );
-  shadow.position.set(0, -42, -139);
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.set(0, 0.15, 1);
+  shadow.renderOrder = 2; // тень поверх пола
   scene.add(shadow);
 }
 

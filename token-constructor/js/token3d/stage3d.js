@@ -1,5 +1,6 @@
-// Сцена 3D-конструктора: рендерер, камера, OrbitControls, виды, idle-качание,
-// пинхол-проба пикселей (для тестов) и API window.__token3d.
+// Сцена 3D-конструктора: светлая студия (светлый фон + глянцевый пол),
+// жетон стоит на полу, поворотный стол ≈12 с/оборот, пинхол-проба пикселей
+// (для тестов) и API window.__token3d.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { makeMaterials, setupRenderer, brushedTexture } from './materials3d.js';
@@ -11,14 +12,18 @@ const api = { canvas: null, probe: null, getProbes: null, setAzimuth: null };
 export { api };
 
 const DIST = 124; // жетон 50 мм ≈ 75% высоты кадра (fov 30°)
-const VIEWS = {
+const SPIN_SPEED = (Math.PI * 2) / 12; // поворотный стол: оборот за ≈12 с
+const VIEWS = { // смещения камеры от цели (центра жетона над полом)
   front: [0, 0, DIST], side: [DIST, 0, 0], top: [0, DIST, 0],
   bottom: [0, -DIST, 0], back: [0, 0, -DIST],
 };
 
 let renderer, scene, camera, controls, group, mats, tokenParts = null;
-let baseY = 0; // стартовый разворот жетона (живой режим: ~20°)
-let tween = null, probes = { hole: { x: 0, y: -2.7 }, metal: { x: 0, y: -22.5 } };
+let targetY = 25; // высота центра жетона над полом
+let spin = !still; // стол включён сразу (live-режим); в still — детерминизм для тестов
+let tween = null;
+const clock = new THREE.Clock();
+let probes = { hole: { x: 0, y: -2.7 }, metal: { x: 0, y: -22.5 }, backdrop: { x: 24, y: -2.7 } };
 
 export async function initStage() {
   const canvas = document.getElementById('token3dCanvas');
@@ -26,41 +31,45 @@ export async function initStage() {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x101216);
+  scene.background = new THREE.Color(0xdfe3e8);
   camera = new THREE.PerspectiveCamera(30, 1, 1, 800);
-  camera.position.set(...VIEWS.front);
+  camera.position.set(0, targetY, DIST);
   controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.minDistance = 45;
   controls.maxDistance = 300;
-  controls.autoRotateSpeed = 2;
-  // Студийный свет: ключ сверху-слева, слабый контровой рим, чуть амбиента.
-  const key = new THREE.DirectionalLight(0xffffff, 1.3);
-  key.position.set(-60, 80, 70);
-  const rim = new THREE.DirectionalLight(0xdfe8f2, 0.35);
-  rim.position.set(40, 30, -90);
-  scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.12));
+  controls.target.set(0, targetY, 0);
+  // Светлая студия: большой мягкий ключ сверху-спереди-слева, заполнение справа,
+  // контровой рим сзади; контактная тень запечена, карты теней не нужны.
+  const key = new THREE.DirectionalLight(0xffffff, 1.15);
+  key.position.set(-70, 110, 60);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.4);
+  fill.position.set(90, 30, 50);
+  const rim = new THREE.DirectionalLight(0xeef2f6, 0.55);
+  rim.position.set(20, 50, -100);
+  scene.add(key, fill, rim, new THREE.AmbientLight(0xffffff, 0.3));
   setupRenderer(renderer, scene);
   buildBackdrop(scene);
   mats = makeMaterials(brushedTexture());
   group = new THREE.Group();
-  if (!still) {
-    baseY = 20 * Math.PI / 180; // лёгкий стартовый ракурс
-    group.rotation.y = baseY;
-  }
   scene.add(group);
+  if (!still) controls.addEventListener('start', () => setSpin(false)); // перетаскивание останавливает стол
   sizeTo(wrap);
   new ResizeObserver(() => sizeTo(wrap)).observe(wrap);
   window.__token3d = api;
   api.canvas = canvas;
   api.probe = probe;
-  api.getProbes = () => ({ hole: probe(probes.hole.x, probes.hole.y), metal: probe(probes.metal.x, probes.metal.y) });
+  api.getProbes = () => ({
+    hole: probe(probes.hole.x, probes.hole.y + targetY),
+    metal: probe(probes.metal.x, probes.metal.y + targetY),
+    backdrop: probe(probes.backdrop.x, probes.backdrop.y + targetY),
+  });
   api.setAzimuth = (deg) => {
     const a = deg * Math.PI / 180;
-    camera.position.set(Math.sin(a) * DIST, 0, Math.cos(a) * DIST);
-    camera.lookAt(0, 0, 0);
+    camera.position.set(Math.sin(a) * DIST, targetY, Math.cos(a) * DIST);
+    camera.lookAt(0, targetY, 0);
   };
-  api._dbg = () => ({ cam: camera.position.toArray(), rot: group.rotation.toArray(), still });
+  api._dbg = () => ({ cam: camera.position.toArray(), rot: group.rotation.toArray(), still, spin });
   renderer.render(scene, camera);
   initProbe(renderer, camera);
   const loader = document.getElementById('load3d');
@@ -75,48 +84,86 @@ function sizeTo(wrap) {
   camera.updateProjectionMatrix();
 }
 
-export function setToken(res, metalKey) {
+export function setToken(res, metalKey, chainOn) {
   if (tokenParts) {
-    group.remove(tokenParts.mesh, tokenParts.chain);
+    group.remove(tokenParts.mesh, tokenParts.refl);
+    if (tokenParts.chain) group.remove(tokenParts.chain);
+    if (tokenParts.bridges) group.remove(tokenParts.bridges);
     tokenParts.mesh.geometry.dispose();
-    tokenParts.chain.dispose();
+    tokenParts.refl.material.dispose();
+    if (tokenParts.chain) tokenParts.chain.dispose();
   }
-  const mesh = new THREE.Mesh(res.geo, mats[metalKey] || mats.steel);
+  targetY = res.blank.h / 2 + 0.2; // нижней кромкой стоит на полу
+  group.position.y = targetY;
+  controls.target.set(0, targetY, 0);
+  const base = mats[metalKey] || mats.steel;
+  const mesh = new THREE.Mesh(res.geo, base);
   group.add(mesh);
-  const chain = buildChain(res.chain, mats.chain);
-  group.add(chain);
-  tokenParts = { mesh, chain };
+  // Трафаретные перемычки: тонкие металлические полосы 0,6 мм через «островки»
+  // букв — держат островки прикреплёнными и в 3D, как в файле резки.
+  let bridgeGroup = null;
+  if (res.bridges && res.bridges.length) {
+    bridgeGroup = new THREE.Group();
+    for (const b of res.bridges) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(b.w, 0.6, 1.04), base);
+      m.position.set(b.x, b.y, 0);
+      bridgeGroup.add(m);
+    }
+    group.add(bridgeGroup);
+  }
+  // Зеркальный двойник под полом: перевёрнутая бледная копия — сквозь слегка
+  // прозрачный пол читается как слабое отражение (дешевле Reflector).
+  const reflMat = base.clone();
+  reflMat.transparent = true;
+  reflMat.opacity = 0.18;
+  reflMat.side = THREE.DoubleSide;
+  reflMat.depthWrite = false;
+  const refl = new THREE.Mesh(res.geo, reflMat);
+  refl.scale.y = -1;
+  refl.position.y = -2 * targetY;
+  group.add(refl);
+  let chain = null;
+  if (chainOn) {
+    chain = buildChain(res.chain, mats.chain);
+    group.add(chain);
+  }
+  tokenParts = { mesh, refl, chain, bridges: bridgeGroup };
   probes.hole = res.blank.probeHole;
   probes.metal = res.blank.probeMetal;
+  probes.backdrop = { x: 24, y: res.blank.probeHole.y };
 }
 
 export function setView(name) {
-  const pos = VIEWS[name];
-  if (!pos) return;
-  if (still) { camera.position.set(...pos); camera.lookAt(0, 0, 0); }
-  else { baseY = 0; tweenView(pos, 700); }
+  const off = VIEWS[name];
+  if (!off) return;
+  const to = new THREE.Vector3(off[0], targetY + off[1], off[2]);
+  if (still) { camera.position.copy(to); camera.lookAt(0, targetY, 0); }
+  else { spin = false; tweenView(to, 700); }
 }
 
-export function setSpin(on) { controls.autoRotate = on; }
+export function setSpin(on) {
+  spin = on;
+  const b = document.getElementById('spin3d');
+  if (b) b.classList.toggle('selected', on);
+}
+export function getSpin() { return spin; }
 export function getStill() { return still; }
 
 function tweenView(to, ms) {
-  tween = { from: camera.position.clone(), to: new THREE.Vector3(...to), t0: performance.now(), ms };
+  tween = { from: camera.position.clone(), to, t0: performance.now(), ms };
 }
 
-function frame(t) {
+function frame() {
   requestAnimationFrame(frame);
+  const dt = clock.getDelta();
   if (tween) {
     const k = Math.min(1, (performance.now() - tween.t0) / tween.ms);
     const e = 1 - Math.pow(1 - k, 3);
     camera.position.lerpVectors(tween.from, tween.to, e);
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(controls.target);
     if (k >= 1) tween = null;
   }
-  if (!still && !tween && !controls.autoRotate) {
-    group.rotation.y = baseY + 0.045 * Math.sin(t * 0.0009);
-    group.rotation.x = 0.018 * Math.sin(t * 0.0007);
-  }
+  if (!still && spin && !tween) group.rotation.y += SPIN_SPEED * dt; // стол ≈ 12 с/оборот
   controls.update();
   renderer.render(scene, camera);
 }

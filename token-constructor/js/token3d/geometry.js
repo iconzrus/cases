@@ -23,9 +23,10 @@ export async function buildToken(state) {
     const design = getDesign(state.designId);
     const box = designBox(blank, designFill);
     if (textH > 0) {
-      const lift = (textH + 2) / 2; // сдвигаем центр рисунка вверх
+      // Надпись прижата к низу безопасной зоны; рисунку отдаём всё место над ней.
+      const textTop = safe.yBot + textH;
       designShapes = fitShapes(await loadDesignShapes(design),
-        { cx: box.cx, cy: box.cy + lift, w: box.w, h: Math.max(6, box.h - textH - 2) });
+        { cx: box.cx, cy: (safe.yTop + textTop) / 2, w: box.w, h: Math.max(6, safe.yTop - textTop - 1) });
     } else {
       designShapes = fitShapes(await loadDesignShapes(design), box);
     }
@@ -39,6 +40,9 @@ export async function buildToken(state) {
   const designW = state.designId ? designBox(blank, designFill).w * designFill : 0;
   return {
     geo, blank, bridges: textRes.bridges,
+    // 2D-геометрия резки для экспорта SVG/DXF: заготовка (контур + отверстие
+    // цепочки), рисунок и буквы с перемычками (в userData каждой буквы).
+    cut: { blank: blank.buildShape(), designShapes, textShapes: textRes.shapes },
     chain: blank.chain,
     designW: designW.toFixed(0),
     textPx: textRes.px,

@@ -36,8 +36,8 @@
       <div class="col">
         <h2>Рисунок</h2>
         <div class="design-grid" id="design3dGrid"></div>
-        <label class="field">Своя надпись <span class="meta">(до 12 знаков, прорез насквозь)</span>
-          <input type="text" id="text3d" maxlength="12" placeholder="ВЫБОР ПЕРВЫХ">
+        <label class="field">Своя надпись <span class="meta">(до 12 знаков, «/» или Enter — новая строка)</span>
+          <input type="text" id="text3d" maxlength="12" placeholder="АРМИЯ/РОССИИ">
         </label>
         <p class="note">Буквы режутся трафаретом: в «островках» (О, А, В…) — перемычки 0,6 мм.</p>
       </div>
@@ -56,6 +56,7 @@
           <button class="chip" id="spin3d">Вращение</button>
         </div>
         <div class="result-info" id="info3d"></div>
+        <label class="check"><input type="checkbox" id="chain3d"> Цепочка</label>
         <div class="field">Металл</div>
         <div class="swatches" id="metal3d">
           <button class="swatch selected" data-metal3d="steel">Сталь</button>
@@ -67,6 +68,8 @@
         </label>
         <div class="meta" id="size3dLabel"></div>
         <button class="primary" id="download3dBtn">Скачать PNG</button>
+        <button class="primary" id="cutSvgBtn">Файл для резки SVG</button>
+        <button class="primary" id="cutDxfBtn">Файл для резки DXF</button>
       </div>
     </div>
   </section>
@@ -157,6 +160,6 @@
     }
   }, 12000);
 </script>
-<script type="module" src="js/main.js?v=3d2"></script>
+<script type="module" src="js/main.js?v=3d3"></script>
 </body>
 </html>

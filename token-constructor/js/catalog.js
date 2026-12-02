@@ -7,6 +7,7 @@ export const DESIGNS = [
   { id: 'fishbone', name: 'Рыбка', cat: 'Животные', file: 'feather.svg' },
   { id: 'heart', name: 'Сердце', cat: 'Символы', file: 'heart.svg' },
   { id: 'star', name: 'Звезда', cat: 'Символы', file: 'star.svg' },
+  { id: 'starArmy', name: 'Звезда армейская', cat: 'Символы', file: 'star-army.svg' },
   { id: 'crown', name: 'Корона', cat: 'Символы', file: 'crown.svg' },
   { id: 'clover', name: 'Клевер', cat: 'Символы', file: 'clover.svg' },
   { id: 'medal', name: 'Медаль', cat: 'Спорт', file: 'award.svg' },

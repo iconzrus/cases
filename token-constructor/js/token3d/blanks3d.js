@@ -43,7 +43,7 @@ function slotHole(cx, cy, w, h, r) {
 
 export const BLANKS_3D = [
   {
-    id: 'dogtag', name: 'Брелок-жетон', size: '28×50 мм',
+    id: 'dogtag', name: 'Брелок-жетон', slug: 'zheton', size: '28×50 мм',
     w: 28, h: 50,
     chain: { x: 0, y: 21.6 },
     safe: { x: 12, yTop: 17.6, yBot: -23 },
@@ -56,7 +56,7 @@ export const BLANKS_3D = [
     },
   },
   {
-    id: 'medallion', name: 'Медальон', size: 'Ø40 мм',
+    id: 'medallion', name: 'Медальон', slug: 'medalion', size: 'Ø40 мм',
     w: 40, h: 40,
     chain: { x: 0, y: 14 },
     safe: { x: 13, yTop: 9, yBot: -16 },
@@ -69,7 +69,7 @@ export const BLANKS_3D = [
     },
   },
   {
-    id: 'plate', name: 'Пластина', size: '30×45 мм',
+    id: 'plate', name: 'Пластина', slug: 'plastina', size: '30×45 мм',
     w: 30, h: 45,
     chain: { x: 0, y: 17.4 },
     safe: { x: 12, yTop: 13, yBot: -20 },
