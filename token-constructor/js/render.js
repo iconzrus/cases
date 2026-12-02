@@ -47,7 +47,7 @@ export async function renderToken(state) {
   const design = getDesign(state.designId);
   const token = document.getElementById('tokenCanvas');
   const bg = document.getElementById('bgCanvas');
-  const S = Math.round(token.parentElement.clientWidth * Math.min(devicePixelRatio || 1, 2));
+  const S = Math.round((token.parentElement.clientWidth || 520) * Math.min(devicePixelRatio || 1, 2));
   if (token.width !== S) { token.width = token.height = bg.width = bg.height = S; }
   const designImg = await loadDesignImage(design);
   const ctx = token.getContext('2d');

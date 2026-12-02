@@ -1,6 +1,7 @@
 import { state, initTokenUI } from './ui.js';
 import { renderToken } from './render.js';
 import { initSportTab } from './sport-ui.js';
+import { initToken3D } from './token3d/main3d.js';
 
 let pending = 0;
 
@@ -28,4 +29,5 @@ if (freeze !== null) {
 
 initTokenUI(rerender);
 initSportTab();
+initToken3D();
 rerender();

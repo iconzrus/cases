@@ -79,7 +79,7 @@ function initTabs() {
     tab.onclick = () => {
       all('#tabs .tab').forEach((x) => x.classList.remove('active'));
       tab.classList.add('active');
-      el('tab-tokens').classList.toggle('hidden', tab.dataset.tab !== 'tokens'); el('tab-sport').classList.toggle('hidden', tab.dataset.tab !== 'sport');
+      all('.tab-page').forEach((s) => s.classList.toggle('hidden', s.id !== `tab-${tab.dataset.tab}`));
       if (tab.dataset.tab === 'tokens') rerender();
     };
   });

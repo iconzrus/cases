@@ -27,6 +27,8 @@ main { padding: 16px 28px 40px; }
 .columns, .sport-layout {
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start;
 }
+/* 3D-таб: превью главное — правая колонка ≥ 55% ширины */
+.cols3d { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.75fr); }
 .card {
   background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 14px; cursor: pointer; border: 2px solid transparent; width: 100%;
@@ -90,7 +92,24 @@ button.primary:hover { filter: brightness(1.08); }
   .preview-wrap.anim .layer { animation: none; }
 }
 @media (max-width: 1023px) {
-  .columns, .sport-layout { grid-template-columns: 1fr; }
+  .columns, .cols3d, .sport-layout { grid-template-columns: 1fr; }
   .columns .col:nth-child(3), .sport-layout .col:nth-child(3) { order: -1; }
   .site-header, main { padding-left: 16px; padding-right: 16px; }
 }
+/* 3D-таб */
+#tab-token3d .col:nth-child(3) { position: sticky; top: 16px; }
+#stage3dWrap { background: #101216; padding: 0; max-width: 780px; }
+#stage3dWrap .layer { border-radius: var(--radius); }
+.load3d { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9aa3ad; font-size: 14px; pointer-events: none; }
+.load3d.hidden { display: none; }
+.views { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.swatches { display: flex; gap: 10px; margin-bottom: 14px; }
+.swatch {
+  flex: 1; padding: 10px 8px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 13px;
+  border: 2px solid #d7dade; background: linear-gradient(135deg, #e8ecef, #b9c0c8); color: #23262b;
+}
+.swatch[data-metal3d="black"] { background: linear-gradient(135deg, #3a3d42, #14161a); color: #dfe3e8; }
+.swatch[data-metal3d="gold"] { background: linear-gradient(135deg, #f0d98a, #b8892f); color: #3a2c08; }
+.swatch.selected { border-color: var(--accent); }
+#size3dLabel { margin-bottom: 12px; }
+.field .meta { color: #5a6069; font-size: 12px; }
