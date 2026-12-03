@@ -161,6 +161,21 @@
   .work-btn-row { margin-top: 16px; padding-top: 4px; }
   .work-btn-row .btn { font-size: 14.5px; padding: 10px 18px; }
   .works-note { margin-top: 24px; font-size: 13.5px; color: var(--sub); }
+  .work-wide { grid-column: 1 / -1; }
+  .reels-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 220px));
+    justify-content: center;
+    gap: 14px;
+    padding: 22px 22px 0;
+    background: #ecebe5;
+    padding-bottom: 22px;
+  }
+  .reels-row video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #111; display: block; }
+  .reels-note { font-size: 13.5px; color: var(--sub); margin-top: 6px; }
+  @media (max-width: 720px) {
+    .reels-row { gap: 8px; padding: 14px; }
+  }
   @media (max-width: 720px) {
     .works-grid { grid-template-columns: 1fr; }
   }
@@ -303,6 +318,19 @@
           <p class="work-line"><span class="lbl">Было</span>выгрузки из личного кабинета сводятся в Excel руками.</p>
           <p class="work-line"><span class="lbl">Стало</span>загрузил файл и сразу видишь прибыль по каждому товару.</p>
           <div class="work-btn-row"><a class="btn" href="https://iconzrus.github.io/marketplace-helper/" target="_blank" rel="noopener">Открыть демо</a></div>
+        </div>
+      </div>
+      <div class="card work-card work-wide">
+        <div class="reels-row">
+          <video src="reels/yurist.mp4" poster="reels/yurist.jpg" controls playsinline preload="none" aria-label="Рилс юриста"></video>
+          <video src="reels/psiholog.mp4" poster="reels/psiholog.jpg" controls playsinline preload="none" aria-label="Рилс психолога"></video>
+          <video src="reels/podcast.mp4" poster="reels/podcast.jpg" controls playsinline preload="none" aria-label="Рилс из бизнес-подкаста"></video>
+        </div>
+        <div class="work-body">
+          <div class="work-title">Рилс для экспертов из длинных видео</div>
+          <p class="work-line"><span class="lbl">Было</span>часовое интервью или подкаст, который почти никто не досматривает.</p>
+          <p class="work-line"><span class="lbl">Стало</span>ролики по 30 секунд, по одной мысли в каждом: хук в первую секунду, субтитры, акценты и паузы.</p>
+          <p class="work-line reels-note">Демо на открытых видео с лицензией CC BY, авторы указаны в роликах.</p>
         </div>
       </div>
       <div class="card work-card">
