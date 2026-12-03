@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Грузовик компании">
+  <g fill="none">
+    <!-- cargo box -->
+    <rect x="60" y="70" width="300" height="160" rx="10" fill="#ffffff"/>
+    <rect x="60" y="70" width="300" height="160" rx="10" fill="#F4F6F8" opacity="0.25"/>
+    <rect x="80" y="95" width="120" height="18" rx="6" fill="#0F2A44" opacity="0.15"/>
+    <rect x="80" y="130" width="180" height="18" rx="6" fill="#0F2A44" opacity="0.12"/>
+    <!-- cab -->
+    <path d="M370 100 h90 l60 55 v75 h-150 z" fill="#F28C28"/>
+    <path d="M430 110 h22 l40 40 h-62 z" fill="#F4F6F8"/>
+    <!-- chassis -->
+    <rect x="40" y="230" width="500" height="16" rx="8" fill="#0F2A44"/>
+    <!-- wheels -->
+    <circle cx="150" cy="250" r="30" fill="#0F2A44"/>
+    <circle cx="150" cy="250" r="12" fill="#F4F6F8"/>
+    <circle cx="420" cy="250" r="30" fill="#0F2A44"/>
+    <circle cx="420" cy="250" r="12" fill="#F4F6F8"/>
+    <circle cx="490" cy="250" r="30" fill="#0F2A44"/>
+    <circle cx="490" cy="250" r="12" fill="#F4F6F8"/>
+    <!-- speed lines -->
+    <rect x="20" y="100" width="46" height="10" rx="5" fill="#F28C28" opacity="0.6"/>
+    <rect x="36" y="126" width="30" height="10" rx="5" fill="#F28C28" opacity="0.4"/>
+  </g>
+</svg>
