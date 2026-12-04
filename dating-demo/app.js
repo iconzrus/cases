@@ -56,9 +56,41 @@ function gradientStyle(colors) {
   return 'background:linear-gradient(135deg,' + colors[0] + ',' + colors[1] + ')';
 }
 
+/* Склонение: plural(n, ['общий интерес','общих интереса','общих интересов']) */
+function plural(n, forms) {
+  var n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) { return forms[0]; }
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) { return forms[1]; }
+  return forms[2];
+}
+
+var CAM_SVG = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+var HEART_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.9 8.9 2.6 5.5 6 5.5c2 0 3.4 1.1 4.2 2.3h1.6c.8-1.2 2.2-2.3 4.2-2.3 3.4 0 5.1 3.4 3.6 6.5-2.1 4.3-7.6 9-7.6 9z"/></svg>';
+
+var PIN_SVG = '<svg class="card__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
+
+/* Фото анкеты: photos/pXX.jpg; если не загрузилось — градиент с буквой */
+function photoHTML(p, cls, letterCls) {
+  return '<div class="' + cls + '" style="' + gradientStyle(p.colors) + '">' +
+    '<span class="' + (letterCls || '') + '">' + p.name.charAt(0).toUpperCase() + '</span>' +
+    '<img class="ph-img" src="photos/' + p.id + '.jpg" alt="" onerror="this.style.display=\'none\'">' +
+    '</div>';
+}
+
+function tgUserFirstName() {
+  try {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+      var u = window.Telegram.WebApp.initDataUnsafe;
+      if (u && u.user && u.user.first_name) { return u.user.first_name; }
+    }
+  } catch (e) { /* вне Telegram */ }
+  return '';
+}
+
 /* ---------- Регистрация ---------- */
 
-var reg = { gender: 'f', seeking: 'all', interests: [], photo: '' };
+var reg = { gender: '', seeking: '', interests: [], photo: '' };
 
 function buildRegChips() {
   var box = $('reg-chips');
@@ -90,8 +122,33 @@ function updateReg() {
   var age = parseInt($('reg-age').value, 10);
   var bio = $('reg-bio').value;
   $('bio-count').textContent = String(bio.length);
-  var ok = name && age >= 18 && age <= 99 && reg.interests.length >= 3;
-  $('reg-save').disabled = !ok;
+  var miss = [];
+  if (!name) { miss.push('имя'); }
+  if (!(age >= 18 && age <= 99)) { miss.push('возраст'); }
+  if (!reg.gender) { miss.push('кто вы'); }
+  if (!reg.seeking) { miss.push('кого ищете'); }
+  if (reg.interests.length < 3) { miss.push('интересы (ещё ' + (3 - reg.interests.length) + ')'); }
+  $('reg-missing').textContent = miss.length ? 'Осталось: ' + miss.join(', ') : '';
+  $('reg-save').disabled = miss.length > 0;
+}
+
+function regBack() {
+  hideBackButton();
+  showApp('profile');
+}
+
+function showBackButton() {
+  if (tg && tg.BackButton) {
+    try { tg.BackButton.onClick(regBack); tg.BackButton.show(); } catch (e) { /* демо */ }
+  }
+  $('reg-back').style.display = '';
+}
+
+function hideBackButton() {
+  if (tg && tg.BackButton) {
+    try { tg.BackButton.offClick(regBack); tg.BackButton.hide(); } catch (e) { /* демо */ }
+  }
+  $('reg-back').style.display = 'none';
 }
 
 function openReg(mode) {
@@ -104,9 +161,12 @@ function openReg(mode) {
     reg.gender = p.gender; reg.seeking = p.seeking;
     reg.interests = p.interests.slice();
     reg.photo = p.photo || '';
+    showBackButton();
   } else {
-    reg.gender = 'f'; reg.seeking = 'all'; reg.interests = []; reg.photo = '';
-    $('reg-name').value = ''; $('reg-age').value = ''; $('reg-bio').value = '';
+    reg.gender = ''; reg.seeking = ''; reg.interests = []; reg.photo = '';
+    $('reg-name').value = tgUserFirstName();
+    $('reg-age').value = ''; $('reg-bio').value = '';
+    hideBackButton();
   }
   renderRegAvatar();
   markSeg($('reg-gender'), reg.gender);
@@ -126,8 +186,7 @@ function renderRegAvatar() {
     img.src = reg.photo; img.alt = '';
     a.appendChild(img);
   } else {
-    var name = $('reg-name').value.trim();
-    a.textContent = name ? name.charAt(0).toUpperCase() : '';
+    a.innerHTML = CAM_SVG;
   }
 }
 function bindReg() {
@@ -159,9 +218,11 @@ function bindReg() {
       photo: reg.photo, bio: $('reg-bio').value.trim(), interests: reg.interests.slice()
     };
     saveState();
+    hideBackButton();
     if (state.regMode === 'edit') { renderProfile(); showApp('profile'); }
     else { showApp('feed'); renderFeed(); }
   });
+  $('reg-back').addEventListener('click', regBack);
 }
 
 /* ---------- Навигация ---------- */
@@ -205,13 +266,14 @@ function buildFeed() {
     return { p: p, common: commonInterests(p) };
   });
   list.sort(function (a, b) { return b.common.length - a.common.length; });
-  // Демо-гарантия: первая карточка всегда взаимная симпатия
-  if (list.length && !list[0].p.likesYou) {
-    for (var i = 1; i < list.length; i++) {
-      if (list[i].p.likesYou) {
-        var tmp = list[0]; list[0] = list[i]; list[i] = tmp; break;
-      }
-    }
+  // Первой — анкета с likesYou=true и наибольшим числом общих интересов
+  var best = -1;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].p.likesYou && (best < 0 || list[i].common.length > list[best].common.length)) { best = i; }
+  }
+  if (best > 0) {
+    var first = list.splice(best, 1)[0];
+    list.unshift(first);
   }
   return list;
 }
@@ -233,17 +295,22 @@ function chipList(p, common) {
 
 function cardHTML(item, under) {
   var p = item.p;
+  var badge = item.common.length
+    ? '<div class="match-badge">' + item.common.length + ' ' +
+      plural(item.common.length, ['общий интерес', 'общих интереса', 'общих интересов']) + '</div>'
+    : '';
   return '<article class="card' + (under ? ' under' : ' top') + '" data-id="' + p.id + '">' +
     '<div class="card__photo" style="' + gradientStyle(p.colors) + '">' +
-      (p.photo ? '<img src="' + p.photo + '" alt="">' : '<div class="card__letter">' + p.name.charAt(0).toUpperCase() + '</div>') +
+      '<span class="card__letter">' + p.name.charAt(0).toUpperCase() + '</span>' +
+      '<img class="ph-img" src="photos/' + p.id + '.jpg" alt="" onerror="this.style.display=\'none\'">' +
       '<div class="card__shade"></div>' +
-      '<div class="card__name">' + p.name + ', ' + p.age +
-        '<div class="card__city">' + p.city + '</div></div>' +
+      '<div class="card__name">' + p.name + '<span class="card__age">, ' + p.age + '</span>' +
+        '<div class="card__city">' + PIN_SVG + p.city + '</div></div>' +
       '<div class="swipe-mark" data-mark="like">НРАВИТСЯ</div>' +
       '<div class="swipe-mark skip" data-mark="skip">ДАЛЬШЕ</div>' +
     '</div>' +
     '<div class="card__body">' +
-      '<div class="match-badge">' + item.common.length + ' общих интересов</div>' +
+      badge +
       '<div class="chips">' + chipList(p, item.common) + '</div>' +
       '<div class="card__bio">' + p.bio + '</div>' +
     '</div>' +
@@ -334,12 +401,16 @@ var matchProfile = null;
 
 function showMatchOverlay(p) {
   matchProfile = p;
-  var common = commonInterests(p).slice(0, 3);
-  $('match-pair').innerHTML =
-    letterAvatarHTML(state.profile, 'overlay__ava') +
-    letterAvatarHTML(p, 'overlay__ava');
-  $('match-text').textContent = 'Вам и ' + p.name + ' понравились одни и те же вещи: ' +
-    (common.length ? common.join(', ') : 'у вас похожие вкусы');
+  var common = commonInterests(p);
+  var me = state.profile;
+  var meAva = '<div class="overlay__ava" style="' + gradientStyle(['#F7A8B8', '#B48FD9']) + '">' +
+    (me.photo ? '<img src="' + me.photo + '" alt="">' : '<span>' + me.name.charAt(0).toUpperCase() + '</span>') +
+    '</div>';
+  $('match-pair').innerHTML = meAva + photoHTML(p, 'overlay__ava') +
+    '<span class="overlay__heart">' + HEART_SVG + '</span>';
+  $('match-text').textContent = common.length
+    ? 'Вы и ' + p.name + ' понравились друг другу. Общее: ' + common.slice(0, 3).join(', ')
+    : 'Вы и ' + p.name + ' понравились друг другу';
   $('match-overlay').classList.add('show');
 }
 
@@ -359,12 +430,14 @@ function renderLikes() {
     return;
   }
   box.innerHTML = list.map(function (p) {
+    var common = commonInterests(p);
     return '<div class="list-item">' +
-      letterAvatarHTML(p, 'list-item__ava') +
+      photoHTML(p, 'list-item__ava') +
       '<div><div class="list-item__name">' + p.name + ', ' + p.age + '</div>' +
-      '<div class="list-item__int">' + p.interests.join(', ') + '</div></div>' +
+      (common.length ? '<div class="list-item__int">' + common.join(', ') + '</div>' : '') +
+      '</div>' +
       '<button class="list-item__msg" data-id="' + p.id + '" aria-label="Написать">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>' +
       '</button></div>';
   }).join('');
 }
@@ -380,7 +453,8 @@ function renderProfile() {
         : '<div class="avatar" style="' + gradientStyle(['#F7A8B8', '#B48FD9']) + '">' + p.name.charAt(0).toUpperCase() + '</div>') +
       '<div style="font-size:22px;font-weight:700">' + p.name + ', ' + p.age + '</div>' +
       '<div class="chips" style="margin-top:10px">' + chipList(p, p.interests) + '</div>' +
-      (p.bio ? '<div class="card__bio" style="margin-top:10px">' + p.bio + '</div>' : '') +
+      (p.bio ? '<div class="profile-section-label">О себе</div>' +
+        '<div class="card__bio" style="margin-top:4px">' + p.bio + '</div>' : '') +
     '</div>' +
     '<div class="cta-bar" style="padding:16px 0">' +
       '<button class="cta" id="edit-interests">Изменить интересы</button>' +
@@ -394,6 +468,29 @@ function renderProfile() {
     location.reload();
   };
 }
+/* ---------- Приветственный экран ---------- */
+
+function renderWelcomeFan() {
+  var ids = ['p01', 'p09', 'p05'];
+  var clss = ['fan__ph fan__ph--l', 'fan__ph fan__ph--m', 'fan__ph fan__ph--r'];
+  $('fan').innerHTML = ids.map(function (id, i) {
+    var p = PROFILES.filter(function (x) { return x.id === id; })[0];
+    return p ? photoHTML(p, clss[i]) : '';
+  }).join('');
+}
+
+function bindWelcome() {
+  $('btn-welcome-create').addEventListener('click', function () { openReg('new'); });
+  $('btn-welcome-browse').addEventListener('click', function () {
+    state.profile = {
+      name: 'Вы', age: 27, gender: 'm', seeking: 'f',
+      interests: ['Кофе', 'Кино', 'Путешествия', 'Горы', 'Книги'], bio: ''
+    };
+    saveState();
+    showApp('feed');
+  });
+}
+
 /* ---------- Таббар и инициализация ---------- */
 
 function updateBadge() {
@@ -423,11 +520,11 @@ function bindApp() {
   $('likes-list').addEventListener('click', function (e) {
     var b = e.target.closest('.list-item__msg'); if (!b) { return; }
     var p = PROFILES.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
-    if (p) { showToast('В рабочей версии откроется чат с ' + p.name); }
+    if (p) { showToast('В рабочей версии здесь откроется чат с ' + p.nameIns); }
   });
 
   $('match-msg').addEventListener('click', function () {
-    if (matchProfile) { showToast('В рабочей версии откроется чат с ' + matchProfile.name); }
+    if (matchProfile) { showToast('В рабочей версии здесь откроется чат с ' + matchProfile.nameIns); }
   });
   $('match-next').addEventListener('click', hideMatchOverlay);
 }
@@ -442,16 +539,22 @@ function topItem() {
 
 function init() {
   try {
-    if (tg) { if (tg.ready) { tg.ready(); } if (tg.expand) { tg.expand(); } }
+    if (tg) {
+      if (tg.ready) { tg.ready(); }
+      if (tg.expand) { tg.expand(); }
+      if (tg.disableVerticalSwipes) { tg.disableVerticalSwipes(); }
+      if (tg.setHeaderColor) { tg.setHeaderColor('bg_color'); }
+    }
   } catch (e) { /* вне Telegram */ }
 
   loadState();
   buildRegChips();
   bindReg();
   bindApp();
+  bindWelcome();
 
   if (state.profile) { showApp('feed'); }
-  else { openReg('new'); }
+  else { renderWelcomeFan(); showScreen('screen-welcome'); }
 }
 
 if (document.readyState === 'loading') {

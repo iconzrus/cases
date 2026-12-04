@@ -18,7 +18,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 15px;
   color: var(--text);
-  background: #ECEEF2;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -108,8 +108,8 @@ body {
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .file-btn {
   font: inherit; font-size: 15px; cursor: pointer;
-  border: 1px solid var(--card-bg); background: var(--card-bg);
-  color: var(--text); border-radius: 999px; padding: 10px 16px;
+  border: 1px solid var(--accent); background: transparent;
+  color: var(--accent); border-radius: 999px; padding: 10px 16px;
 }
 .file-btn input { display: none; }
 
@@ -143,7 +143,8 @@ body {
 .stack { position: relative; flex: 1; margin: 8px 16px 0; }
 .card {
   position: absolute; inset: 0;
-  background: var(--bg);
+  background: var(--card-bg);
+  border: 1px solid rgba(127,127,127,.18);
   border-radius: 20px;
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
   overflow: hidden;
@@ -171,8 +172,9 @@ body {
 }
 .card__name {
   position: absolute; left: 16px; right: 16px; bottom: 10px;
-  color: #fff; font-weight: 700; font-size: 22px;
+  color: #fff; font-weight: 800; font-size: 26px;
 }
+.card__age { font-weight: 400; opacity: .85; }
 .card__city { color: rgba(255,255,255,.85); font-weight: 400; font-size: 13px; }
 
 .card__body { padding: 12px 16px 14px; overflow-y: auto; }
@@ -198,12 +200,16 @@ body {
 /* ---------- Кнопки действий ---------- */
 .actions { display: flex; justify-content: center; gap: 22px; padding: 16px 0 10px; flex-shrink: 0; }
 .round-btn {
-  width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+  width: 64px; height: 64px; border-radius: 50%; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  background: #fff; color: var(--hint);
+  background: var(--card-bg); color: var(--hint);
+  border: 1px solid rgba(127,127,127,.25);
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
 }
-.round-btn.like { background: var(--accent); color: #fff; }
+.round-btn.like {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(232,69,107,.35);
+}
 .round-btn svg { width: 28px; height: 28px; }
 
 .empty {
@@ -225,12 +231,12 @@ body {
   font-size: 22px; font-weight: 700; color: #fff; overflow: hidden;
 }
 .list-item__ava img { width: 100%; height: 100%; object-fit: cover; }
-.list-item__name { font-weight: 700; font-size: 15px; }
+.list-item__name { font-weight: 600; font-size: 16px; }
 .list-item__int { font-size: 13px; color: var(--hint); margin-top: 2px; }
 .list-item__msg {
   margin-left: auto; width: 40px; height: 40px; flex-shrink: 0;
   border: 0; border-radius: 50%; cursor: pointer;
-  background: var(--accent-soft); color: var(--accent);
+  background: rgba(232,69,107,.15); color: var(--accent);
   display: flex; align-items: center; justify-content: center;
 }
 .list-item__msg svg { width: 20px; height: 20px; }
@@ -274,16 +280,17 @@ body {
   max-width: 420px; margin: 0 auto;
 }
 .overlay.show { display: flex; }
-.overlay__pair { display: flex; margin-bottom: 22px; }
+.overlay__pair { display: flex; margin-bottom: 22px; position: relative; }
 .overlay__ava {
-  width: 110px; height: 110px; border-radius: 50%;
+  width: 112px; height: 112px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 44px; font-weight: 700; color: #fff;
-  border: 4px solid var(--bg); overflow: hidden; flex-shrink: 0;
+  border: 4px solid #fff; overflow: hidden; flex-shrink: 0;
+  position: relative;
 }
 .overlay__ava + .overlay__ava { margin-left: -26px; }
 .overlay__ava img { width: 100%; height: 100%; object-fit: cover; }
-.overlay__title { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.overlay__title { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
 .overlay__text { font-size: 15px; color: var(--hint); margin-bottom: 24px; max-width: 300px; }
 .overlay .cta { max-width: 300px; margin-bottom: 8px; }
 
@@ -301,3 +308,89 @@ body {
 /* фикс после проверки: фото тянется, текст под ним виден */
 .card__photo { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; }
 .card__body { flex-shrink: 0; max-height: 46%; }
+
+/* ---------- Фото-картинки с фолбэком на градиент ---------- */
+.ph-img {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.card__pin { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
+
+/* ---------- Регистрация: прилипающая кнопка, заглушка, назад ---------- */
+#screen-reg.active { display: flex; flex-direction: column; }
+.reg-back {
+  font: inherit; font-size: 15px; cursor: pointer;
+  border: 0; background: transparent; color: var(--accent);
+  padding: 4px 8px 4px 0;
+}
+.reg-cta {
+  position: sticky; bottom: -16px; z-index: 5;
+  background: var(--bg); padding: 12px 0 28px;
+}
+.reg-missing { font-size: 13px; color: var(--hint); text-align: center; margin-top: 6px; min-height: 16px; }
+#reg-avatar {
+  width: 88px; height: 88px;
+  background: var(--card-bg);
+  border: 2px dashed var(--hint);
+  color: var(--hint);
+}
+
+/* ---------- Приветственный экран ---------- */
+#screen-welcome.active { display: flex; }
+.welcome {
+  flex: 1; overflow-y: auto;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 24px 24px 32px;
+}
+.fan { display: flex; justify-content: center; margin-bottom: 28px; }
+.fan__ph {
+  width: 120px; height: 160px; border-radius: 16px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 40px; font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+.fan__ph--l { transform: rotate(-8deg) translateY(10px); z-index: 1; margin-right: -16px; }
+.fan__ph--m { transform: rotate(0deg) translateY(-10px); z-index: 2; margin-right: -16px; }
+.fan__ph--r { transform: rotate(8deg) translateY(10px); z-index: 1; }
+.welcome__title { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.welcome__text { font-size: 15px; color: var(--hint); margin-bottom: 24px; }
+.welcome .cta { margin-bottom: 10px; }
+
+.btn-outline {
+  width: 100%; font: inherit; font-size: 15px; font-weight: 600;
+  cursor: pointer; border-radius: 999px; padding: 14px 0;
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* ---------- Оверлей взаимной симпатии: анимация и фон ---------- */
+.overlay.show {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 35%, rgba(232,69,107,.22), transparent 60%);
+}
+.overlay__box { animation: overlay-pop .3s ease; }
+@keyframes overlay-pop {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.overlay__heart {
+  position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.overlay__heart svg { width: 20px; height: 20px; }
+
+/* ---------- Пустая лента и профиль ---------- */
+.list-item__ava { position: relative; }
+.empty__heart { width: 56px; height: 56px; color: var(--accent); opacity: .5; }
+.empty__title { font-size: 18px; font-weight: 700; color: var(--text); }
+.empty__text { max-width: 260px; }
+.profile-section-label { font-size: 13px; color: var(--hint); margin-top: 12px; }
+
+/* чипы внутри карточки: фон карточки совпадает с фоном чипа */
+.card .chip { background: rgba(127,127,127,.16); cursor: default; }
+.card .chip.common { background: var(--green-soft); color: var(--green); font-weight: 600; }
