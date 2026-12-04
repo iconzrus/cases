@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Созвучие — демо</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Экран регистрации -->
+    <section class="screen" id="screen-reg">
+      <div class="header">
+        <div class="header__title">Созвучие</div>
+        <div class="header__badge">демо</div>
+      </div>
+      <div class="scroll">
+        <div class="reg-title">Расскажите о себе</div>
+        <div class="reg-sub">Это займёт меньше минуты</div>
+
+        <div class="field">
+          <label for="reg-name">Имя</label>
+          <input class="input" id="reg-name" type="text" maxlength="30" placeholder="Ваше имя">
+        </div>
+
+        <div class="field">
+          <label for="reg-age">Возраст</label>
+          <input class="input" id="reg-age" type="number" min="18" max="99" placeholder="18-99">
+        </div>
+
+        <div class="field">
+          <label>Я</label>
+          <div class="seg" id="reg-gender">
+            <button type="button" data-v="m">Парень</button>
+            <button type="button" data-v="f">Девушка</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Ищу</label>
+          <div class="seg" id="reg-seeking">
+            <button type="button" data-v="m">Парней</button>
+            <button type="button" data-v="f">Девушек</button>
+            <button type="button" data-v="all">Всех</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Фото (необязательно)</label>
+          <div class="avatar-row">
+            <div class="avatar" id="reg-avatar"></div>
+            <label class="file-btn">Загрузить фото
+              <input type="file" id="reg-photo" accept="image/*">
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reg-bio">О себе</label>
+          <textarea class="textarea" id="reg-bio" maxlength="150" placeholder="Пара предложений о вас"></textarea>
+          <div class="field-hint"><span id="bio-count">0</span>/150</div>
+        </div>
+
+        <div class="field">
+          <label>Интересы</label>
+          <div class="chips" id="reg-chips"></div>
+          <div class="counter" id="reg-counter">Выбрано: 0 из минимум 3</div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <button class="cta" id="reg-save" disabled>Начать знакомиться</button>
+      </div>
+    </section>
+
+    <!-- Основное приложение -->
+    <section class="screen" id="screen-app">
+      <div class="header">
+        <div class="header__title">Созвучие</div>
+        <div class="header__badge">демо</div>
+      </div>
+
+      <!-- Вкладка «Анкеты» -->
+      <div class="view" id="view-feed">
+        <div class="stack" id="stack"></div>
+        <div class="actions" id="feed-actions">
+          <button class="round-btn" id="btn-skip" aria-label="Пропустить">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <button class="round-btn like" id="btn-like" aria-label="Нравится">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.9 8.9 2.6 5.5 6 5.5c2 0 3.4 1.1 4.2 2.3h1.6c.8-1.2 2.2-2.3 4.2-2.3 3.4 0 5.1 3.4 3.6 6.5-2.1 4.3-7.6 9-7.6 9z" transform="scale(0.92) translate(1,1)"/></svg>
+          </button>
+        </div>
+        <div class="empty" id="feed-empty" style="display:none;">
+          <div>Анкеты на сегодня закончились</div>
+          <button class="cta" id="btn-restart">Начать заново</button>
+        </div>
+      </div>
+      <!-- Вкладка «Симпатии» -->
+      <div class="view" id="view-likes">
+        <div class="scroll" id="likes-list"></div>
+      </div>
+
+      <!-- Вкладка «Профиль» -->
+      <div class="view" id="view-profile">
+        <div class="scroll" id="profile-body"></div>
+      </div>
+
+      <!-- Нижняя панель вкладок -->
+      <nav class="tabbar">
+        <button class="tab on" data-tab="feed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="16" rx="3"/><path d="M8 2h10a3 3 0 0 1 3 3v12"/></svg>
+          <span>Анкеты</span>
+        </button>
+        <button class="tab" data-tab="likes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-8.9-8.4C1.7 9 3.3 6 6.4 6c1.9 0 3.2 1 4 2.1h1.2C12.4 7 13.7 6 15.6 6c3.1 0 4.7 3 3.3 6.1-1.9 4-6.9 8.4-6.9 8.4z"/></svg>
+          <span>Симпатии</span>
+          <span class="tab__dot" id="likes-dot"></span>
+        </button>
+        <button class="tab" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span>Профиль</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Оверлей взаимной симпатии -->
+    <div class="overlay" id="match-overlay">
+      <div class="overlay__pair" id="match-pair"></div>
+      <div class="overlay__title">Взаимная симпатия!</div>
+      <div class="overlay__text" id="match-text"></div>
+      <button class="cta" id="match-msg">Написать в Telegram</button>
+      <button class="btn-ghost" id="match-next">Смотреть дальше</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
