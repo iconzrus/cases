@@ -126,12 +126,8 @@
     var heightLabel = root.querySelector("#dwg-height");
     if (heightLabel) {
       var midY = (top + BODY_BOTTOM) / 2;
-      heightLabel.setAttribute("x", dimX + 7);
+      heightLabel.setAttribute("x", dimX + 10);
       heightLabel.setAttribute("y", midY);
-      heightLabel.setAttribute(
-        "transform",
-        "rotate(-90 " + (dimX + 7) + " " + midY + ")"
-      );
       heightLabel.textContent = String(m.height).replace(".", ",") + " м";
     }
   }

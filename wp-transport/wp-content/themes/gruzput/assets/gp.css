@@ -9,6 +9,7 @@
   --gp-text: #121A26;
   --gp-muted: #5A6575;
   --gp-yellow: #FFD200;
+  --gp-yellow-hover: #F0C400;
   --gp-line: #E3E8EF;
   --gp-field-line: #C9D1DC;
 }
@@ -150,8 +151,8 @@ a:hover {
 
 #masthead .button:hover,
 #mobile-header .button:hover {
-  background: #F0C400;
-  border-color: #F0C400;
+  background: var(--gp-yellow-hover);
+  border-color: var(--gp-yellow-hover);
   color: var(--gp-text);
 }
 
@@ -207,8 +208,8 @@ input.button {
 .wpcf7-submit:hover,
 .button:hover,
 button.button:hover {
-  background: #F0C400;
-  border-color: #F0C400;
+  background: var(--gp-yellow-hover);
+  border-color: var(--gp-yellow-hover);
   color: var(--gp-text);
 }
 
@@ -548,6 +549,18 @@ h1, h2, h3, h4 {
   box-shadow: 0 24px 48px -24px rgba(8, 58, 122, 0.45);
 }
 
+/* Whole calc panel is dark on white: overrides .gp-hero .wp-block-column p (white) */
+.gp-hero .calc p {
+  color: var(--gp-text); /* #121A26 */
+}
+
+#calc-volume {
+  margin: 8px 0 16px;
+  font-size: 16px;
+  color: var(--gp-muted); /* #5A6575 */
+  max-width: none;
+}
+
 .calc-switch {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -665,7 +678,7 @@ h1, h2, h3, h4 {
 }
 
 .calc-volume {
-  margin-top: 8px;
+  margin: 8px 0 16px;
   font-size: 16px;
   color: var(--gp-muted);
   max-width: none;
@@ -1035,4 +1048,4 @@ h1, h2, h3, h4 {
 
 /* acceptance: calc CTA yellow over Kadence button styles */
 .gp-hero #calc-order, #calc-order.calc-order { background:#FFD200 !important; color:#121A26 !important; border-color:#FFD200 !important; }
-.gp-hero #calc-order:hover { background:#F2C500 !important; }
+.gp-hero #calc-order:hover { background: var(--gp-yellow-hover) !important; }
