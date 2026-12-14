@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="motion.js"></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script defer src="motion.js?v=10"></script>
 </head>
 <body>
   <header class="site-head" id="head">
@@ -84,25 +84,29 @@
             </blockquote>
           </div>
         </div>
-        <div class="work-card span4" data-reveal>
-          <div class="review-head">
-            <span class="review-avatar" aria-hidden="true">М</span>
-            <div class="review-who">
-              <span class="review-name">Мария</span>
-              <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span>
-              <span class="review-meta">7 декабря 2026, Создание видео с помощью нейросети</span>
+        <div class="work-card card-film" data-reveal>
+          <video class="film-video" controls preload="none" playsinline poster="reels/mafia.jpg" width="1280" height="720" aria-label="ИИ-видео: интро для игры в мафию">
+            <source src="reels/mafia.mp4" type="video/mp4">
+          </video>
+          <div class="film-copy">
+            <div class="work-body">
+              <h3>ИИ-видео: интро для игры в мафию</h3>
+              <p class="work-result">Персонаж выходит из лифта, снимает маску и читает монолог по сценарию клиентки. Полторы минуты, сделал за 4 дня.</p>
+              <blockquote class="work-quote">
+                <p>«Юрий учитывал все мои просьбы, тонкости, детали. Помогал с подбором голоса для видео, предлагал варианты… Замечательный результат, прекрасное ии-видео, все по сценарию…»</p>
+              </blockquote>
+            </div>
+            <div class="review-head">
+              <span class="review-avatar" aria-hidden="true">М</span>
+              <div class="review-who">
+                <span class="review-name">Мария</span>
+                <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span>
+                <a class="review-meta film-link" href="https://profi.ru/profile/BishelYV/">Отзыв на Профи.ру, 7 декабря 2026</a>
+              </div>
             </div>
           </div>
-          <div class="work-phrase">Замечательный результат, прекрасное ии-видео, все по сценарию</div>
-          <div class="work-body">
-            <h3>ИИ-видео по сценарию клиента</h3>
-            <blockquote class="work-quote">
-              <p>«Юрий учитывал все мои просьбы, тонкости, детали. Помогал с подбором голоса для видео, предлагал варианты… Замечательный результат, прекрасное ии-видео, все по сценарию…»</p>
-              <footer><a href="https://profi.ru/profile/BishelYV/">Отзыв на Профи.ру</a></footer>
-            </blockquote>
-          </div>
         </div>
-        <div class="work-card span4" data-reveal>
+        <div class="work-card span6" data-reveal>
           <div class="review-head">
             <span class="review-avatar" aria-hidden="true">А</span>
             <div class="review-who">
@@ -120,7 +124,7 @@
             </blockquote>
           </div>
         </div>
-        <div class="work-card span4 card-concert" data-reveal>
+        <div class="work-card span6 card-concert" data-reveal>
           <div class="work-media"><img src="assets/concert.webp" alt="Пробный видеоряд для концертного экрана" width="1200" height="675" loading="lazy"></div>
           <div class="work-body">
             <h3>Видеоряд для концерта</h3>
@@ -129,6 +133,35 @@
         </div>
       </div>
     </section>
+    <section class="reels shell" id="reels" aria-labelledby="reels-title">
+      <div class="reels-grid">
+        <div class="reels-copy" data-reveal>
+          <h2 id="reels-title">Рилсы из длинных видео</h2>
+          <p>Беру запись эксперта и собираю из неё вертикальный ролик примерно на 30 секунд: сильная фраза в начале, субтитры, акценты, без лишних пауз.</p>
+          <p class="reels-note">Это демо. Собрал их из открытых видео с лицензией CC BY, авторы указаны в роликах.</p>
+          <a class="btn btn-outline btn-small" href="video/">Все видео и цены</a>
+        </div>
+        <figure class="reel" data-reveal>
+          <video controls preload="none" playsinline poster="reels/yurist.jpg" width="540" height="960" aria-label="Демо-рилс: юрист">
+            <source src="reels/yurist.mp4" type="video/mp4">
+          </video>
+          <figcaption>Юрист, 29 с</figcaption>
+        </figure>
+        <figure class="reel" data-reveal>
+          <video controls preload="none" playsinline poster="reels/psiholog.jpg" width="540" height="960" aria-label="Демо-рилс: психолог">
+            <source src="reels/psiholog.mp4" type="video/mp4">
+          </video>
+          <figcaption>Психолог, 39 с</figcaption>
+        </figure>
+        <figure class="reel" data-reveal>
+          <video controls preload="none" playsinline poster="reels/podcast.jpg" width="540" height="960" aria-label="Демо-рилс: подкаст">
+            <source src="reels/podcast.mp4" type="video/mp4">
+          </video>
+          <figcaption>Подкаст, 31 с</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="sverka shell" id="sverka" aria-labelledby="sverka-title">
       <div class="sverka-box" data-reveal>
         <div class="sverka-copy">
