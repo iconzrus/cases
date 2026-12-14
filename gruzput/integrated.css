@@ -1,0 +1,398 @@
+/* ГрузПуть v8 · бенто на кремовом фоне. Ни одного врезанного фото. */
+body {
+  --paper: #eeece4;
+  --ink: #23362d;
+  --ink-60: #4a544e;
+  --sage: #e9eee2;
+  --panel: #fbfaf6;
+  --lime: #d9f0a3;
+  --green-2: #273f32;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 "Golos Text", Arial, sans-serif;
+}
+.mono {
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.field .mono, .chips legend { font-size: 13px; }
+h2, h3, button, input, select, textarea { font-family: "Golos Text", Arial, sans-serif; }
+h1 {
+  font: 400 clamp(46px, 5.9vw, 85px)/.9 Georgia, serif;
+  letter-spacing: -.068em;
+}
+/* Шапка на кремовом фоне, тёмно-зелёный текст */
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  max-width: none;
+  margin: 0;
+  padding: 0 16px;
+  background: transparent;
+}
+.mark {
+  display: inline-block;
+  padding: 9px 0;
+  font-weight: 750;
+  font-size: 24px;
+  letter-spacing: -.05em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.mast span, .mast small { font-size: 13px; color: rgba(35, 54, 45, .7); }
+.mast small { margin-left: 0; }
+.mast-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.mast-hours { font-size: 13px; color: rgba(35, 54, 45, .7); }
+.mast-tel { color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.mast-tg {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mast-call { display: none; }
+/* Бенто-сетка первого экрана */
+.bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 16px 16px;
+}
+.bento > *, .bento-left { min-width: 0; }
+.bento-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: max(640px, calc(100vh - 80px));
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fbfaf6;
+}
+.opening h1 { color: #fff; }
+.opening .sub-main {
+  max-width: none;
+  margin-top: 16px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, .8);
+}
+.opening .sub-short { display: none; }
+.trust {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, .9);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.trust li { position: relative; padding-left: 26px; white-space: nowrap; }
+.trust li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 7px;
+  height: 12px;
+  border-right: 2px solid rgba(255, 255, 255, .9);
+  border-bottom: 2px solid rgba(255, 255, 255, .9);
+  transform: translateY(-62%) rotate(45deg);
+}
+.trust-line { display: none; }
+/* Калькулятор в белой вложенной панели */
+.waybill {
+  align-self: stretch;
+  width: 100%;
+  margin-top: 16px;
+  padding: 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: none;
+}
+.waybill .wb-head {
+  display: block;
+  padding: 0;
+  margin-bottom: 8px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 650 24px/1.15 "Golos Text", Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.waybill #calc { padding: 0; }
+.waybill .wb-row { border: 0; padding-block: 0; margin-bottom: 10px; }
+.waybill .wb-label { font-size: 15px; font-weight: 500; color: var(--ink-60); }
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--sage);
+}
+.tile { position: relative; display: block; }
+.tile input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tile span {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  min-height: 48px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  text-align: center;
+}
+.tile b { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.tile small { font-size: 13px; color: rgba(35, 54, 45, .7); white-space: nowrap; }
+.tile input:checked + span { background: var(--green-2); color: #fff; }
+.tile input:checked + span small { color: rgba(255, 255, 255, .7); }
+.tile input:focus-visible + span { outline: 2px solid var(--green-2); outline-offset: 2px; }
+.waybill .stepper {
+  display: inline-flex;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sage);
+}
+.waybill .stepper button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font: 500 16px/1 "Golos Text", Arial, sans-serif;
+}
+.waybill .stepper output {
+  min-width: 44px;
+  border: 0;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+.waybill .wb-total { margin: 0 0 12px; padding: 8px 16px; border-radius: 16px; background: var(--sage); }
+.waybill .wb-total .wb-label { display: block; }
+.waybill .wb-sum {
+  display: block;
+  color: var(--ink);
+  font: 650 24px/1 "Golos Text", Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+.waybill .wb-summary { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-60); }
+.waybill .wb-note { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-60); }
+/* Кнопки-пилюли */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 15px/1.25 "Golos Text", Arial, sans-serif;
+  text-decoration: none;
+}
+.btn-lime { background: var(--lime); color: var(--ink); }
+.btn-lime:hover { background: #e4f5bd; }
+.btn-signal { background: var(--green-2); color: #fafcf7; box-shadow: none; }
+.btn-signal:hover { background: #3a5545; color: #fff; }
+.btn-wide { width: 100%; }
+/* Фото-карточки: радиус 28, overflow hidden, object-fit cover */
+.bento-photo {
+  position: relative;
+  min-height: max(640px, calc(100vh - 80px));
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--green-2);
+}
+.bento-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bento-photo2 { min-height: 320px; }
+.bento-photo2 img { object-position: 18% 30%; }
+.photo-pill {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.photo-pill .tick { flex: 0 0 auto; color: var(--ink); }
+/* Шалфейная плитка с фразой */
+.bento-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 320px;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--sage);
+  color: var(--ink);
+}
+.phrase {
+  margin: 0;
+  font: 400 40px/1.08 Georgia, serif;
+  letter-spacing: -.03em;
+}
+.phrase-sub { margin: 0; font-size: 16px; color: var(--ink-60); }
+/* Секции ниже: стопка скруглённых карточек */
+.risks, .how, .order-area {
+  width: auto;
+  max-width: none;
+  margin: 12px 16px 0;
+  padding: 48px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--panel);
+}
+.risks h2, .how h2 {
+  margin: 0 0 20px;
+  font: 600 32px/1.2 "Golos Text", Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+.risk-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.risk-card { margin: 0; padding: 22px; border-radius: 20px; background: var(--sage); }
+.risk-icon { display: block; color: var(--green-2); }
+.risk-card h3 { margin: 12px 0 8px; font-size: 18px; font-weight: 600; }
+.risk-card p { margin: 0; font-size: 16px; line-height: 1.45; }
+.risk-note { margin: 16px 0 0; font-size: 13px; color: rgba(35, 54, 45, .7); }
+.how { padding-bottom: 40px; }
+.how-track { display: flex; align-items: flex-start; }
+.how-step { flex: 1 1 0; min-width: 0; }
+.how-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green-2);
+}
+.how-step h3 { margin: 12px 0 6px; font-size: 18px; font-weight: 600; }
+.how-step p { margin: 0; font-size: 16px; line-height: 1.45; max-width: 30ch; }
+.how-link {
+  flex: 0 0 clamp(24px, 5vw, 72px);
+  height: 2px;
+  margin-top: 21px;
+  border-radius: 2px;
+  background: #c3d0ba;
+}
+/* Заявка и подвал */
+.order-area { margin-top: 12px; }
+.order-area h2 { margin-bottom: 28px; font: 650 32px/1.12 "Golos Text", Arial, sans-serif; letter-spacing: -.02em; }
+.order-area input:not([type=hidden]), .order-area textarea {
+  border: 0;
+  border-bottom: 1px solid rgba(35, 54, 45, .35);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1.4 "Golos Text", Arial, sans-serif;
+}
+.order-area .field input, .order-area .field textarea { min-height: 44px; padding: 8px 12px; }
+.order-area .field input:focus, .order-area .field textarea:focus { border-bottom-color: var(--green-2); }
+.order-area .chip span {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--ink);
+  font-size: 15px;
+}
+.order-area .chip input:checked + span { background: var(--green-2); color: #fff; }
+.order-area .form-note { margin-top: 16px; color: var(--green-2); font-size: 13px; }
+.order-area .quote-summary { color: var(--ink); border-left-color: var(--green-2); }
+footer {
+  background: transparent;
+  color: var(--ink-60);
+  padding: 16px 16px 24px;
+  font: inherit;
+  font-size: 13px;
+}
+@media (min-width: 761px) {
+  .bento { width: 100%; }
+}
+@media (max-width: 760px) {
+  .mast { gap: 12px; height: auto; padding: 10px 12px; }
+  .mark { font-size: 24px; padding: 11px 0; }
+  .mast > span, .mast > small { display: none; }
+  .mast-actions { gap: 10px; }
+  .mast-tel, .mast-hours { display: none; }
+  .mast-tg { height: 44px; padding: 0 16px; border-width: 1.5px; }
+  .mast-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--ink);
+  }
+  .bento { display: flex; flex-direction: column; gap: 12px; padding: 0 12px 12px; }
+  .bento-left { min-height: 0; padding: 20px; border-radius: 24px; }
+  .opening h1 { font-size: clamp(56px, 15vw, 80px); max-width: 7ch; }
+  .opening .sub-main { display: none; }
+  .opening .sub-short { display: block; margin: 14px 0 0; font-size: 16px; max-width: 24ch; color: rgba(255,255,255,.8); }
+  .trust { display: none; }
+  .trust-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: #fff;
+  }
+  .trust-line .tick { flex: 0 0 auto; color: #fff; }
+  .waybill { margin-top: 16px; padding: 14px; border-radius: 16px; }
+  .waybill .wb-head { padding: 0; margin-bottom: 10px; }
+  .waybill #calc { padding: 0; }
+  .tile small { white-space: normal; }
+  .waybill .wb-row { margin-bottom: 14px; }
+  .bento-photo { min-height: 0; height: 220px; border-radius: 20px; }
+  .bento-photo2 { display: none; }
+  .bento-tile { min-height: 0; padding: 20px; border-radius: 24px; }
+  .phrase { font-size: 32px; }
+  .risks, .how, .order-area {
+    margin: 12px 12px 0;
+    padding: 20px;
+    border-radius: 24px;
+  }
+  .risks h2, .how h2 { font-size: 24px; }
+  .order-area h2 { font-size: 24px; }
+  .risk-cards { grid-template-columns: 1fr; gap: 12px; }
+  .risk-card { padding: 18px; }
+  .how-track { flex-direction: column; gap: 16px; }
+  .how-link { display: none; }
+  footer { padding: 12px 12px 24px; }
+}

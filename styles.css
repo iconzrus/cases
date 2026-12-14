@@ -26,7 +26,7 @@ body {
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3, p, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 button { font: inherit; }
 
 /* Интерактив: переходы 200ms, видимый hover, фокус-рамка */
@@ -115,6 +115,12 @@ section { scroll-margin-top: 78px; }
   font-size: 16px;
 }
 .head-nav a:hover { color: var(--acid); }
+.head-nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--acid);
+}
 .head-cta { min-height: 44px; padding: 6px 16px; font-size: 16px; }
 
 /* Тихая текстовая ссылка рядом с главной кнопкой */
@@ -221,6 +227,7 @@ section { scroll-margin-top: 78px; }
 .span6 { grid-column: span 6; }
 .card-film { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
 .film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; align-self: center; }
+.card-concert .film-video { align-self: stretch; height: auto; }
 .film-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
 .film-copy .review-head { padding: 4px 12px 12px; }
 .film-link { text-decoration: underline; text-underline-offset: 3px; }
@@ -259,13 +266,10 @@ section { scroll-margin-top: 78px; }
 .review-name { font-size: 16px; font-weight: 600; }
 .review-stars { font-size: 14px; color: var(--acid); letter-spacing: 2px; }
 .review-meta { font-size: 14px; color: var(--muted); }
-.work-phrase {
-  border-radius: 12px;
-  background: var(--surface-2);
-  padding: 22px 24px;
-  font-size: 26px;
-  line-height: 1.25;
-  font-weight: 500;
+.work-quote mark { background: none; color: var(--acid); }
+.card-assistant .work-quote p, .card-parsing .work-quote p { font-size: 20px; }
+@media (max-width: 740px) {
+  .card-assistant .work-quote p, .card-parsing .work-quote p { font-size: 18px; }
 }
 .work-quote { display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .work-quote p { font-size: 18px; line-height: 1.5; }
@@ -303,8 +307,8 @@ video:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
   .reels-copy { grid-column: 1 / -1; }
 }
 
-.sverka { padding-top: 112px; }
 .sverka-box {
+  margin-top: 16px;
   background: var(--surface);
   border-radius: 24px;
   padding: 40px;
@@ -314,7 +318,7 @@ video:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
   align-items: center;
 }
 .sverka-copy { min-width: 0; }
-.sverka-copy h2 { font-size: clamp(26px, 3.2vw, 40px); margin-bottom: 14px; }
+.sverka-copy h3 { font-size: clamp(26px, 3.2vw, 40px); margin-bottom: 14px; font-weight: 700; }
 .sverka-lead { font-size: 16px; color: var(--muted); margin-bottom: 20px; }
 .sverka-label { font-size: 16px; color: var(--muted); margin-bottom: 10px; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
@@ -338,7 +342,7 @@ video:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
-.phead h3 { font-size: 16px; font-weight: 500; }
+.phead h4 { font-size: 16px; font-weight: 500; margin: 0; }
 .rtable { display: flex; flex-direction: column; gap: 6px; }
 .rhead, .rrow {
   display: grid;
@@ -383,9 +387,13 @@ video:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
 .prices-lead { font-size: clamp(18px, 1.6vw, 22px); color: var(--muted); max-width: 52ch; margin-top: 12px; }
 .prices-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   margin-top: 32px;
+}
+.prices-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 741px) and (max-width: 1100px) {
+  .prices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .price-card {
   background: var(--surface);
@@ -401,6 +409,26 @@ video:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
 .price-num { font-size: 26px; font-weight: 600; color: var(--text); margin-top: auto; }
 .prices-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 28px; }
 .prices-discount { font-size: 14px; color: var(--muted); }
+
+/* Steps */
+.steps { padding-top: 112px; }
+.steps h2 { font-size: clamp(26px, 3.2vw, 40px); }
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.steps-list li { font-size: 18px; }
+.step-num { color: var(--acid); font-weight: 600; }
+
+/* Страница видео */
+.page-video .hero-panel { grid-template-columns: minmax(0, 1fr); }
+.page-video .hero-lead { max-width: 52ch; }
+.page-video .works { padding-top: 112px; }
+.nw { white-space: nowrap; }
 
 /* FAQ */
 .faq { padding-top: 112px; }
@@ -519,7 +547,6 @@ html.js [data-reveal].is-in {
   .hero-lead { order: 3; font-size: 16px; max-width: none; margin-bottom: 16px; }  .hero-actions { order: 4; margin-bottom: 10px; }
   .hero-actions .btn { flex: 1 1 100%; min-height: 52px; }
   .hero-note { order: 5; font-size: 16px; }
-  .work-phrase { font-size: 22px; padding: 20px; }
   .works { padding-top: 64px; }
   .works-grid { grid-template-columns: 1fr; gap: 14px; }
   .card-transport, .card-assistant, .span6, .card-film { grid-column: auto; }
@@ -530,7 +557,6 @@ html.js [data-reveal].is-in {
   .reel { scroll-snap-align: start; }
   .work-quote footer { flex-direction: column; align-items: flex-start; gap: 2px; }
   .work-quote footer a { padding-block: 4px; }
-  .sverka { padding-top: 64px; }
   .sverka-box { grid-template-columns: 1fr; padding: 20px; }
   .rhead { display: none; }
   .rrow {
@@ -544,7 +570,10 @@ html.js [data-reveal].is-in {
   .rrow .col-1c { grid-area: c1c; }
   .rrow .col-bank { grid-area: bank; }
   .prices { padding-top: 64px; }
-  .prices-grid { grid-template-columns: 1fr; gap: 14px; }
+  .prices-grid, .prices-grid--two { grid-template-columns: 1fr; gap: 14px; }
+  .steps { padding-top: 64px; }
+  .steps-list { grid-template-columns: 1fr; gap: 14px; }
+  .page-video .works { padding-top: 64px; }
   .faq { padding-top: 64px; }
   .contact-wrap { padding-top: 64px; }
   .contact-actions { flex-direction: column; align-items: stretch; }

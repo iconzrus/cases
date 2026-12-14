@@ -1,0 +1,147 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ГрузПуть. Переезд в Москве</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="integrated.css"></head><body class="integrated">
+<header class="mast"><a href="#main" class="mark">ГрузПуть</a><span>Москва</span><small>Демо-сайт</small><div class="mast-actions"><span class="mast-hours">Ежедневно 8:00–22:00</span><a class="mast-tel" href="tel:+74950000000">+7 495 000-00-00</a><a class="mast-tg" href="https://t.me/iconzrus">Telegram</a><a class="mast-call" href="tel:+74950000000" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.3-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.4A2 2 0 0 1 4.5 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 10.2a16 16 0 0 0 6 6l1.6-1.6a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></a></div></header>
+<main id="main">
+<section class="bento">
+<div class="bento-left"><div class="opening"><h1>Переезд по Москве</h1><p class="sub-main">Подберите машину и грузчиков. Стоимость согласуем до выезда.</p><p class="sub-short">Машина и грузчики с ценой за 30 секунд</p>
+<ul class="trust" aria-label="Почему нам доверяют">
+  <li>Оплата после переезда</li>
+  <li>Цена в договоре</li>
+  <li>Упаковка включена</li>
+</ul>
+<p class="trust-line"><svg class="tick" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8"/></svg>Цена в договоре, оплата после переезда</p></div>
+<aside class="waybill" aria-label="Калькулятор стоимости">
+  <h2 class="wb-head">Расчёт переезда</h2>
+  <form id="calc" novalidate>
+    <div class="wb-row">
+      <span class="wb-label">Машина</span>
+      <div class="tiles" role="radiogroup" aria-label="Машина">
+        <label class="tile"><input type="radio" name="car" value="1200" data-car="Газель" checked><span><b>Газель</b><small>1-комн. квартира</small></span></label>
+        <label class="tile"><input type="radio" name="car" value="1500" data-car="Газель Next"><span><b>Газель Next</b><small>2-комн. квартира</small></span></label>
+        <label class="tile"><input type="radio" name="car" value="2200" data-car="Грузовик 5 т"><span><b>Грузовик 5 т</b><small>3+ комнаты</small></span></label>
+      </div>
+    </div>
+    <div class="wb-row wb-pair">
+      <div class="wb-stepper">
+        <span class="wb-label">Часы</span>
+        <div class="stepper">
+          <button type="button" data-step="hours" data-d="-1" aria-label="Меньше часов">&minus;</button>
+          <output id="hours">2</output>
+          <button type="button" data-step="hours" data-d="1" aria-label="Больше часов">+</button>
+        </div>
+      </div>
+      <div class="wb-stepper">
+        <span class="wb-label">Грузчики</span>
+        <div class="stepper">
+          <button type="button" data-step="movers" data-d="-1" aria-label="Меньше грузчиков">&minus;</button>
+          <output id="movers">0</output>
+          <button type="button" data-step="movers" data-d="1" aria-label="Больше грузчиков">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="wb-total">
+      <span class="wb-label">Итого</span>
+      <strong id="total" class="wb-sum">от 3&nbsp;600&nbsp;₽</strong>
+      <span id="calc-summary" class="wb-summary">Газель, 2 часа, без грузчиков</span>
+      <span class="wb-note">Точную цену подтвердит диспетчер</span>
+    </div>
+    <button type="submit" class="btn btn-lime btn-wide">Отправить расчёт диспетчеру</button>
+  </form>
+</aside></div>
+<figure class="bento-photo">
+  <img src="move.png" alt="Грузчики загружают мебель в машину при переезде">
+  <figcaption class="photo-pill"><svg class="tick" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8"/></svg>Оплата после переезда</figcaption>
+</figure>
+<figure class="bento-photo bento-photo2">
+  <img src="move.png" alt="Машина с вещами на переезде" id="photo2">
+</figure>
+<div class="bento-tile">
+  <p class="phrase">Цена в договоре. Без доплат на месте.</p>
+  <p class="phrase-sub">Фиксируем адреса, время подачи и стоимость до начала работ.</p>
+</div>
+</section>
+<section class="risks"><h2>Что будет, если что-то пойдёт не так</h2>
+<div class="risk-cards">
+  <article class="risk-card">
+    <svg class="risk-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/><path d="M2 18h20"/><path d="M6 10V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M9 18v2M15 18v2"/></svg>
+    <h3>Поцарапали мебель</h3>
+    <p>Фиксируем состояние вещей при вас до погрузки. Повреждение по нашей вине возмещаем по договору.</p>
+  </article>
+  <article class="risk-card">
+    <svg class="risk-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <h3>Переезд затянулся</h3>
+    <p>Цену за часы фиксируем в договоре. Если опоздали мы, ожидание не оплачиваете.</p>
+  </article>
+  <article class="risk-card">
+    <svg class="risk-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.3-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.4A2 2 0 0 1 4.5 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 10.2a16 16 0 0 0 6 6l1.6-1.6a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+    <h3>Не приехали в срок</h3>
+    <p>Диспетчер звонит за час до подачи машины. Опоздание больше 30 минут: скидка на заказ.</p>
+  </article>
+</div>
+<p class="risk-note">Демо-сайт: условия показаны как пример договора перевозчика.</p>
+</section>
+<section class="how"><h2>Как проходит переезд</h2>
+<div class="how-track">
+  <div class="how-step">
+    <span class="how-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2"/></svg></span>
+    <h3>Расчёт</h3>
+    <p>Цена из калькулятора приходит диспетчеру, он перезванивает за 10 минут</p>
+  </div>
+  <span class="how-link" aria-hidden="true"></span>
+  <div class="how-step">
+    <span class="how-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14l2 2 4-4"/></svg></span>
+    <h3>Договор</h3>
+    <p>Фиксируем цену, адреса и время подачи</p>
+  </div>
+  <span class="how-link" aria-hidden="true"></span>
+  <div class="how-step">
+    <span class="how-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
+    <h3>Переезд</h3>
+    <p>Грузчики упаковывают и везут, оплата после выгрузки</p>
+  </div>
+</div>
+</section>
+<section id="request" class="order-area"><h2>Заявка на переезд</h2><form class="request-form" id="order" novalidate>
+  <p class="quote-summary" id="quote-summary" hidden></p>
+  <input type="hidden" name="estimate" id="estimate">
+  <div class="form-grid">
+    <label class="field">
+      <span class="mono">Имя *</span>
+      <input type="text" name="name" required autocomplete="name">
+    </label>
+    <label class="field">
+      <span class="mono">Телефон *</span>
+      <input type="tel" name="phone" required autocomplete="tel">
+    </label>
+  </div>
+  <fieldset class="chips">
+    <legend class="mono">Что везём</legend>
+    <label class="chip"><input type="checkbox" name="cargo" value="Переезд"><span>Переезд</span></label>
+    <label class="chip"><input type="checkbox" name="cargo" value="Стройматериалы"><span>Стройматериалы</span></label>
+    <label class="chip"><input type="checkbox" name="cargo" value="Мебель"><span>Мебель</span></label>
+    <label class="chip"><input type="checkbox" name="cargo" value="Другое"><span>Другое</span></label>
+  </fieldset>
+  <div class="form-grid">
+    <label class="field">
+      <span class="mono">Откуда</span>
+      <input type="text" name="from">
+    </label>
+    <label class="field">
+      <span class="mono">Куда</span>
+      <input type="text" name="to">
+    </label>
+  </div>
+  <div class="form-grid">
+    <label class="field">
+      <span class="mono">Дата</span>
+      <input type="date" name="date">
+    </label>
+    <label class="field">
+      <span class="mono">Комментарий</span>
+      <textarea name="comment" id="comment" rows="2"></textarea>
+    </label>
+  </div>
+  <button type="submit" class="btn btn-signal btn-wide">Отправить заявку</button>
+  <p class="form-note" id="form-note" hidden>Это демо-сайт, заявка не отправлена</p>
+</form></section></main>
+<footer>Демонстрационная концепция. Изображение создано для макета.</footer>
+<script src="app.js"></script></body></html>
