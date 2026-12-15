@@ -195,3 +195,11 @@
 .pr-side{position:absolute;right:0;top:0;bottom:0;width:min(44vw,1681px);pointer-events:none}
 .pr-side .pr-robot{position:sticky;top:0;right:auto;bottom:auto;display:block;width:100%;height:min(100svh,1312px)}
 @media(max-aspect-ratio:4/5){.pr-side{display:none}}
+
+/* вопросы: ночная зона вместе с контактом */
+#faq{background:var(--night);color:var(--snow);padding:clamp(72px,12vh,150px) var(--pad);display:grid;grid-template-columns:4fr 8fr;column-gap:3vw;align-items:start}
+.fq-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vh,84px) 4vw;margin:0}
+.fq-list dt{font-weight:700;font-size:clamp(22px,2vw,46px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.fq-list dd{margin:clamp(10px,1.4vh,18px) 0 0;font-weight:500;font-size:clamp(18px,1.35vw,32px);line-height:1.42;max-width:26em;color:rgba(242,245,246,.82);text-wrap:pretty}
+@media(max-aspect-ratio:4/5){#faq{display:block}.fq-list{grid-template-columns:1fr;gap:32px;margin-top:32px}}
+@media(max-aspect-ratio:4/5) and (min-width:700px){.fq-list{grid-template-columns:1fr 1fr}}
