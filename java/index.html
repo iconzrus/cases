@@ -1,114 +1,89 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Подготовка к собеседованию по Java и менторство: Юрий Бишель</title>
-<meta name="description" content="Готовлю к собеседованиям на Java backend: Spring, Kafka, SQL, многопоточность. Пробное интервью и разбор ответов. 2&nbsp;000&nbsp;₽ за час.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Шрифты: Fira Sans Extra Condensed 500;600 и Golos Text 400;500;600 -->
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
-</head>
-<body>
-<header class="top">
-  <div class="container top-in">
-    <a class="brand" href="../">Юрий Бишель</a>
-    <nav class="menu" aria-label="Разделы">
-      <a class="menu-link" href="../dev/">Сайты и автоматизация</a>
-      <a class="menu-link" href="../video/">Видео</a>
-      <a class="menu-link" href="../java/" aria-current="page">Обучение Java</a>
-      <a class="menu-link" href="https://t.me/iconzrus">Telegram</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container">
-    <div class="flow flow--small">
-      <div class="flow-head">
-        <div class="flow-intro">
-          <h1>Подготовка к собеседованию по Java и менторство</h1>
-          <p>Senior Java Developer в Московской бирже. Разбираем вопросы на задачах из продакшена, чтобы на интервью вы отвечали своими словами.</p>
-        </div>
-      </div>
-      <div class="flow-conn" aria-hidden="true"></div>
-      <div class="gateway" role="img" aria-label="Выберите направление"><span class="gateway-x"></span></div>
-      <div class="branches">
-        <svg class="fan" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true">
-          <path vector-effect="non-scaling-stroke" d="M0 150 H36"/>
-          <path vector-effect="non-scaling-stroke" d="M36 50 V250"/>
-          <path vector-effect="non-scaling-stroke" class="br1" d="M36 50 H104"/>
-          <path vector-effect="non-scaling-stroke" class="br2" d="M36 150 H104"/>
-          <path vector-effect="non-scaling-stroke" class="br3 on" d="M36 250 H104"/>
-          <path vector-effect="non-scaling-stroke" class="t1" d="M97 43 L106 50 L97 57"/>
-          <path vector-effect="non-scaling-stroke" class="t2" d="M97 143 L106 150 L97 157"/>
-          <path vector-effect="non-scaling-stroke" class="t3 on" d="M97 243 L106 250 L97 257"/>
-        </svg>
-        <a class="task" href="../dev/"><span class="task-name">Сайты, боты и автоматизация</span></a>
-        <a class="task" href="../video/"><span class="task-name">Рилс, шортс и <span class="nw">ИИ-видео</span></span></a>
-        <a class="task" href="../java/" aria-current="page"><span class="task-name">Java: обучение и собеседования</span></a>
-      </div>
-    </div>
-    <div class="hero-cta">
-      <a class="btn" href="https://t.me/iconzrus">Написать в Telegram</a>
-    </div>
-  </div>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Готовлю к собеседованиям на Java backend: Spring, Kafka, SQL, многопоточность. Пробное интервью и разбор ответов. 2 000 ₽ за час.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://iconzrus.github.io/cases/java/">
+<meta property="og:title" content="Подготовка к собеседованию по Java и менторство: Юрий Бишель"><meta property="og:description" content="Готовлю к собеседованиям на Java backend: Spring, Kafka, SQL, многопоточность. Пробное интервью и разбор ответов. 2 000 ₽ за час.">
+<meta property="og:image" content="https://iconzrus.github.io/cases/assets/og-java.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://iconzrus.github.io/cases/java/"><title>Подготовка к собеседованию по Java и менторство: Юрий Бишель</title>
+<style>
+@font-face{font-family:T;src:url(../fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%}
+:root{--bgA:#be4520;--bgB:#668ca4;--pad:clamp(20px,3.6vw,96px)}
+@media(min-aspect-ratio:22/10){:root{--pad:5.6vw}}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+body{background:var(--bgA);color:#0d0706;font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative}
+.gl{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none}
+.sc{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;padding:0 var(--pad);background:var(--bgA)}
+.sc.b{background:var(--bgB);color:#fff}
+.shot{position:absolute;inset:0;z-index:0}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sc.a .shot img{object-position:34% 30%}
+.sc.b .shot img{object-position:46% 35%}
+.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:flex-start;gap:clamp(24px,4vw,72px);padding:clamp(20px,3.4vh,40px) var(--pad);font-weight:600;font-size:clamp(16px,1.15vw,22px);color:#0d0706}
+.on-b .top{color:#fff;justify-content:space-between}
+nav{display:flex;gap:1.8em}
+nav a{padding:.5em 0;margin:-.5em 0}
+.t{position:relative;z-index:2;transform-origin:0 0;margin:auto 0 clamp(32px,8vh,96px)}
+h1{font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;line-height:.84;font-size:clamp(68px,min(9.6vw,21vh),250px)}
+h2{font-weight:420;font-stretch:120%;letter-spacing:-.045em;line-height:.98;font-size:clamp(34px,min(4.7vw,11vh),112px)}
+p{font-weight:600;max-width:27em;margin:clamp(18px,3vh,34px) 0;font-size:clamp(17px,1.25vw,24px);line-height:1.42;text-wrap:pretty}
+.btn{display:inline-block;background:#0d0706;color:#fff;font-weight:700;font-size:clamp(17px,1.2vw,22px);padding:1.05em 1.6em;border-radius:99px;transition:transform .2s}
+.sc.b .btn{background:#e2492f}
+@media(min-aspect-ratio:4/5){.sc.b .t p{max-width:23em}}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-aspect-ratio:4/5){
+.top{justify-content:space-between}
+.sc{padding-top:clamp(64px,10vh,104px)}
+.t{order:1;margin:2.5vh 0 0}
+p{margin:14px 0 18px}
+.shot{order:2;position:relative;inset:auto;flex:1;min-height:38svh;margin:12px calc(-1 * var(--pad)) 0}
+:root{--bgA:#c54a21}
+.sc.a .shot img{object-position:77% 40%}
+.shot img{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+.sc.b .shot img{object-position:60% 60%}
+}
+.fly .flight{height:290vh}
+.fly .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.fly .sc{position:absolute;inset:0;height:100%;min-height:0}
+.fly .gl{display:block}
+.fly .sc.b{visibility:hidden}
+.fly.ready .gl{opacity:1}
+.fly.ready .shot{visibility:hidden}
+@media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
+</style>
+<link rel="stylesheet" href="../css/page.css?v=3">
+<style>
+.j-page h1{font-size:clamp(50px,min(7.6vw,16.5vh),210px);line-height:.9}
+.j-page .t{z-index:3}
+.j-page #formats{background:var(--night);color:var(--snow);padding:clamp(56px,9svh,120px) var(--pad) clamp(88px,15vh,190px)}
+.j-fm{display:grid;grid-template-columns:7fr 5fr;gap:12px 5vw;align-items:baseline;padding:clamp(28px,5vh,60px) 0}
+.j-fm+.j-fm{border-top:1px solid rgba(242,245,246,.2)}
+.j-page #topics{background:var(--fog);color:var(--ink);padding:clamp(88px,15vh,190px) var(--pad)}
+.pg .j-big{font-weight:600;font-size:clamp(28px,4.1vw,104px);line-height:1.1;letter-spacing:-.025em;max-width:21em;text-wrap:balance}
+.j-page #prices{display:flex;align-items:center;min-height:min(100svh,1312px)}
+.j-sum{font-weight:900;font-stretch:75%;font-size:clamp(76px,min(11.5vw,26vh),290px);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.j-sum small{display:block;font-size:.36em;font-weight:700;font-stretch:100%;letter-spacing:-.02em;margin-top:.3em}
+.pg .j-after{margin-top:clamp(24px,4vh,48px);max-width:22em}
+@media(max-aspect-ratio:4/5){.j-fm{grid-template-columns:1fr}.j-page #prices{display:block;min-height:0}}
+</style></head><body class="j-page on-b"><main id="top">
+<div class="stage"><header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/">Видео</a><a href="../java/" aria-current="page"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
+<section class="sc b"><div class="shot"><img src="../img/beach.webp" alt="Робот-гигант наклонился к человеку с ноутбуком"></div><div class="t"><h1>Подготовка<br>к интервью<br>по Java</h1><p>Senior Java Developer в Московской бирже. Разбираем вопросы на задачах из продакшена, чтобы на интервью вы отвечали своими словами.</p><a class="btn" href="https://t.me/iconzrus">Написать в Telegram</a></div></section>
+<div class="sc-b-fade" aria-hidden="true"></div></div>
+<section id="formats" class="pg"><h2 class="vh">Форматы</h2>
+<div class="j-fm"><h3>Пробное собеседование</h3><p>Час вопросов как на реальном интервью, потом разбор: что ответили хорошо и что подтянуть.</p></div>
+<div class="j-fm"><h3>Подготовка к собеседованию</h3><p>План по темам под вашу вакансию и срок, практика и повторение до дня интервью.</p></div>
+<div class="j-fm"><h3>Менторство</h3><p>Помогаю с рабочими задачами на Java и смотрю ваш код.</p></div>
 </section>
-
-<section class="section">
-  <div class="container">
-    <h2>Форматы</h2>
-    <div class="format">
-      <h3>Пробное собеседование</h3>
-      <p>Час вопросов как на реальном интервью, потом разбор: что ответили хорошо и что подтянуть.</p>
-    </div>
-    <div class="format">
-      <h3>Подготовка к собеседованию</h3>
-      <p>План по темам под вашу вакансию и срок, практика и повторение до дня интервью.</p>
-    </div>
-    <div class="format">
-      <h3>Менторство</h3>
-      <p>Помогаю с рабочими задачами на Java и смотрю ваш код.</p>
-    </div>
-  </div>
+<section id="topics" class="pg"><h2 class="vh">Темы</h2><p class="j-big">Java Core, многопоточность, Spring, Hibernate и&nbsp;JPA, SQL и&nbsp;PostgreSQL, Kafka, тесты, архитектура микросервисов.</p></section>
+<section id="prices" class="pg prices"><div class="pr-side"><img class="pr-robot" src="../img/robot-side.webp" alt="" width="1681" height="1312" loading="lazy"></div><div class="pr-in"><h2 class="vh">Цена</h2><div class="j-sum">2 000 ₽<small>за час</small></div><p class="j-after">Первое занятие начинаем с короткого пробного интервью, чтобы понять, с чего начать.</p></div></section>
+<section id="contact" class="pg contact">
+<div class="ct-grid">
+<div class="ct-copy"><h2>Расскажите о&nbsp;цели</h2><p>Напишите, на какую позицию идёте и когда собеседование.</p><a class="btn" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать в Telegram</a></div>
+<div class="ct-photo"><img src="../media/owner.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy"></div>
+</div>
 </section>
-
-<section class="section">
-  <div class="container">
-    <h2>Темы</h2>
-    <p>Java Core, многопоточность, Spring, Hibernate и JPA, SQL и PostgreSQL, Kafka, тесты, архитектура микросервисов.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <h2>Цена</h2>
-    <p class="price-big">2&nbsp;000&nbsp;₽ за час</p>
-    <p class="price-note">Первое занятие начинаем с короткого пробного интервью, чтобы понять, с чего начать.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <h2>Напишите в Telegram</h2>
-    <p>Расскажите, на какую позицию идёте и когда собеседование.</p>
-    <div class="hero-cta">
-      <a class="btn" href="https://t.me/iconzrus">Написать в Telegram</a>
-    </div>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="container foot-in">
-    <a class="brand" href="../">Юрий Бишель</a>
-    <div class="foot-links">
-      <a href="https://t.me/iconzrus">Telegram</a>
-      <a href="https://profi.ru/profile/BishelYV/">Профиль на Профи.ру</a>
-    </div>
-  </div>
-</footer>
-<script src="../assets/site.js"></script>
-</body>
-</html>
+<footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="../#works">Работы</a><a href="../video/">Видео</a><a href="../java/" aria-current="page"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
+</main>
+</body></html>

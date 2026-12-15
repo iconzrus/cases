@@ -203,3 +203,12 @@
 .fq-list dd{margin:clamp(10px,1.4vh,18px) 0 0;font-weight:500;font-size:clamp(18px,1.35vw,32px);line-height:1.42;max-width:26em;color:rgba(242,245,246,.82);text-wrap:pretty}
 @media(max-aspect-ratio:4/5){#faq{display:block}.fq-list{grid-template-columns:1fr;gap:32px;margin-top:32px}}
 @media(max-aspect-ratio:4/5) and (min-width:700px){.fq-list{grid-template-columns:1fr 1fr}}
+
+/* общее меню */
+.top nav{gap:clamp(14px,1.9vw,36px)}
+.top nav a[aria-current],.ft a[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;padding:28px var(--pad);background:var(--night);color:rgba(242,245,246,.82);font-weight:600;font-size:clamp(16px,1.15vw,22px);border-top:1px solid rgba(242,245,246,.16)}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px clamp(18px,1.9vw,36px)}
+.ft a{padding:.55em 0}
+.ft a:hover{color:#fff}
+@media(max-width:560px){.top .lg{display:none}.top{font-size:15px;gap:10px}.top nav{gap:13px}}
