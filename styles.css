@@ -580,3 +580,7 @@ html.js [data-reveal].is-in {
   .contact-actions .btn { min-height: 52px; }
   .contact-link { justify-content: center; }
 }
+
+/* Miniapp card */
+.card-miniapp .work-media img { aspect-ratio: 1440 / 880; }
+.card-miniapp .work-body { justify-content: center; }
