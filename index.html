@@ -1,341 +1,155 @@
-<!doctype html>
-<html lang="ru" class="no-js">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Юрий Бишель. Сайты, боты и автоматизация для бизнеса: лендинги, Telegram-боты, парсинг и скрипты для 1С и таблиц. Цены, отзывы, ответ в течение дня.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Юрий Бишель">
-  <meta property="og:url" content="https://iconzrus.github.io/cases/">
-  <meta property="og:title" content="Юрий Бишель: сайты, боты и автоматизация">
-  <meta property="og:description" content="Юрий Бишель. Сайты, боты и автоматизация для бизнеса: лендинги, Telegram-боты, парсинг и скрипты для 1С и таблиц. Цены, отзывы, ответ в течение дня.">
-  <meta property="og:image" content="https://iconzrus.github.io/cases/assets/og-main.png?v=2">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Юрий Бишель: сайты, боты и автоматизация">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Юрий Бишель: сайты, боты и автоматизация</title>
-  <script>document.documentElement.classList.replace('no-js', 'js')</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script defer src="motion.js?v=10"></script>
-</head>
-<body>
-  <header class="site-head" id="head">
-    <div class="shell head-bar">
-      <a class="brand" href="#top">Юрий Бишель</a>
-      <nav class="head-nav" aria-label="Разделы сайта">
-        <a href="#works">Работы</a>
-        <a href="video/">Видео</a>
-        <a href="#prices">Цены</a>
-        <a href="#faq">Вопросы</a>
-      </nav>
-      <a class="btn btn-outline head-cta" href="https://t.me/iconzrus"><span class="long">Написать в</span> Telegram</a>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-panel">
-      <div class="hero-copy">
-      <h1 class="hero-title" id="hero-title">Сайты, боты и автоматизация от разработчика из финтеха Мосбиржи</h1>
-      <div class="visitka" aria-hidden="false">
-        <img class="visitka-photo" src="assets/owner.webp" alt="Юрий Бишель" width="800" height="800">
-        <div class="visitka-info">
-          <span class="visitka-name">Юрий Бишель</span>
-          <a class="visitka-badge" href="https://profi.ru/profile/BishelYV/">★ 5,0 на Профи.ру</a>
-        </div>
-      </div>
-      <p class="hero-lead">Четыре года пишу на Java в финтехе Московской биржи. Раньше работал бухгалтером, поэтому таблицы, сверки и 1С знаю изнутри.</p>
-      <div class="hero-actions">
-        <a class="btn btn-acid" href="https://t.me/iconzrus">Обсудить задачу</a>
-        <a class="quiet-link" href="#works">Смотреть работы</a>
-      </div>
-      <p class="hero-note">Цену и срок называю до начала работ.</p>
-      </div>
-      <div class="hero-side">
-        <figure class="hero-portrait">
-          <img src="assets/owner.webp" alt="Юрий Бишель" width="800" height="800">
-          <a class="hero-badge" href="https://profi.ru/profile/BishelYV/">★ 5,0 на Профи.ру</a>
-        </figure>
-        <p class="hero-profi-note">Паспорт проверен, на Профи с 2022 года</p>
-      </div>
-      </div>
-    </section>
-
-    <section class="works shell" id="works" aria-labelledby="works-title">
-      <h2 id="works-title" data-reveal>Работы</h2>
-      <p class="section-sub" data-reveal>Отзывы приведены дословно, со ссылкой на профиль Профи.ру.</p>
-      <div class="sverka-box" id="sverka" data-reveal>
-        <div class="sverka-copy">
-          <h3 id="sverka-title">Сверка оплат 1С и банка</h3>
-          <p class="sverka-lead">Реальный заказ: сделал для клиента в Google Таблице. Таблица сама сравнивает выгрузку из 1С с банковской выпиской и показывает, где не сошлось. Бухгалтер смотрит только на расхождения.</p>
-          <p class="sverka-label">Данные клиента не показываю, панель справа работает на тестовых данных.</p>
-          <p class="sverka-label">Какие расхождения находит:</p>
-          <ul class="chips">
-            <li>Не оплачен</li>
-            <li>Оплачен частично</li>
-            <li>Переплата</li>
-            <li>Дубль оплаты</li>
-            <li>Платёж без счёта</li>
-            <li>Сверено по ИНН и сумме</li>
-          </ul>
-        </div>
-        <div class="sverka-demo">
-          <div class="panel">
-            <div class="phead">
-              <h4>Сверка оплат: 1С и выписка банка</h4>
-              <button class="btn recon-btn" id="recon-run" type="button">Сверить</button>
-            </div>
-            <div class="rtable" role="table" aria-label="Платежи: суммы в 1С и в банке">
-              <div class="rrow rhead" role="row">
-                <span class="rcell" role="columnheader">Плательщик</span>
-                <span class="rcell col-1c" role="columnheader">1С</span>
-                <span class="rcell col-bank" role="columnheader">Банк</span>
-                <span class="rcell" role="columnheader">Статус</span>
-              </div>
-              <div class="rrow" role="row" data-status="ok">
-                <span class="rcell pay" role="cell">ООО «Север»</span>
-                <span class="rcell num col-1c" role="cell">48 000</span>
-                <span class="rcell num col-bank" role="cell">48 000</span>
-                <span class="rcell status" role="cell">совпало</span>
-              </div>
-              <div class="rrow" role="row" data-status="ok">
-                <span class="rcell pay" role="cell">ИП Ковалёв</span>
-                <span class="rcell num col-1c" role="cell">12 500</span>
-                <span class="rcell num col-bank" role="cell">12 500</span>
-                <span class="rcell status" role="cell">совпало</span>
-              </div>
-              <div class="rrow" role="row" data-status="warn">
-                <span class="rcell pay" role="cell">ООО «Тандем»</span>
-                <span class="rcell num col-1c" role="cell">30 000</span>
-                <span class="rcell num col-bank" role="cell">27 000</span>
-                <span class="rcell status" role="cell">расхождение&nbsp;<span class="num">3 000</span></span>
-              </div>
-              <div class="rrow" role="row" data-status="ok">
-                <span class="rcell pay" role="cell">ООО «Луч»</span>
-                <span class="rcell num col-1c" role="cell">9 900</span>
-                <span class="rcell num col-bank" role="cell">9 900</span>
-                <span class="rcell status" role="cell">совпало</span>
-              </div>
-              <div class="rrow" role="row" data-status="warn2">
-                <span class="rcell pay" role="cell">ИП Рябова</span>
-                <span class="rcell num col-1c" role="cell">15 000</span>
-                <span class="rcell num col-bank" role="cell">нет</span>
-                <span class="rcell status" role="cell">нет в банке</span>
-              </div>
-              <div class="rrow" role="row" data-status="ok">
-                <span class="rcell pay" role="cell">ООО «Опора»</span>
-                <span class="rcell num col-1c" role="cell">22 400</span>
-                <span class="rcell num col-bank" role="cell">22 400</span>
-                <span class="rcell status" role="cell">совпало</span>
-              </div>
-            </div>
-            <p class="pfoot" id="recon-foot">Найдено <span class="count">2 расхождения</span> из 6 платежей</p>
-          </div>
-          <p class="panel-note">Пример на тестовых данных.</p>
-        </div>
-      </div>
-      <div class="works-grid">
-        <div class="work-card card-transport" data-reveal>
-          <div class="work-media"><img src="assets/transport.webp" alt="Сайт «ГрузПуть»: выбор машины, времени и грузчиков с расчётом цены" width="1440" height="880"></div>
-          <div class="work-body">
-            <h3>Сайт грузоперевозчика</h3>
-            <p class="work-result">Демо, компания вымышленная. Клиент выбирает машину, время и число грузчиков и сразу видит цену.</p>
-            <a class="btn btn-outline btn-small" href="gruzput/" target="_blank" rel="noopener">Открыть демо-сайт</a>
-          </div>
-        </div>
-        <div class="work-card card-assistant" data-reveal>
-          <div class="review-head">
-            <span class="review-avatar" aria-hidden="true">В</span>
-            <div class="review-who">
-              <span class="review-name">Влада</span>
-              <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span>
-              <span class="review-meta">30 ноября 2026, Настройка API</span>
-            </div>
-          </div>
-          <div class="work-body">
-            <h3>Подключение ИИ-ассистента по API</h3>
-            <blockquote class="work-quote">
-              <p>«Обратилась к Юрию за подключением APi для ИИ-ассистента на нашем сайте. Задача было не простая так как требований у нас было много, но он справился. Ключи настроил, интеграцию проверил, показал, как работает. Уложился в срок и бюджет. <mark>Сейчас бот отвечает клиентам автоматически, разгружает менеджеров.</mark>»</p>
-              <footer><a href="https://profi.ru/profile/BishelYV/">Отзыв на Профи.ру</a></footer>
-            </blockquote>
-          </div>
-        </div>
-        <div class="work-card card-film card-miniapp" data-reveal>
-          <div class="work-media"><img src="assets/miniapp.webp" alt="Три экрана мини-приложения: старт, анкета и взаимная симпатия" width="1440" height="880" loading="lazy"></div>
-          <div class="work-body">
-            <h3>Мини-приложение в Telegram</h3>
-            <p class="work-result">Демо знакомств по интересам: человек листает анкеты, ставит лайки, а при взаимной симпатии открывается контакт. Название и анкеты вымышленные, фото сгенерированы.</p>
-            <a class="btn btn-outline btn-small" href="dating-demo/" target="_blank" rel="noopener">Открыть демо</a>
-          </div>
-        </div>
-        <div class="work-card card-film" data-reveal>
-          <video class="film-video" controls preload="none" playsinline poster="reels/mafia.jpg" width="1280" height="720" aria-label="ИИ-видео: интро для игры в мафию">
-            <source src="reels/mafia.mp4" type="video/mp4">
-          </video>
-          <div class="film-copy">
-            <div class="work-body">
-              <h3>ИИ-видео: интро для игры в мафию</h3>
-              <p class="work-result">Персонаж выходит из лифта, снимает маску и читает монолог по сценарию клиентки. Полторы минуты.</p>
-              <blockquote class="work-quote">
-                <p>«Юрий учитывал все мои просьбы, тонкости, детали. Помогал с подбором голоса для видео, предлагал варианты… Замечательный результат, прекрасное ии-видео, все по сценарию…»</p>
-              </blockquote>
-            </div>
-            <div class="review-head">
-              <span class="review-avatar" aria-hidden="true">М</span>
-              <div class="review-who">
-                <span class="review-name">Мария</span>
-                <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span>
-                <a class="review-meta film-link" href="https://profi.ru/profile/BishelYV/">Отзыв на Профи.ру, 7 декабря 2026</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="work-card span6 card-parsing" data-reveal>
-          <div class="review-head">
-            <span class="review-avatar" aria-hidden="true">А</span>
-            <div class="review-who">
-              <span class="review-name">Арина</span>
-              <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span>
-              <span class="review-meta">5 декабря 2026, Парсинг</span>
-            </div>
-          </div>
-          <div class="work-body">
-            <h3>Консультация по парсингу</h3>
-            <blockquote class="work-quote">
-              <p>«Благодарю Юрия за консультацию по парсингу. <mark>Его помощь значительно ускорил мою работу.</mark> Рекомендую!»</p>
-              <footer><a href="https://profi.ru/profile/BishelYV/">Отзыв на Профи.ру</a></footer>
-            </blockquote>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="reels shell" id="reels" aria-labelledby="reels-title">
-      <div class="reels-grid">
-        <div class="reels-copy" data-reveal>
-          <h2 id="reels-title">Рилсы из длинных видео</h2>
-          <p>Беру запись эксперта и собираю из неё вертикальный ролик примерно на 30 секунд: сильная фраза в начале, субтитры, акценты, без лишних пауз.</p>
-          <p class="reels-note">Это демо. Собрал их из открытых видео с лицензией CC BY, авторы указаны в роликах.</p>
-          <a class="btn btn-outline btn-small" href="video/">Все видео и цены</a>
-        </div>
-        <figure class="reel" data-reveal>
-          <video controls preload="none" playsinline poster="reels/yurist.jpg" width="540" height="960" aria-label="Демо-рилс: юрист">
-            <source src="reels/yurist.mp4" type="video/mp4">
-          </video>
-          <figcaption>Юрист, 29 с</figcaption>
-        </figure>
-        <figure class="reel" data-reveal>
-          <video controls preload="none" playsinline poster="reels/psiholog.jpg" width="540" height="960" aria-label="Демо-рилс: психолог">
-            <source src="reels/psiholog.mp4" type="video/mp4">
-          </video>
-          <figcaption>Психолог, 30 с</figcaption>
-        </figure>
-        <figure class="reel" data-reveal>
-          <video controls preload="none" playsinline poster="reels/podcast.jpg" width="540" height="960" aria-label="Демо-рилс: подкаст">
-            <source src="reels/podcast.mp4" type="video/mp4">
-          </video>
-          <figcaption>Подкаст, 32 с</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="prices shell" id="prices" aria-labelledby="prices-title">
-      <h2 id="prices-title" data-reveal>С чего начать</h2>
-      <p class="prices-lead" data-reveal>Начнём с одной задачи. Пишете в Telegram, я за день называю цену и срок, потом делаю и показываю промежуточный результат.</p>
-      <div class="prices-grid">
-        <div class="price-card" data-reveal>
-          <h3>Telegram-бот</h3>
-          <p>Бот с одним сценарием: вопросы клиенту и ответы менеджеру.</p>
-          <p class="price-num">10 000 ₽</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>Автоматизация операции</h3>
-          <p>Сверка выгрузок, ежедневный сбор цен, отчёт по кнопке.</p>
-          <p class="price-num">9 000 ₽</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>Сайт или лендинг</h3>
-          <p>Одностраничник с формой или калькулятором.</p>
-          <p class="price-num">от 15 000 ₽</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>Подключение по API</h3>
-          <p>ИИ-ассистент на сайт, выгрузка заказов в таблицу.</p>
-          <p class="price-num">5 000 ₽</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>Парсинг</h3>
-          <p>Данные с одного сайта в таблицу.</p>
-          <p class="price-num">3 000 ₽</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>Excel и Google Таблицы</h3>
-          <p>Небольшая задача обычно 2–4 часа.</p>
-          <p class="price-num">2 000 ₽/ч</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>Монтаж рилс или шортс</h3>
-          <p>Отбор моментов, хук, субтитры, музыка. Цена за один ролик.</p>
-          <p class="price-num">от 3 000 ₽</p>
-        </div>
-        <div class="price-card" data-reveal>
-          <h3>ИИ-видео</h3>
-          <p>Ролик под песню, интро, рекламный ролик.</p>
-          <p class="price-num">от 5 000 ₽</p>
-        </div>
-      </div>
-      <div class="prices-cta" data-reveal>
-        <a class="btn btn-acid" href="https://t.me/iconzrus">Обсудить задачу</a>
-        <p class="prices-discount">На Профи.ру скидка 20% на первые три заказа.</p>
-      </div>
-    </section>
-
-    <section class="faq shell" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" data-reveal>Вопросы</h2>
-      <details class="faq-item" data-reveal>
-        <summary>Придётся менять 1С или CRM?</summary>
-        <p>Нет. Подключаюсь к тому, что у вас уже работает.</p>
-      </details>
-      <details class="faq-item" data-reveal>
-        <summary>Что если результат не подойдёт?</summary>
-        <p>Цену и срок согласуем до начала, промежуточный результат показываю по ходу. Правки в рамках задания входят в цену.</p>
-      </details>
-      <details class="faq-item" data-reveal>
-        <summary>Берёте маленькие задачи?</summary>
-        <p>Да. Небольшая задача в таблицах обычно занимает 2–4 часа.</p>
-      </details>
-      <details class="faq-item" data-reveal>
-        <summary>Кто будет делать?</summary>
-        <p>Я сам. Пишу на Java и Python, четыре года в финтехе, раньше работал бухгалтером.</p>
-      </details>
-    </section>
-
-    <section class="contact-wrap shell" id="contact" aria-labelledby="contact-title">
-      <div class="contact-card" data-reveal>
-        <h2 id="contact-title">Расскажите о задаче</h2>
-        <p>Напишите в Telegram, за день отвечу с ценой и сроком.</p>
-        <div class="contact-actions">
-          <a class="btn btn-dark" href="https://t.me/iconzrus">Написать в Telegram</a>
-          <a class="contact-link" href="https://profi.ru/profile/BishelYV/">Профиль на Профи.ру</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-foot">
-    <div class="shell foot-bar">
-      <a class="brand" href="#top">Юрий Бишель</a>
-      <nav class="foot-nav" aria-label="Контакты">
-        <a href="video/">Видео</a>
-        <a href="https://t.me/iconzrus">Telegram</a>
-        <a href="https://profi.ru/profile/BishelYV/">Профи.ру</a>
-      </nav>
-    </div>
-  </footer>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Юрий Бишель. Сайты, боты и автоматизация для бизнеса: лендинги, Telegram-боты, парсинг и скрипты для 1С и таблиц. Цены, отзывы, ответ в течение дня.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Юрий Бишель">
+<meta property="og:url" content="https://iconzrus.github.io/cases/">
+<meta property="og:title" content="Юрий Бишель: сайты, боты и автоматизация">
+<meta property="og:description" content="Юрий Бишель. Сайты, боты и автоматизация для бизнеса: лендинги, Telegram-боты, парсинг и скрипты для 1С и таблиц. Цены, отзывы, ответ в течение дня.">
+<meta property="og:image" content="https://iconzrus.github.io/cases/assets/og-robot.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Юрий Бишель: сайты, боты и автоматизация">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iconzrus.github.io/cases/"><title>Юрий Бишель: сайты, боты и автоматизация</title><style>
+@font-face{font-family:T;src:url(fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%}
+:root{--bgA:#be4520;--bgB:#668ca4;--pad:clamp(20px,3.6vw,96px)}
+@media(min-aspect-ratio:22/10){:root{--pad:5.6vw}}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+body{background:var(--bgA);color:#0d0706;font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative}
+.gl{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none}
+.sc{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;padding:0 var(--pad);background:var(--bgA)}
+.sc.b{background:var(--bgB);color:#fff}
+.shot{position:absolute;inset:0;z-index:0}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sc.a .shot img{object-position:34% 30%}
+.sc.b .shot img{object-position:46% 35%}
+.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:flex-start;gap:clamp(24px,4vw,72px);padding:clamp(20px,3.4vh,40px) var(--pad);font-weight:600;font-size:clamp(16px,1.15vw,22px);color:#0d0706}
+.on-b .top{color:#fff;justify-content:space-between}
+nav{display:flex;gap:1.8em}
+nav a{padding:.5em 0;margin:-.5em 0}
+.t{position:relative;z-index:2;transform-origin:0 0;margin:auto 0 clamp(32px,8vh,96px)}
+h1{font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;line-height:.84;font-size:clamp(68px,min(9.6vw,21vh),250px)}
+h2{font-weight:420;font-stretch:120%;letter-spacing:-.045em;line-height:.98;font-size:clamp(34px,min(4.7vw,11vh),112px)}
+p{font-weight:600;max-width:27em;margin:clamp(18px,3vh,34px) 0;font-size:clamp(17px,1.25vw,24px);line-height:1.42;text-wrap:pretty}
+.btn{display:inline-block;background:#0d0706;color:#fff;font-weight:700;font-size:clamp(17px,1.2vw,22px);padding:1.05em 1.6em;border-radius:99px;transition:transform .2s}
+.sc.b .btn{background:#e2492f}
+@media(min-aspect-ratio:4/5){.sc.b .t p{max-width:23em}}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-aspect-ratio:4/5){
+.top{justify-content:space-between}
+.sc{padding-top:clamp(64px,10vh,104px)}
+.t{order:1;margin:2.5vh 0 0}
+p{margin:14px 0 18px}
+.shot{order:2;position:relative;inset:auto;flex:1;min-height:38svh;margin:12px calc(-1 * var(--pad)) 0}
+:root{--bgA:#c54a21}
+.sc.a .shot img{object-position:77% 40%}
+.shot img{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+.sc.b .shot img{object-position:60% 60%}
+}
+.fly .flight{height:290vh}
+.fly .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.fly .sc{position:absolute;inset:0;height:100%;min-height:0}
+.fly .gl{display:block}
+.fly .sc.b{visibility:hidden}
+.fly.ready .gl{opacity:1}
+.fly.ready .shot{visibility:hidden}
+@media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
+</style>
+<link rel="stylesheet" href="css/page.css?v=1">
+</head><body><main id="top"><div class="flight"><div class="stage">
+<canvas class="gl" aria-hidden="true"></canvas>
+<div class="sc-b-fade" aria-hidden="true"></div>
+<header class="top"><a href="#top">Юрий Бишель</a><nav><a href="#works">Работы</a><a href="#prices">Цены</a></nav></header>
+<section class="sc a"><div class="shot"><img src="img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Робот<br>возьмёт<br>рутину</h1><p>Делаю сайты, ботов и автоматизацию. Четыре года пишу на Java в финтехе Московской биржи.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
+<section class="sc b"><div class="shot"><img src="img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Сайты, боты<br>и автоматизация</h2><p>Рутину делает робот, решения остаются за вами. Четыре года пишу на Java в финтехе Московской биржи.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
+</div></div>
+<section id="works" class="pg works">
+<h2 class="wk-h">Работы</h2>
+<article class="wk wk-transport"><div class="pg-grid">
+<div class="wk-media m-frame"><img src="media/transport.webp" alt="Сайт грузоперевозчика" width="2400" height="1467" loading="lazy"></div>
+<div class="wk-copy"><h3>Сайт грузоперевозчика на WordPress</h3><p class="wk-demo">Демо</p><p>Клиент выбирает машину, время и число грузчиков и сразу видит цену.</p><a class="wk-link" href="https://iconzrus.github.io/cases/wp-transport/" target="_blank" rel="noopener">Открыть живой сайт</a></div>
+</div></article>
+<article class="wk wk-mini"><div class="wk-reels-grid">
+<div class="wk-copy"><h3>Мини-апп знакомств в Telegram</h3><p class="wk-demo">Демо</p><p>Анкеты, лайки и взаимная симпатия. Контакт открывается, когда понравились друг другу.</p><a class="wk-link" href="https://iconzrus.github.io/cases/dating-demo/" target="_blank" rel="noopener">Открыть демо</a></div>
+<div class="wk-mini-track">
+<img src="media/mini-1.webp" alt="Экран входа" width="750" height="1520" loading="lazy">
+<img src="media/mini-2.webp" alt="Экран анкеты" width="750" height="1520" loading="lazy">
+<img src="media/mini-3.webp" alt="Экран взаимной симпатии" width="750" height="1520" loading="lazy">
+</div></div></article>
+</section>
+<section id="video" class="pg video">
+<h2 class="vd-h vh">Видео</h2>
+<div class="vd-grid">
+<article class="vd-item">
+<div class="vd-media m-frame"><video src="media/loop-mafia.mp4" poster="media/mafia.webp" muted loop playsinline preload="none" width="1920" height="1080"></video></div>
+<div class="vd-cap"><h3>ИИ-видео: интро для игры в мафию</h3><p>Полторы минуты.</p><a class="btn wk-play" href="media/mafia.mp4" data-full="media/mafia.mp4">Смотреть со звуком</a></div>
+</article>
+</div>
+<div class="wk-reels-grid vd-reels">
+<div class="wk-copy"><h3>Рилсы из длинных видео</h3><p>Это демо. Собрал их из открытых видео с лицензией CC BY, авторы указаны в роликах.</p></div>
+<div class="wk-reel-track">
+<button type="button" class="reel-btn m-scale" data-full="media/yurist.mp4" aria-label="Смотреть со звуком"><video src="media/loop-yurist.mp4" poster="media/yurist.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
+<button type="button" class="reel-btn m-scale" data-full="media/psiholog.mp4" aria-label="Смотреть со звуком"><video src="media/loop-psiholog.mp4" poster="media/psiholog.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
+<button type="button" class="reel-btn m-scale" data-full="media/podcast.mp4" aria-label="Смотреть со звуком"><video src="media/loop-podcast.mp4" poster="media/podcast.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
+</div>
+</div>
+</section>
+<section id="check" class="pg check">
+<div class="check-sticky"><div class="pg-grid check-grid">
+<div class="check-l"><h2>Нашлось два расхождения</h2><p>Реальный заказ: таблица сама сравнивает выгрузку из 1С с банковской выпиской и показывает, где не сошлось. Бухгалтер смотрит только на расхождения.</p></div>
+<div class="check-r">
+<table class="check-t"><thead><tr><th>Плательщик</th><th>1С</th><th>Банк</th><th>Статус</th></tr></thead><tbody>
+<tr><td>ООО «Север»</td><td>48 000</td><td>48 000</td><td class="st"><span>совпало</span></td></tr>
+<tr class="is-miss"><td>ООО «Тандем»</td><td>30 000</td><td>27 000</td><td class="st"><span>не хватает 3 000</span></td></tr>
+<tr><td>ООО «Луч»</td><td>9 900</td><td>9 900</td><td class="st"><span>совпало</span></td></tr>
+<tr class="is-miss"><td>ИП Рябова</td><td>15 000</td><td>нет</td><td class="st"><span>нет в банке</span></td></tr>
+<tr><td>ООО «Опора»</td><td>22 400</td><td>22 400</td><td class="st"><span>совпало</span></td></tr>
+</tbody></table>
+<p class="check-note">Пример на тестовых данных.</p>
+<div class="check-beam" aria-hidden="true"></div>
+</div>
+</div></div>
+</section>
+<section id="reviews" class="pg reviews">
+<div class="rv-grid">
+<h2 class="vh">Отзывы</h2>
+<blockquote class="rv rv-1"><p>«Сейчас бот отвечает клиентам автоматически, разгружает менеджеров.»</p><cite>Влада, настройка API</cite></blockquote>
+<div class="rv-row">
+<blockquote class="rv rv-2"><p>«Замечательный результат, прекрасное ии-видео, все по сценарию…»</p><cite>Мария, ИИ-видео</cite></blockquote>
+<blockquote class="rv rv-2"><p>«Его помощь значительно ускорил мою работу. Рекомендую!»</p><cite>Арина, парсинг</cite></blockquote>
+</div>
+<a class="rv-link" href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Отзывы на Профи.ру</a>
+</div>
+</section>
+<section id="prices" class="pg prices">
+<div class="pr-side"><img class="pr-robot" src="img/robot-side.webp" alt="" width="1681" height="1312" loading="lazy"></div>
+<div class="pr-in">
+<div class="pr-head"><h2>Цены</h2><p>Цену и срок называю до начала работ.</p></div>
+<ul class="pr-list">
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Telegram-бот</span><span class="pr-price">10 000 ₽</span><span class="pr-sub">Бот с одним сценарием: вопросы клиенту и ответы менеджеру.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Автоматизация операции</span><span class="pr-price">9 000 ₽</span><span class="pr-sub">Сверка выгрузок, ежедневный сбор цен, отчёт по кнопке.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Сайт или лендинг</span><span class="pr-price">от 15 000 ₽</span><span class="pr-sub">Одностраничник с формой или калькулятором.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Подключение по API</span><span class="pr-price">5 000 ₽</span><span class="pr-sub">ИИ-ассистент на сайт, выгрузка заказов в таблицу.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Парсинг</span><span class="pr-price">3 000 ₽</span><span class="pr-sub">Данные с одного сайта в таблицу.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Excel и Google Таблицы</span><span class="pr-price">2 000 ₽/ч</span><span class="pr-sub">Небольшая задача обычно 2‑4&nbsp;часа.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Монтаж рилс или шортс</span><span class="pr-price">от 3 000 ₽</span><span class="pr-sub">Отбор моментов, хук, субтитры, музыка. Цена за один ролик.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">ИИ-видео</span><span class="pr-price">от 5 000 ₽</span><span class="pr-sub">Интро или рекламный ролик.</span></a></li>
+</ul>
+</div>
+</section>
+<section id="contact" class="pg contact">
+<div class="ct-grid">
+<div class="ct-copy"><h2>Расскажите о&nbsp;задаче</h2><p>Напишите в Telegram, за день отвечу с ценой и сроком.</p><a class="btn" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать в Telegram</a></div>
+<div class="ct-photo"><img src="media/owner.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy"></div>
+</div>
+</section>
+</main>
+<dialog class="dlg" id="dlg"><button class="btn dlg-close" type="button">Закрыть</button><video class="dlg-video" controls playsinline preload="none"></video></dialog>
+<script src="js/eye.js?v=1"></script>
+<script src="js/page.js?v=1"></script>
+</body></html>
