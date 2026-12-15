@@ -53,9 +53,10 @@ p{margin:14px 0 18px}
 .fly.ready .shot{visibility:hidden}
 @media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
 </style>
-<link rel="stylesheet" href="../css/page.css?v=3">
+<link rel="stylesheet" href="../css/page.css?v=4">
 <style>
-.j-page h1{font-size:clamp(50px,min(7.6vw,16.5vh),210px);line-height:.9}
+.fly .flight{height:230vh}@media(max-aspect-ratio:4/5){.fly .flight{height:220vh}}
+.j-page h1{font-size:clamp(50px,min(5.9vw,16.5vh),210px);line-height:.9}
 .j-page .t{z-index:3}
 .j-page #formats{background:var(--night);color:var(--snow);padding:clamp(56px,9svh,120px) var(--pad) clamp(88px,15vh,190px)}
 .j-fm{display:grid;grid-template-columns:7fr 5fr;gap:12px 5vw;align-items:baseline;padding:clamp(28px,5vh,60px) 0}
@@ -67,10 +68,14 @@ p{margin:14px 0 18px}
 .j-sum small{display:block;font-size:.36em;font-weight:700;font-stretch:100%;letter-spacing:-.02em;margin-top:.3em}
 .pg .j-after{margin-top:clamp(24px,4vh,48px);max-width:22em}
 @media(max-aspect-ratio:4/5){.j-fm{grid-template-columns:1fr}.j-page #prices{display:block;min-height:0}}
-</style></head><body class="j-page on-b"><main id="top">
-<div class="stage"><header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/">Видео</a><a href="../java/" aria-current="page"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
-<section class="sc b"><div class="shot"><img src="../img/beach.webp" alt="Робот-гигант наклонился к человеку с ноутбуком"></div><div class="t"><h1>Подготовка<br>к интервью<br>по Java</h1><p>Senior Java Developer в Московской бирже. Разбираем вопросы на задачах из продакшена, чтобы на интервью вы отвечали своими словами.</p><a class="btn" href="https://t.me/iconzrus">Написать в Telegram</a></div></section>
-<div class="sc-b-fade" aria-hidden="true"></div></div>
+</style></head><body class="j-page" data-root="../"><main id="top">
+<div class="flight"><div class="stage">
+<canvas class="gl" aria-hidden="true"></canvas>
+<div class="sc-b-fade" aria-hidden="true"></div>
+<header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/">Видео</a><a href="../java/" aria-current="page"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
+<section class="sc a"><div class="shot"><img src="../img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Подготовка<br>к интервью<br>по Java</h1><p>Senior Java Developer в Московской бирже. Готовлю к собеседованиям и помогаю с рабочими задачами.</p><a class="btn" href="https://t.me/iconzrus">Написать в Telegram</a></div></section>
+<section class="sc b"><div class="shot"><img src="../img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Отвечаете<br>своими словами</h2><p>Разбираем вопросы на задачах из продакшена, чтобы на интервью вы не пересказывали заученное.</p><a class="btn" href="https://t.me/iconzrus">Написать в Telegram</a></div></section>
+</div></div>
 <section id="formats" class="pg"><h2 class="vh">Форматы</h2>
 <div class="j-fm"><h3>Пробное собеседование</h3><p>Час вопросов как на реальном интервью, потом разбор: что ответили хорошо и что подтянуть.</p></div>
 <div class="j-fm"><h3>Подготовка к собеседованию</h3><p>План по темам под вашу вакансию и срок, практика и повторение до дня интервью.</p></div>
@@ -86,4 +91,6 @@ p{margin:14px 0 18px}
 </section>
 <footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="../#works">Работы</a><a href="../video/">Видео</a><a href="../java/" aria-current="page"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
 </main>
+<script src="../js/eye.js?v=4"></script>
+<script src="../js/page.js?v=4"></script>
 </body></html>

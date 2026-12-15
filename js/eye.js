@@ -6,6 +6,7 @@
 
   if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.WebGL2RenderingContext) return;
+  const ROOT = doc.body.dataset.root || '';   // внутренние страницы: data-root="../"
   const canvas = doc.querySelector('canvas.gl');
   const flight = doc.querySelector('.flight');
   const stage = doc.querySelector('.stage');
@@ -395,16 +396,16 @@ void main(){
   doc.addEventListener('visibilitychange', () => { if (!doc.hidden) ensureLoop(); });
 
   // ---------- loading ----------
-  const lensUrl = window.innerWidth <= 900 ? 'img/lens-m.webp' : 'img/lens.webp';
-  Promise.allSettled([fetchBitmap('img/portrait.webp'), fetchBitmap('img/portrait-depth.webp')]).then((res) => {
+  const lensUrl = window.innerWidth <= 900 ? ROOT + 'img/lens-m.webp' : ROOT + 'img/lens.webp';
+  Promise.allSettled([fetchBitmap(ROOT + 'img/portrait.webp'), fetchBitmap(ROOT + 'img/portrait-depth.webp')]).then((res) => {
     if (dead) return;
     const a = res[0], d = res[1];
     if (a.status !== 'fulfilled') return;
     upload(T.portrait, a.value); E.hasPortrait = true;
     if (d.status === 'fulfilled') { upload(T.depthA, d.value); E.hasDepthA = true; }
     ensureLoop();
-    fetchBitmap('img/beach.webp').then((b) => { if (dead) return; upload(T.beach, b); E.hasBeach = true; }).catch(() => {});
-    fetchBitmap('img/beach-depth.webp').then((b) => { if (dead) return; upload(T.depthB, b); E.hasDepthB = true; }).catch(() => {});
+    fetchBitmap(ROOT + 'img/beach.webp').then((b) => { if (dead) return; upload(T.beach, b); E.hasBeach = true; }).catch(() => {});
+    fetchBitmap(ROOT + 'img/beach-depth.webp').then((b) => { if (dead) return; upload(T.depthB, b); E.hasDepthB = true; }).catch(() => {});
     fetchBitmap(lensUrl).then((b) => { if (dead) return; upload(T.lens, b); E.hasLens = true; }).catch(() => {});
   });
 

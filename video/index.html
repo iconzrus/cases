@@ -53,8 +53,9 @@ p{margin:14px 0 18px}
 .fly.ready .shot{visibility:hidden}
 @media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
 </style>
-<link rel="stylesheet" href="../css/page.css?v=3">
+<link rel="stylesheet" href="../css/page.css?v=4">
 <style>
+.fly .flight{height:230vh}@media(max-aspect-ratio:4/5){.fly .flight{height:220vh}}
 .v-page h1{font-size:clamp(58px,min(8.8vw,18vh),230px);line-height:.95}
 .v-page #video{padding-top:clamp(96px,15svh,190px)}
 .v-page .vd-reels{margin-top:0}
@@ -70,9 +71,14 @@ p{margin:14px 0 18px}
 .v-steps li::before{content:counter(s);color:var(--rust);font-weight:800}
 .v-two h2.v-sm{font-size:clamp(40px,min(4.4vw,10vh),110px);line-height:.92}
 @media(max-aspect-ratio:4/5){.v-two{grid-template-columns:1fr}}
-</style></head><body class="v-page"><main id="top">
-<div class="stage"><header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
-<section class="sc a"><div class="shot"><img src="../img/portrait.webp" alt="Голова робота со светящимся глазом-объективом"></div><div class="t"><h1>Рилс,<br>шортс и<br>ИИ‑видео</h1><p>Нарезаю короткие ролики из ваших длинных видео: хук в первую секунду, субтитры, акценты. Делаю ИИ-видео под задачу.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section></div>
+</style></head><body class="v-page" data-root="../"><main id="top">
+<div class="flight"><div class="stage">
+<canvas class="gl" aria-hidden="true"></canvas>
+<div class="sc-b-fade" aria-hidden="true"></div>
+<header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
+<section class="sc a"><div class="shot"><img src="../img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Рилс,<br>шортс и<br>ИИ‑видео</h1><p>Нарезаю короткие ролики из ваших длинных видео: хук в первую секунду, субтитры, акценты. Делаю ИИ-видео под задачу.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
+<section class="sc b"><div class="shot"><img src="../img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Из длинной записи<br>в короткие ролики</h2><p>Присылаете запись, я нахожу сильные моменты и собираю из них рилсы.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
+</div></div>
 <section id="video" class="pg video">
 <h2 class="vh">Работы</h2>
 <div class="wk-reels-grid vd-reels">
@@ -106,5 +112,6 @@ p{margin:14px 0 18px}
 <footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
 </main>
 <dialog class="dlg" id="dlg"><button class="btn dlg-close" type="button">Закрыть</button><video class="dlg-video" controls playsinline preload="none"></video></dialog>
-<script src="../js/page.js?v=3"></script>
+<script src="../js/eye.js?v=4"></script>
+<script src="../js/page.js?v=4"></script>
 </body></html>
