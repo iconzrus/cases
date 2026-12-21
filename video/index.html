@@ -60,12 +60,12 @@ p{margin:14px 0 18px}
 .v-page #video{padding-top:clamp(96px,15svh,190px)}
 .v-page .vd-reels{margin-top:0}
 .pg .v-note{margin-top:.8em;opacity:.72}
-.v-page #prices{background:var(--fog);color:var(--ink);min-height:0;padding:clamp(88px,15vh,190px) var(--pad)}
+.v-page #prices,.v-page #multicam{background:var(--fog);color:var(--ink);min-height:0;padding:clamp(88px,15vh,190px) var(--pad)}
 .v-two{display:grid;grid-template-columns:7fr 5fr;gap:clamp(56px,9vh,110px) 7vw}
 .v-two h2{margin-bottom:clamp(28px,5vh,64px)}
-.v-two .pr-list,.v-page #prices .pr-row{border-color:rgba(12,20,24,.25)}
-.v-page #prices .pr-row{padding-left:0;padding-right:0}
-.v-page #prices .pr-row:hover,.v-page #prices .pr-row:focus-visible{background:none;color:var(--rust)}
+.v-two .pr-list,.v-page #prices .pr-row,.v-page #multicam .pr-row{border-color:rgba(12,20,24,.25)}
+.v-page #prices .pr-row,.v-page #multicam .pr-row{padding-left:0;padding-right:0}
+.v-page #prices .pr-row:hover,.v-page #prices .pr-row:focus-visible,.v-page #multicam .pr-row:hover,.v-page #multicam .pr-row:focus-visible{background:none;color:var(--rust)}
 .v-steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .v-steps li{counter-increment:s;display:grid;grid-template-columns:1.6em 1fr;font-weight:600;font-size:clamp(20px,1.6vw,36px);line-height:1.3;padding:clamp(14px,1.9vh,26px) 0}
 .v-steps li::before{content:counter(s);color:var(--rust);font-weight:800}
@@ -76,7 +76,8 @@ p{margin:14px 0 18px}
 <canvas class="gl" aria-hidden="true"></canvas>
 <div class="sc-b-fade" aria-hidden="true"></div>
 <header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
-<section class="sc a"><div class="shot"><img src="../img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Рилс,<br>шортс и<br>ИИ‑видео</h1><p>Нарезаю короткие ролики из ваших длинных видео: хук в первую секунду, субтитры, акценты. Делаю ИИ-видео под задачу.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
+<section class="sc a"><div class="shot"><img src="../img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Рилс,<br>шортс и<br>ИИ‑видео</h1><p>Нарезаю короткие ролики из ваших длинных видео: хук в первую секунду, субтитры, акценты. Делаю ИИ-видео под задачу.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a>
+<a class="wk-link" href="#multicam">Монтаж подкаста с трёх камер</a></div></section>
 <section class="sc b"><div class="shot"><img src="../img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Из длинной записи<br>в короткие ролики</h2><p>Присылаете запись, я нахожу сильные моменты и собираю из них рилсы.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
 </div></div>
 <section id="video" class="pg video">
@@ -96,6 +97,13 @@ p{margin:14px 0 18px}
 </article>
 </div>
 </section>
+<section id="multicam" class="pg prices"><div class="v-two">
+<div><h2>Подкаст «Скрепа»</h2><p>2 выпуска · 3 камеры</p><ul class="pr-list">
+<li class="pr-row"><span class="pr-name">Сергей Булава</span><span class="pr-price">16:20</span></li>
+<li class="pr-row"><span class="pr-name">Виталий Максимов</span><span class="pr-price">16:41</span></li>
+</ul></div>
+<div><p>Я синхронизировал три камеры по звуку, свёл два микрофона и выровнял громкость речи. Убрал повторы и затянутые паузы, добавил заставки и титры.</p><p class="v-note">В выпуске с Виталием на седьмой минуте Евгения вручает ему золотую скрепку. Передачу скрепки я оставил на общем плане, а как Виталий крепит её на пиджак, показал крупно.</p></div>
+</div></section>
 <section id="prices" class="pg prices"><div class="v-two">
 <div><h2>Цены</h2><ul class="pr-list">
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Монтаж рилс или шортс</span><span class="pr-price">от 3 000 ₽</span><span class="pr-sub">Отбор моментов, хук, субтитры, музыка. Цена за один ролик.</span></a></li>
