@@ -1,0 +1,93 @@
+/* works.html: страница «Другие работы» в стиле главной */
+:root{--wk2-gap:clamp(64px,8vw,128px);--wk2-night:#0c1418;--wk2-snow:#f2f5f6;--wk2-rust:#c14a20;--wk2-strip:clamp(12px,1.5vw,24px)}
+body.wk2-page{background:var(--wk2-night);color:var(--wk2-snow);overflow-x:clip;margin:0}
+body.wk2-page main{display:block}
+
+/* общая шапка с главной */
+body.wk2-page .top{position:relative;left:auto;right:auto;top:auto;z-index:5;display:flex;align-items:center;justify-content:flex-start;gap:clamp(24px,4vw,72px);padding:clamp(20px,3.4vh,40px) var(--pad);font-weight:600;font-size:clamp(16px,1.15vw,22px);color:var(--wk2-snow)}
+body.wk2-page .top nav{display:flex;gap:clamp(14px,1.9vw,36px)}
+body.wk2-page .top a{color:inherit;padding-top:11px;padding-bottom:11px;margin-top:-11px;margin-bottom:-11px}
+@media(max-aspect-ratio:4/5){
+body.wk2-page .top{justify-content:space-between;flex-wrap:wrap}
+}
+@media(max-width:560px){
+body.wk2-page .top{font-size:15px;gap:10px}
+body.wk2-page .top nav{gap:13px}
+}
+
+/* фирменный заголовок: отступы через селектор специфичнее body.arc-body * */
+body.wk2-page h1.wk2-h1{font-family:T,Arial,sans-serif;font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;line-height:1;font-size:clamp(56px,10vw,180px);color:var(--wk2-snow);margin:clamp(16px,3vw,48px) 0 var(--wk2-gap);padding:0 var(--pad);overflow:visible;text-wrap:balance}
+
+/* общие тексты */
+body.wk2-page h3{font-family:T,Arial,sans-serif;font-weight:700;font-size:clamp(26px,3vw,64px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;color:var(--wk2-snow)}
+body.wk2-page .wk2-text{font-weight:500;font-size:clamp(18px,1.35vw,30px);line-height:1.45;color:var(--wk2-snow);max-width:32em;text-wrap:pretty}
+body.wk2-page .wk2-demo{display:inline-flex;align-items:center;width:-moz-fit-content;width:fit-content;min-height:28px;padding:.22em .85em;border:1px solid rgba(242,245,246,.45);border-radius:99px;background:rgba(242,245,246,.08);font-weight:600;font-size:clamp(15px,1.05vw,18px);line-height:1.25;letter-spacing:.02em;color:var(--wk2-snow);white-space:nowrap}
+body.wk2-page .wk2-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:clamp(18px,1.35vw,30px);line-height:1.3;color:var(--wk2-snow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .18s}
+body.wk2-page .wk2-link:hover{color:#fff}
+body.wk2-page a:focus-visible,body.wk2-page button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* блоки работ */
+body.wk2-page .wk2-wrap{width:100%;padding-left:var(--pad);padding-right:var(--pad)}
+.wk2-works{width:100%}
+.wk2-case{width:100%}
+.wk2-case + .wk2-case{margin-top:var(--wk2-gap)}
+
+/* 1. сайт грузоперевозчика: картинка во всю ширину, под ней строка с названием и кнопкой */
+body.wk2-page .wk2-media{width:100%;overflow:hidden;background:#111b20}
+body.wk2-page .wk2-media img{display:block;width:100%;height:auto;aspect-ratio:2400/1467;object-fit:cover}
+body.wk2-page .wk2-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;margin-top:clamp(20px,2.4vw,36px)}
+body.wk2-page .wk2-heading{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+body.wk2-page .wk2-transport .wk2-text{margin-top:clamp(14px,1.8vw,24px);max-width:34em}
+
+/* 2. мини-апп: текст слева, три телефона справа крупно в ряд */
+body.wk2-page .wk2-mini-grid{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,8.8fr);column-gap:clamp(24px,3vw,56px);align-items:center}
+body.wk2-page .wk2-copy{min-width:0}
+body.wk2-page .wk2-copy .wk2-demo{margin-top:12px}
+body.wk2-page .wk2-copy .wk2-text{margin-top:clamp(14px,1.8vw,24px)}
+body.wk2-page .wk2-copy .wk2-link{margin-top:clamp(14px,1.8vw,24px)}
+body.wk2-page .wk2-strip{min-width:0;max-width:100%}
+body.wk2-page .wk2-mini-track{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.2vw,20px)}
+body.wk2-page .wk2-mini-track img{display:block;flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:750/1520;object-fit:contain;border-radius:clamp(16px,1.6vw,26px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+
+/* 3. рилсы: три ролика в ряд по центру контейнера */
+body.wk2-page .wk2-reels{margin-top:var(--wk2-gap);width:100%}
+body.wk2-page .wk2-reel-track{display:flex;align-items:flex-start;justify-content:center;gap:clamp(12px,1.6vw,28px);margin-top:clamp(24px,3vw,48px);min-width:0}
+body.wk2-page .wk2-reel-track .reel-btn{display:block;flex:0 0 auto;width:min(calc(78vh * 9 / 16), calc((100% - 2 * clamp(12px,1.6vw,28px)) / 3));max-width:none;height:auto;min-height:44px;aspect-ratio:9/16;padding:0;border:0;border-radius:0;background:#000;color:inherit;cursor:pointer;overflow:hidden;position:relative;scroll-snap-align:start}
+body.wk2-page .wk2-reel-track .reel-btn video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;pointer-events:none}
+
+/* 4. призыв перед footer */
+body.wk2-page .wk2-cta{background:#c14a20;color:#f2f5f6;margin-top:var(--wk2-gap);padding:var(--wk2-gap) var(--pad);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,3vw,48px)}
+body.wk2-page .wk2-cta-h{font-family:T,Arial,sans-serif;font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;line-height:1;font-size:clamp(44px,7vw,136px);color:#f2f5f6;margin:0}
+body.wk2-page .wk2-cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 clamp(24px,2.4vw,40px);border-radius:99px;background:#f2f5f6;color:#0c1418;font-family:T,Arial,sans-serif;font-weight:700;font-size:clamp(17px,1.35vw,24px);line-height:1.2;text-decoration:none;transition:transform .2s,background-color .2s}
+body.wk2-page .wk2-cta-btn:hover{transform:translateY(-2px);background:#fff}
+body.wk2-page .wk2-cta-btn:focus-visible{outline:3px solid #f2f5f6;outline-offset:4px}
+
+/* диалог просмотра: размер текста не меньше 14px */
+body.wk2-page .dlg-close{font-family:T,Arial,sans-serif;font-size:16px;font-weight:600;padding:0 16px}
+
+/* планшет: текст над рядом телефонов */
+@media(max-width:900px){
+body.wk2-page .wk2-mini-grid{display:block}
+body.wk2-page .wk2-mini-track{justify-content:center;margin-top:clamp(24px,4vw,40px)}
+}
+
+/* телефон: строка под картинкой столбиком, ленты со scroll-snap внутри блока */
+@media(max-width:640px){
+body.wk2-page .wk2-row{flex-direction:column;align-items:flex-start;gap:14px}
+body.wk2-page .wk2-mini-track{justify-content:flex-start;gap:14px;margin-top:24px;padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+body.wk2-page .wk2-mini-track img{flex:0 0 62vw;width:62vw}
+body.wk2-page .wk2-reel-track{justify-content:flex-start;gap:14px;padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+body.wk2-page .wk2-reel-track .reel-btn{flex:0 0 62vw;width:62vw;max-width:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+body.wk2-page *,body.wk2-page *::before,body.wk2-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.wk2-page .wk2-cta-btn:hover{transform:none}
+}
+
+/* релсы: зазор между заголовком и подписью 16px */
+body.wk2-page .wk2-reels h3 + .wk2-text{margin-top:16px}
+
+/* футер архива: ссылки по центру строки, без вертикальных отступов */
+body.arc-body .arc-foot{align-items:center}
+body.arc-body .arc-foot a{margin:0;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;min-height:44px}

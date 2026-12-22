@@ -1,19 +1,27 @@
-/* works: gloss concept, first card after .wk-h */
-.wk-gloss .gl-media{grid-column:1/8;position:relative;display:block;overflow:hidden;aspect-ratio:16/9;width:100%;background:#0c1418;--gl-x:38%;cursor:ew-resize}
-.wk-gloss .gl-media .gl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:none}
+/* works: gloss full-bleed scene */
+main #works{position:relative;padding-top:0;margin-bottom:-1px;background:#080203}
+#works .wk-h{position:absolute;top:clamp(24px,5svh,64px);left:var(--pad);z-index:4;margin:0;padding:0;pointer-events:none}
+.wk-gloss{margin:0;padding:0}
+.wk-gloss .pg-grid{display:block;position:relative;margin:0;padding:0;width:100%;height:min(100svh,72vw);min-height:560px;overflow:hidden}
+.wk-gloss .pg-grid::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,#080203 0%,rgba(8,2,3,.86) 16%,rgba(8,2,3,.45) 38%,rgba(8,2,3,0) 62%),linear-gradient(to bottom,rgba(8,12,14,.72) 0%,rgba(8,12,14,0) 30%)}
+.wk-gloss .gl-media{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;overflow:hidden;background:#0c1418;--gl-x:60%;cursor:ew-resize}
+.wk-gloss .gl-media .gl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block;transform:none}
 .wk-gloss .gl-clean{clip-path:inset(0 calc(100% - var(--gl-x)) 0 0)}
-.gl-line{position:absolute;top:0;bottom:0;left:var(--gl-x);width:1px;background:rgba(255,255,255,.85);pointer-events:none}
-.gl-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#f2f5f6;color:#0c1418;display:flex;align-items:center;justify-content:center;border:1px solid rgba(12,20,24,.35)}
-.gl-handle svg{display:block;width:18px;height:18px}
-.wk-gloss .gl-copy{grid-column:8/13;align-self:center;padding:0 var(--pad) 0 clamp(20px,2.4vw,48px);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.wk-gloss .gl-tag{margin:0 0 clamp(10px,1.4vh,16px);color:#e2492f;font-weight:700;font-size:clamp(15px,1vw,20px);letter-spacing:.08em;text-transform:uppercase;line-height:1}
-.wk-gloss h3{margin:0 0 clamp(10px,1.4vh,16px);color:#fff;font-size:clamp(40px,4.4vw,112px);line-height:.98}
-.wk-gloss .gl-sub{margin:0 0 clamp(14px,2vh,24px);color:#fff;opacity:.85;font-weight:600;font-size:clamp(20px,1.7vw,38px);line-height:1.15}
-.wk-gloss .gl-text{margin:0 0 clamp(22px,3.4vh,38px);color:rgba(242,245,246,.82);font-size:clamp(18px,1.35vw,32px);line-height:1.42;max-width:26em}
-.wk-gloss .gl-btn{background:#cf3c22;color:#fff;min-height:44px}
+.gl-line{position:absolute;top:0;bottom:0;left:var(--gl-x);width:2px;background:linear-gradient(to bottom,rgba(255,255,255,.85) 0%,rgba(255,255,255,.85) 48%,rgba(255,255,255,0) 66%);pointer-events:none;z-index:3}
+.gl-handle{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#f2f5f6;color:#0c1418;display:flex;align-items:center;justify-content:center;border:1px solid rgba(12,20,24,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.gl-handle svg{display:block;width:24px;height:24px}
+.wk-gloss .gl-copy{position:absolute;left:0;right:0;bottom:clamp(32px,6svh,80px);z-index:3;padding:0 var(--pad);pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,26em);column-gap:clamp(32px,5vw,96px);align-items:end}
+.wk-gloss .gl-tag{grid-column:1;grid-row:1;margin:0 0 clamp(10px,1.4vh,16px);color:#fff;font-weight:700;font-size:clamp(15px,1vw,20px);letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.wk-gloss h3{grid-column:1;grid-row:2;margin:0;color:#fff;font-size:clamp(72px,11vw,208px);line-height:.9;letter-spacing:-.03em}
+.wk-gloss .gl-sub{grid-column:1;grid-row:3;margin:clamp(6px,1.2vh,14px) 0 0;color:#fff;opacity:.85;font-weight:600;font-size:clamp(20px,1.7vw,34px);line-height:1.15}
+.wk-gloss .gl-text{grid-column:2;grid-row:1 / 3;align-self:end;margin:0 0 clamp(18px,2.6vh,30px);color:rgba(242,245,246,.86);font-size:clamp(17px,1.2vw,24px);line-height:1.42;max-width:24em}
+.wk-gloss .gl-btn{grid-column:2;grid-row:3;justify-self:start;align-self:end;pointer-events:auto;min-height:48px;background:#cf3c22;color:#fff}
 .wk-gloss .gl-btn:hover{background:#c5401a;transform:translateY(-2px)}
 
-/* compact dark bar above the demo iframe, no overlap with demo header or bottom */
+/* seam into #video: mafia frame grows out of the dark */
+#video .mafia::before{content:"";position:absolute;top:0;left:0;right:0;height:16svh;z-index:2;pointer-events:none;background:linear-gradient(to bottom,#080203 4px,rgba(8,2,3,0))}
+
+/* fullscreen dialog with lazy iframe: created on open, destroyed on close */
 .gl-dlg{padding:0;border:0;margin:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:#0c1418;color:#fff;overflow:hidden}
 @supports (height:100dvh){
   .gl-dlg{height:100dvh;max-height:100dvh}
@@ -31,9 +39,17 @@
 html.gl-open,html.gl-open body{overflow:hidden}
 
 @media(max-aspect-ratio:4/5){
-.wk-gloss .gl-media{grid-column:auto;width:100%;max-width:none;flex:none}
-.wk-gloss .gl-copy{order:2;padding:24px var(--pad) 0;position:static;align-self:stretch}
-.wk-gloss h3{font-size:clamp(36px,11vw,64px)}
+.wk-gloss .pg-grid{height:auto;min-height:0;overflow:visible}
+.wk-gloss .pg-grid::after{display:none}
+.wk-gloss .gl-media{position:relative;inset:auto;height:auto;aspect-ratio:4/5}
+.wk-gloss .gl-media .gl-img{object-position:66% 50%}
+.wk-gloss .gl-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,#080203 0%,rgba(8,2,3,.86) 16%,rgba(8,2,3,.45) 38%,rgba(8,2,3,0) 62%),linear-gradient(to bottom,rgba(8,12,14,.72) 0%,rgba(8,12,14,0) 30%)}
+.wk-gloss .gl-copy{position:relative;bottom:auto;display:flex;flex-direction:column;align-items:flex-start;margin-top:-22vw;padding:0 var(--pad) 56px}
+.wk-gloss .gl-tag{margin:0 0 8px}
+.wk-gloss h3{font-size:clamp(64px,21vw,150px);margin:0 0 8px}
+.wk-gloss .gl-sub{margin:0 0 14px}
+.wk-gloss .gl-text{align-self:flex-start;margin:0 0 22px;max-width:28em}
+.wk-gloss .gl-btn{align-self:flex-start;justify-self:auto;min-height:48px}
 }
 @media(hover:none),(pointer:coarse){
 .wk-gloss .gl-media{cursor:default}

@@ -1,20 +1,68 @@
 (() => {
   'use strict';
   const doc = document;
+  const scene = doc.querySelector('.wk-gloss .pg-grid');
   const media = doc.querySelector('.wk-gloss .gl-media');
   const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
 
-  // horizontal swipe: clean on the left, dirty with headlight on the right
-  if (media && fine && !reduced) {
-    media.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
+  // intro: line slides 6% -> 60% once the scene is 45% visible, cancelled by mouse
+  let animId = 0;
+  let introDone = false;
+
+  function setX(pct) {
+    if (media) media.style.setProperty('--gl-x', pct + '%');
+  }
+
+  function stopIntro() {
+    if (animId) { cancelAnimationFrame(animId); animId = 0; }
+  }
+
+  function playIntro() {
+    if (introDone) return;
+    introDone = true;
+    const from = 6;
+    const to = 60;
+    const dur = 1800;
+    const t0 = performance.now();
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now) => {
+      animId = 0;
+      const t = Math.min(1, Math.max(0, (now - t0) / dur));
+      setX((from + (to - from) * ease(t)).toFixed(2));
+      if (t < 1) animId = requestAnimationFrame(step);
+      else setX('60');
+    };
+    animId = requestAnimationFrame(step);
+  }
+
+  if (media && scene) {
+    if (!reduced) {
+      setX('6');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((en) => en.isIntersecting && en.intersectionRatio >= 0.45)) {
+            io.disconnect();
+            playIntro();
+          }
+        }, { threshold: [0.45] });
+        io.observe(scene);
+      } else {
+        playIntro();
+      }
+    }
+    // horizontal swipe: clean on the left, dirty with headlight on the right
+    scene.addEventListener('pointermove', (e) => {
+      if (reduced || e.pointerType === 'touch') return;
+      introDone = true;
+      stopIntro();
+      if (!fine) return;
       const r = media.getBoundingClientRect();
       if (!r.width) return;
       let pct = ((e.clientX - r.left) / r.width) * 100;
       if (pct < 6) pct = 6;
       if (pct > 94) pct = 94;
-      media.style.setProperty('--gl-x', pct.toFixed(2) + '%');
+      setX(pct.toFixed(2));
     });
   }
 

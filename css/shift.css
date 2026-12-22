@@ -52,3 +52,15 @@
 .sh-meta{gap:4px;font-size:12px}
 .sh-reset{padding:0 2px;margin:-10px -2px -10px 0;font-size:12px}
 }
+/* autoshow: typing indicator, pressed chip, big sum */
+.sh-typing{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:8px 2px;min-height:24px}
+.sh-typing span{width:7px;height:7px;border-radius:50%;background:#0c1418;opacity:.4;animation:sh-dot 1s ease-in-out infinite}
+.sh-typing span:nth-child(2){animation-delay:.15s}
+.sh-typing span:nth-child(3){animation-delay:.3s}
+@keyframes sh-dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:.9;transform:translateY(-3px)}}
+.sh-chip.is-pressed{background:#c14a20;border-color:#c14a20;color:#f2f5f6}
+.sh-sum{flex:none;display:flex;align-items:baseline;gap:14px;padding:2px clamp(16px,1.6vw,26px) 8px;min-width:0}
+.sh-sum[hidden]{display:none}
+.sh-sum-l{flex:none;font-weight:600;font-size:15px;line-height:1;color:#0c1418a6;white-space:nowrap}
+.sh-sum-v{font-family:T,Arial,sans-serif;font-weight:900;font-stretch:75%;font-size:clamp(56px,6vw,110px);line-height:.9;letter-spacing:-.04em;color:#c14a20;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.sh-typing span{animation:none;opacity:.6}}
