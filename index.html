@@ -61,6 +61,9 @@ p{margin:14px 0 18px}
 @media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
 </style>
 <link rel="stylesheet" href="css/page.css?v=4">
+<link rel="stylesheet" href="css/gloss.css?v=1">
+<link rel="stylesheet" href="css/showcase.css?v=3">
+<link rel="stylesheet" href="css/shift.css?v=3">
 </head><body><main id="top"><div class="flight"><div class="stage">
 <canvas class="gl" aria-hidden="true"></canvas>
 <div class="sc-b-fade" aria-hidden="true"></div>
@@ -70,71 +73,99 @@ p{margin:14px 0 18px}
 </div></div>
 <section id="works" class="pg works">
 <h2 class="wk-h">Работы</h2>
-<article class="wk wk-transport"><div class="pg-grid">
-<div class="wk-media m-frame"><img src="media/transport.webp" alt="Сайт грузоперевозчика" width="2400" height="1467" loading="lazy"></div>
-<div class="wk-copy"><h3>Сайт грузоперевозчика на WordPress</h3><p class="wk-demo">Демо</p><p>Клиент выбирает машину, время и число грузчиков и сразу видит цену.</p><a class="wk-link" href="https://iconzrus.github.io/cases/wp-transport/" target="_blank" rel="noopener">Открыть живой сайт</a></div>
+<article class="wk wk-gloss"><div class="pg-grid">
+<a class="wk-media gl-media" href="gloss/index.html" data-gloss-open aria-label="Открыть демо Глянец">
+<img class="gl-img gl-dirty" src="gloss/dirty.webp" alt="Грязная машина с включённой фарой" width="1920" height="1080" loading="lazy">
+<img class="gl-img gl-clean" src="gloss/clean.webp" alt="" width="1920" height="1080" loading="lazy">
+<span class="gl-line" aria-hidden="true"><span class="gl-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></span></span>
+</a>
+<div class="wk-copy gl-copy">
+<p class="gl-tag">Концепт</p>
+<h3>Глянец</h3>
+<p class="wk-demo gl-sub">Сайт и бот для детейлинга</p>
+<p class="gl-text">Клиент отмывает капот, выбирает услугу и время. Даже ночью бот сразу подтверждает запись.</p>
+<a class="btn gl-btn" href="gloss/index.html" data-gloss-open>Попробовать мойку</a>
+</div>
 </div></article>
-<article class="wk wk-mini"><div class="wk-reels-grid">
-<div class="wk-copy"><h3>Мини-апп знакомств в Telegram</h3><p class="wk-demo">Демо</p><p>Анкеты, лайки и взаимная симпатия. Контакт открывается, когда понравились друг другу.</p><a class="wk-link" href="https://iconzrus.github.io/cases/dating-demo/" target="_blank" rel="noopener">Открыть демо</a></div>
-<div class="wk-mini-track">
-<img src="media/mini-1.webp" alt="Экран входа" width="750" height="1520" loading="lazy">
-<img src="media/mini-2.webp" alt="Экран анкеты" width="750" height="1520" loading="lazy">
-<img src="media/mini-3.webp" alt="Экран взаимной симпатии" width="750" height="1520" loading="lazy">
-</div></div></article>
 </section>
 <section id="video" class="pg video">
-<h2 class="vd-h vh">Видео</h2>
-<div class="vd-grid">
-<article class="vd-item">
-<div class="vd-media m-frame"><video src="media/loop-mafia.mp4" poster="media/mafia.webp" muted loop playsinline preload="none" width="1920" height="1080"></video></div>
-<div class="vd-cap"><h3>ИИ-видео: интро для игры в мафию</h3><p>Полторы минуты.</p><a class="btn wk-play" href="media/mafia.mp4" data-full="media/mafia.mp4">Смотреть со звуком</a></div>
-</article>
+<div class="mafia">
+<div class="mafia-copy">
+<p class="mafia-kicker">Заказ</p>
+<h2 class="mafia-title">Мафия</h2>
+<p class="mafia-sub">Видеоинтро для игры</p>
+<p class="mafia-text">Город засыпает. Человек в маске выходит из лифта. Так начинается игра.</p>
+<a class="mafia-play" href="media/mafia.mp4" data-full="media/mafia.mp4"><span class="mf-round" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="mf-cta"><b>Смотреть со звуком</b><span>01:27</span></span></a>
+<figure class="mafia-quote"><p>«Замечательный результат, прекрасное ии-видео, все по сценарию…»</p><cite>Мария, «Интро для игры в мафию»</cite></figure>
 </div>
-<div class="wk-reels-grid vd-reels">
-<div class="wk-copy"><h3>Рилсы из длинных видео</h3><p>Это демо. Собрал их из открытых видео с лицензией CC BY, авторы указаны в роликах.</p></div>
-<div class="wk-reel-track">
-<button type="button" class="reel-btn m-scale" data-full="media/yurist.mp4" aria-label="Смотреть со звуком"><video src="media/loop-yurist.mp4" poster="media/yurist.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
-<button type="button" class="reel-btn m-scale" data-full="media/psiholog.mp4" aria-label="Смотреть со звуком"><video src="media/loop-psiholog.mp4" poster="media/psiholog.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
-<button type="button" class="reel-btn m-scale" data-full="media/podcast.mp4" aria-label="Смотреть со звуком"><video src="media/loop-podcast.mp4" poster="media/podcast.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
+<div class="mafia-media">
+<video src="media/loop-mafia.mp4" poster="media/mafia.webp" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Петля: человек в маске выходит из лифта"></video>
+<div class="mafia-fan" aria-hidden="true">
+<span class="pcard pcard-s"><span class="pc-i">A<b>♠</b></span><span class="pc-big">♠</span></span>
+<span class="pcard pcard-h"><span class="pc-i">A<b>♥</b></span><span class="pc-big">♥</span></span>
+</div>
 </div>
 </div>
 </section>
-<section id="check" class="pg check">
-<div class="check-sticky"><div class="pg-grid check-grid">
-<div class="check-l"><h2>Нашлось два расхождения</h2><p>Реальный заказ: таблица сама сравнивает выгрузку из 1С с банковской выпиской и показывает, где не сошлось. Бухгалтер смотрит только на расхождения.</p></div>
-<div class="check-r">
-<table class="check-t"><thead><tr><th>Плательщик</th><th>1С</th><th>Банк</th><th>Статус</th></tr></thead><tbody>
-<tr><td>ООО «Север»</td><td>48 000</td><td>48 000</td><td class="st"><span>совпало</span></td></tr>
-<tr class="is-miss"><td>ООО «Тандем»</td><td>30 000</td><td>27 000</td><td class="st"><span>не хватает 3 000</span></td></tr>
-<tr><td>ООО «Луч»</td><td>9 900</td><td>9 900</td><td class="st"><span>совпало</span></td></tr>
-<tr class="is-miss"><td>ИП Рябова</td><td>15 000</td><td>нет</td><td class="st"><span>нет в банке</span></td></tr>
-<tr><td>ООО «Опора»</td><td>22 400</td><td>22 400</td><td class="st"><span>совпало</span></td></tr>
-</tbody></table>
-<p class="check-note">Пример на тестовых данных.</p>
-<div class="check-beam" aria-hidden="true"></div>
+<section id="shift" class="shift" aria-labelledby="shift-title">
+<svg class="sh-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<filter id="sh-key" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 2 0 0 1"/>
+<feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0.05 0.2 0.45 0.7 0.88 0.97 1"/></feComponentTransfer>
+<feComposite operator="in" in2="SourceGraphic"/>
+</filter>
+</defs></svg>
+<div class="sh-in">
+<div class="sh-left">
+<p class="sh-tag">Интерактивное демо</p>
+<h2 id="shift-title">Робот<br>на смене</h2>
+<p class="sh-lead">Напишите в типографию после закрытия. Бот уточнит заказ и посчитает стоимость.</p>
+<div class="sh-robot"><img src="img/robot-side.webp" alt="" width="1681" height="1312" loading="lazy" decoding="async"></div>
 </div>
-</div></div>
+<div class="sh-right">
+<div class="sh-chat">
+<header class="sh-head">
+<span class="sh-ava" aria-hidden="true"></span>
+<p class="sh-name">Типография</p>
+<p class="sh-meta"><span class="sh-dot" aria-hidden="true"></span>Бот онлайн<span class="sh-time">23:47</span></p>
+<button class="sh-reset" type="button" data-sh-reset>Сброс</button>
+</header>
+<div class="sh-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Переписка с ботом">
+<div class="sh-msg sh-msg--bot">Типография закрыта, но я на смене. Что нужно напечатать и сколько? Например: «Нужно 200 визиток».</div>
+</div>
+<div class="sh-quick" role="group" aria-label="Быстрые варианты">
+<button class="sh-chip" type="button" data-sh-send="100 визиток">100 визиток</button>
+<button class="sh-chip" type="button" data-sh-send="50 листовок">50 листовок</button>
+</div>
+<form class="sh-form" novalidate>
+<label class="sh-sr" for="sh-input">Сообщение для бота</label>
+<input class="sh-input" id="sh-input" name="msg" type="text" placeholder="Нужно 200 визиток" autocomplete="off" maxlength="120" enterkeyhint="send">
+<button class="sh-send" type="submit">Отправить</button>
+</form>
+<p class="sh-note">Цены для примера. Заявка никуда не отправляется.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="reviews" class="pg reviews">
-<div class="rv-grid">
-<h2 class="vh">Отзывы</h2>
-<blockquote class="rv rv-1"><p>«Сейчас бот отвечает клиентам автоматически, разгружает менеджеров.»</p><cite>Влада, настройка API</cite></blockquote>
-<div class="rv-row">
-<blockquote class="rv rv-2"><p>«Замечательный результат, прекрасное ии-видео, все по сценарию…»</p><cite>Мария, ИИ-видео</cite></blockquote>
-<blockquote class="rv rv-2"><p>«Его помощь значительно ускорил мою работу. Рекомендую!»</p><cite>Арина, парсинг</cite></blockquote>
+<div class="rvx">
+<div class="rvx-head"><h2>Отзывы</h2><span class="rvx-note">Профи.ру</span></div>
+<blockquote class="rev"><span class="rev-q" aria-hidden="true">“</span><div class="rev-b"><p>«Сейчас бот отвечает клиентам автоматически, разгружает менеджеров.»</p><cite>Влада, Настройка API для бота</cite></div></blockquote>
+<blockquote class="rev"><span class="rev-q" aria-hidden="true">“</span><div class="rev-b"><p>«Его помощь значительно ускорил мою работу. Рекомендую!»</p><cite>Арина, Урок по парсингу</cite></div></blockquote>
+<div class="rvx-links">
+<a class="rvx-profi" href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Отзывы на Профи.ру</a>
+<a class="rvx-more" href="works.html">Другие работы <span aria-hidden="true">→</span></a>
 </div>
-<a class="rv-link" href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Отзывы на Профи.ру</a>
 </div>
 </section>
 <section id="prices" class="pg prices">
-<div class="pr-side"><img class="pr-robot" src="img/robot-side.webp" alt="" width="1681" height="1312" loading="lazy"></div>
 <div class="pr-in">
 <div class="pr-head"><h2>Цены</h2><p>Цену и срок называю до начала работ.</p></div>
 <ul class="pr-list">
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Telegram-бот</span><span class="pr-price">10 000 ₽</span><span class="pr-sub">Бот с одним сценарием: вопросы клиенту и ответы менеджеру.</span></a></li>
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Автоматизация операции</span><span class="pr-price">9 000 ₽</span><span class="pr-sub">Сверка выгрузок, ежедневный сбор цен, отчёт по кнопке.</span></a></li>
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Сайт или лендинг</span><span class="pr-price">от 15 000 ₽</span><span class="pr-sub">Одностраничник с формой или калькулятором.</span></a></li>
-<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Подключение по API</span><span class="pr-price">5 000 ₽</span><span class="pr-sub">ИИ-ассистент на сайт, выгрузка заказов в таблицу.</span></a></li>
+<li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Подключение сервисов</span><span class="pr-price">5 000 ₽</span><span class="pr-sub">ИИ-ассистент на сайт, выгрузка заказов в таблицу.</span></a></li>
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Парсинг</span><span class="pr-price">3 000 ₽</span><span class="pr-sub">Данные с одного сайта в таблицу.</span></a></li>
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Excel и Google Таблицы</span><span class="pr-price">2 000 ₽/ч</span><span class="pr-sub">Небольшая задача обычно 2‑4&nbsp;часа.</span></a></li>
 <li><a class="pr-row" href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-name">Монтаж рилс или шортс</span><span class="pr-price">от 3 000 ₽</span><span class="pr-sub">Отбор моментов, хук, субтитры, музыка. Цена за один ролик.</span></a></li>
@@ -153,13 +184,21 @@ p{margin:14px 0 18px}
 </section>
 <section id="contact" class="pg contact">
 <div class="ct-grid">
-<div class="ct-copy"><h2>Расскажите о&nbsp;задаче</h2><p>Напишите в Telegram, за день отвечу с ценой и сроком.</p><a class="btn" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать в Telegram</a></div>
-<div class="ct-photo"><img src="media/owner.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy"></div>
+<div class="ct-copy"><h2>Расскажите о&nbsp;задаче</h2><p>Напишите в Telegram, за день отвечу с ценой и сроком.</p><a class="btn" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать в Telegram</a>
+<div class="ct-owner"><img src="media/owner.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy"><span>Юрий Бишель</span></div></div>
+<div class="ct-eye"><img src="img/portrait.webp" alt="Крупный план глаза робота" width="3061" height="1312"></div>
 </div>
 </section>
 <footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
 </main>
 <dialog class="dlg" id="dlg"><button class="btn dlg-close" type="button">Закрыть</button><video class="dlg-video" controls playsinline preload="none"></video></dialog>
+<dialog class="gl-dlg" id="gl-dlg" aria-label="Глянец, демо">
+<div class="gl-bar"><button class="gl-back" type="button">Вернуться к работам</button><button class="gl-x" type="button" aria-label="Закрыть">×</button></div>
+<div class="gl-frame"></div>
+</dialog>
 <script src="js/eye.js?v=4"></script>
 <script src="js/page.js?v=4"></script>
+<script src="js/gloss.js?v=1"></script>
+<script src="js/showcase.js?v=1"></script>
+<script src="js/shift.js?v=2"></script>
 </body></html>
