@@ -1,0 +1,32 @@
+/* works: krug full-bleed clay scene */
+.wk-krug,.wk-krug.wk-krug{margin:0;padding:0;background:#160706}
+.wk-krug .pg-grid{display:block;position:relative;margin:0;padding:0;width:100%;height:min(100svh,72vw);min-height:560px;overflow:hidden;background:#160706}
+.wk-krug .pg-grid::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,#160706 0%,rgba(22,7,6,.86) 16%,rgba(22,7,6,.45) 38%,rgba(22,7,6,0) 62%)}
+.wk-krug .wk-krug-media{position:absolute;inset:0;overflow:hidden;background:#160706}
+.wk-krug .wk-krug-media img,.wk-krug .wk-krug-media canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.wk-krug .wk-krug-media canvas{opacity:0}
+.wk-krug .wk-krug-media.is-ready canvas{opacity:1}
+.wk-krug .wk-krug-copy{position:absolute;left:0;bottom:clamp(32px,6svh,80px);z-index:3;width:min(46%,46em);padding:0 var(--pad);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
+.wk-krug .wk-krug-tag{margin:0 0 clamp(10px,1.4vh,16px);color:#fff;font-weight:700;font-size:clamp(15px,1vw,20px);letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.wk-krug h3{margin:0 0 .2em;color:#fff;font-size:clamp(72px,11vw,208px);line-height:.9;letter-spacing:-.03em}
+.wk-krug .wk-krug-text{margin:0 0 clamp(18px,2.6vh,30px);color:rgba(242,245,246,.9);font-size:clamp(17px,1.2vw,24px);line-height:1.42;max-width:24em;text-wrap:pretty}
+.wk-krug .wk-krug-btn{pointer-events:auto;min-height:48px;background:#c9996b;color:#1c0d08}
+.wk-krug .wk-krug-btn:hover{background:#d6aa7e;transform:translateY(-2px)}
+.wk-krug .wk-krug-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-aspect-ratio:4/5){
+.wk-krug .pg-grid{height:auto;min-height:0;overflow:visible}
+.wk-krug .pg-grid::after{display:none}
+.wk-krug .wk-krug-media{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5}
+.wk-krug .wk-krug-media img,.wk-krug .wk-krug-media canvas{object-position:70% 50%}
+.wk-krug .wk-krug-copy{position:relative;bottom:auto;width:auto;max-width:none;padding:24px var(--pad) 56px}
+.wk-krug .wk-krug-tag{margin:0 0 8px}
+.wk-krug h3{font-size:clamp(64px,21vw,150px);margin:0 0 .2em}
+.wk-krug .wk-krug-text{margin:0 0 22px;max-width:28em}
+.wk-krug .wk-krug-btn{align-self:flex-start}
+}
+@media(hover:none),(pointer:coarse){
+.wk-krug .wk-krug-btn:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+.wk-krug .wk-krug-btn,.wk-krug .wk-krug-btn:hover{transition:none;transform:none}
+}
