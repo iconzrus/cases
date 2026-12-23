@@ -322,10 +322,106 @@ h1:focus-visible{outline:none}
   .ui,.tag,.sub,.btn{transition:none}
   .btn:hover{background:var(--accent)}
 }
+/* step 4: owner phone */
+.s4-veil{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.app[data-step="4"] .s4-veil{opacity:.62}
+.viewport{transition:transform .9s ease,filter .9s ease}
+.app[data-step="4"] .viewport{transform:scale(1.06);filter:blur(4px)}
+.app[data-step="4"] .hero{position:absolute;left:48px;top:50%;margin:0;transform:translateY(-50%);width:min(640px,calc(68vw - 48px - 24px - min(80vh,720px) * 9 / 38))}
+.app[data-step="4"] .sub{min-height:1.35em}
+.s4-copy{display:flex;flex-direction:column;align-items:flex-start;margin-top:26px;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.app[data-step="4"] .s4-copy{opacity:1;transition-delay:.25s}
+.s4-copy .btn,.s4-copy button,.s4-copy a{pointer-events:auto}
+.s4-num{font-size:72px;font-weight:900;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums;min-height:1em}
+.s4-cap{margin-top:8px;font-size:15px;line-height:1.35;color:rgba(244,240,233,.78);max-width:380px}
+.s4-acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px}
+.s4-go{width:auto;margin:0;padding:0 26px;min-height:48px;border-radius:4px;text-decoration:none}
+.s4-again{background:none;border:0;margin:0;padding:0 4px;min-height:44px;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;opacity:.85}
+.s4-again:hover{opacity:1}
+.s4-again:focus-visible,.s4-go:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.s4-copy .fine{margin:2px 0 0;text-align:left;font-size:14px;line-height:1.35;color:rgba(244,240,233,.78);opacity:1}
+
+.s4-phone{position:absolute;z-index:4;pointer-events:none;left:68%;top:50%;height:min(80vh,720px);width:calc(min(80vh,720px) * 9 / 19);transform:translate(-50%,-50%);perspective:1400px}
+.phone-wrap{width:100%;height:100%}
+.phone{width:100%;height:100%;position:relative;box-sizing:border-box;padding:9px;border-radius:46px;background:#08090b;border:1px solid rgba(244,241,236,.28);box-shadow:0 0 0 2px #16171a,0 34px 90px rgba(0,0,0,.62);transform-style:preserve-3d;transform:translateY(60%) rotateY(-26deg) rotateX(8deg);opacity:0;will-change:transform,opacity}
+@keyframes s4rise{
+  0%{transform:translateY(60%) rotateY(-26deg) rotateX(8deg);opacity:0}
+  18%{opacity:1}
+  100%{transform:translateY(0) rotateY(-13deg) rotateX(4deg);opacity:1}
+}
+.s4-phone.is-up .phone{animation:s4rise 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes s4bob{0%{transform:translateY(0)}45%{transform:translateY(6px)}100%{transform:translateY(0)}}
+.phone-wrap.is-bob{animation:s4bob 220ms ease}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#101113}
+.phone-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:67% 72%;display:block}
+.phone-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.5) 0%,rgba(8,9,11,.22) 30%,rgba(8,9,11,.74) 68%,rgba(8,9,11,.94) 100%)}
+.phone-notch{position:absolute;z-index:4;top:14px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#050607}
+.phone-time{position:absolute;z-index:3;left:0;right:0;top:52px;text-align:center;font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--night-ink);font-variant-numeric:tabular-nums}
+.phone-card{position:absolute;z-index:3;left:14px;right:14px;top:124px;background:var(--warm);color:var(--ink);border-radius:20px;padding:14px;opacity:0;pointer-events:none;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.phone-card.is-shown{opacity:1;pointer-events:auto}
+.pc-head{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1}
+.pc-logo{width:22px;height:22px;border-radius:6px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.pc-from{font-weight:700}
+.pc-now{margin-left:auto;font-size:12px;font-weight:500;color:rgba(23,24,26,.56)}
+.pc-title{margin-top:10px;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.pc-svc{margin-top:8px;font-size:15px;font-weight:600;line-height:1.25}
+.pc-tm{margin-top:2px;font-size:14px;font-weight:500;line-height:1.25;color:rgba(23,24,26,.68)}
+.pc-price{margin-top:8px;font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.pc-ok{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;padding:0 16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.pc-ok:disabled{cursor:default}
+.pc-ok.is-done{background:#23272b;color:var(--warm);cursor:default}
+.pc-ok:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.phone-sent{position:absolute;z-index:3;left:14px;right:14px;top:0;background:#e9e4db;color:var(--ink);border-radius:16px;padding:10px 14px;opacity:0;transform:translateY(16px);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.phone-sent.is-in{animation:s4sent 420ms cubic-bezier(.16,1,.3,1) both}
+@keyframes s4sent{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ps-title{font-size:13px;font-weight:700;line-height:1.25}
+.ps-sub{margin-top:2px;font-size:13px;font-weight:500;line-height:1.3;color:rgba(23,24,26,.7)}
+.phone-sweep{position:absolute;inset:0 -60%;z-index:6;pointer-events:none;opacity:0;background:linear-gradient(112deg,rgba(228,86,15,0) 38%,rgba(228,86,15,.55) 48%,rgba(255,178,120,.95) 52%,rgba(228,86,15,.45) 56%,rgba(228,86,15,0) 64%);transform:translateX(-75%)}
+@keyframes s4sweep{0%{opacity:0;transform:translateX(-75%)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(75%)}}
+.phone-screen.is-sweep .phone-sweep{animation:s4sweep 650ms ease-out 1 both}
+.s4-fly{position:fixed !important;right:auto !important;bottom:auto !important;margin:0 !important;z-index:40;pointer-events:none;overflow:hidden;transition:none !important;animation:none !important;transform-origin:0 0;will-change:transform,opacity;box-shadow:0 26px 70px rgba(0,0,0,.45)}
+.s4-fly > *{opacity:var(--flyc,1)}
+@media (max-width:760px){
+  .app[data-step="4"] .hero{position:static;left:auto;top:auto;transform:none;width:auto;margin-top:26px}
+  .app[data-step="4"] .sub{min-height:2.7em}
+  .s4-phone{left:50%;top:190px;height:auto;width:min(330px,calc(100vw - 28px));aspect-ratio:9/19;transform:translateX(-50%)}
+  .phone{padding:8px;border-radius:44px}
+  .phone-screen{border-radius:36px}
+  .phone-notch{top:10px;width:76px;height:22px;margin-left:-38px}
+  .phone-time{top:42px;font-size:44px}
+  .phone-card{left:12px;right:12px;top:102px;padding:7px 12px;border-radius:20px}
+  .pc-head{font-size:13px;gap:6px}
+  .pc-logo{width:20px;height:20px;font-size:12px;border-radius:5px}
+  .pc-now{font-size:11px}
+  .pc-title{margin-top:3px;font-size:16px;line-height:1.1}
+  .pc-svc{margin-top:2px;font-size:13px;line-height:1.2}
+  .pc-tm{margin-top:0;font-size:12px;line-height:1.2}
+  .pc-price{margin-top:2px;font-size:27px}
+  .pc-ok{min-height:48px;margin-top:5px;font-size:15px}
+  .phone-sent{left:12px;right:12px;padding:6px 12px;border-radius:14px}
+  .ps-title{font-size:12.5px}
+  .ps-sub{margin-top:1px;font-size:12.5px}
+  .s4-copy{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;padding:7px 16px 7px;display:flex;flex-direction:column;align-items:stretch;background:#141518;color:var(--night-ink);border-radius:16px 16px 0 0;box-shadow:0 -12px 34px rgba(0,0,0,.5);pointer-events:auto}
+  .s4-num{font-size:40px}
+  .s4-cap{margin-top:2px;font-size:13px;line-height:1.2;max-width:none;color:rgba(244,240,233,.78)}
+  .s4-acts{flex-direction:row;align-items:center;gap:8px;margin-top:2px}
+  .s4-go{flex:1 1 auto;min-height:46px;padding:0 14px;font-size:15px}
+  .s4-again{min-height:44px;padding:0 6px;font-size:14px;white-space:nowrap}
+  .s4-copy .fine{margin:1px 0 0;text-align:center;font-size:12px;line-height:1.25}
+}
+@media (prefers-reduced-motion:reduce){
+  .viewport{transition:none}
+  .s4-veil{transition:none}
+  .s4-copy,.app[data-step="4"] .s4-copy{transition:none;transition-delay:0s}
+  .s4-phone.is-up .phone{animation:none;transform:translateY(0) rotateY(-13deg) rotateX(4deg);opacity:1}
+  .phone-wrap.is-bob{animation:none}
+  .phone-screen.is-sweep .phone-sweep{animation:none;opacity:0}
+  .phone-sent.is-in{animation:none;opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<main class="app" id="app" data-step="1" data-night="0">
+<main class="app" id="app" data-step="1" data-night="0" data-shown="0">
   <div class="ui" id="ui">
     <header class="top">
       <span class="brand">Глянец</span>
@@ -391,9 +487,48 @@ h1:focus-visible{outline:none}
             <span class="bubble">Утром пришлю адрес и напомню за час.</span>
           </div>
         </div>
-        <div class="chat-foot">
-          <button type="button" class="btn" id="btnAgain">Помыть ещё раз</button>
-          <p class="fine">Это пример: заявка никуда не отправляется</p>
+      </div>
+
+      <div class="s4-copy" id="s4copy" hidden>
+        <div class="s4-timer">
+          <div class="s4-num" id="timerNum">…</div>
+          <div class="s4-cap">от кнопки «Записаться» до телефона, в этом примере</div>
+        </div>
+        <div class="s4-acts">
+          <a class="btn s4-go" id="btnGo" href="https://t.me/iconzrus" target="_blank" rel="noopener">Хочу так же</a>
+          <button type="button" class="s4-again" id="btnAgain">Помыть ещё раз</button>
+        </div>
+        <p class="fine">Это пример: заявка осталась на этой странице</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="s4-veil" id="s4veil" aria-hidden="true"></div>
+  <div class="s4-phone" id="s4phone" hidden>
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" id="phone">
+        <div class="phone-screen" id="phoneScreen">
+          <img class="phone-bg" id="phoneBg" alt="">
+          <div class="phone-shade"></div>
+          <div class="phone-notch"></div>
+          <div class="phone-time">23:47</div>
+          <div class="phone-card" id="orderCard">
+            <div class="pc-head">
+              <span class="pc-logo" id="pcLogo">Г</span>
+              <span class="pc-from">Глянец</span>
+              <span class="pc-now">сейчас</span>
+            </div>
+            <div class="pc-title">Новая заявка</div>
+            <div class="pc-svc" id="pcSvc">Полировка кузова</div>
+            <div class="pc-tm" id="pcTm">Завтра, 10:00</div>
+            <div class="pc-price" id="pcPrice">18 000 ₽</div>
+            <button type="button" class="pc-ok" id="btnOk" disabled>Подтвердить</button>
+          </div>
+          <div class="phone-sent" id="sentCard" hidden>
+            <div class="ps-title">Клиенту ушло сообщение</div>
+            <div class="ps-sub" id="psSub">Ждём вас завтра в 10:00</div>
+          </div>
+          <div class="phone-sweep" id="phoneSweep" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -1432,7 +1567,22 @@ var msgBot1 = document.getElementById('msgBot1');
 var msgBot2 = document.getElementById('msgBot2');
 var typing = document.getElementById('typing');
 var bot1Text = document.getElementById('bot1Text');
+var s4copy = document.getElementById('s4copy');
+var s4phone = document.getElementById('s4phone');
+var phoneWrap = document.getElementById('phoneWrap');
+var phone = document.getElementById('phone');
+var phoneScreen = document.getElementById('phoneScreen');
+var phoneBg = document.getElementById('phoneBg');
+var orderCard = document.getElementById('orderCard');
+var sentCard = document.getElementById('sentCard');
+var sentSub = document.getElementById('psSub');
+var pcSvc = document.getElementById('pcSvc');
+var pcTm = document.getElementById('pcTm');
+var pcPrice = document.getElementById('pcPrice');
+var btnOk = document.getElementById('btnOk');
+var timerNum = document.getElementById('timerNum');
 var Scene = window.Scene;
+if (phoneBg) phoneBg.src = (window.ASSETS && window.ASSETS.clean) ? window.ASSETS.clean : 'clean.webp';
 
 var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var TOUCH = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
@@ -1592,6 +1742,7 @@ function goStep3(instant){
     sub.textContent = 'А заявку уже приняли.';
     sheetSync(chat, true);
     if (Scene){ Scene.setNight(true); Scene.setLight(true); }
+    later(goStep4, 1400);
     return;
   }
   if (Scene) Scene.setNight(true);
@@ -1611,13 +1762,231 @@ function goStep3(instant){
     if (Scene) Scene.setLight(true);
   }, 2000);
   later(function(){ msgBot2.hidden = false; sheetSync(chat, true); }, 2900);
+  later(goStep4, 4300);
+}
+
+var submitAt = 0;
+var flyClone = null;
+var flyRaf = 0;
+var flyTimer = 0;
+var flyFrom = null;
+var landed = false;
+
+function pickSvc(){
+  var key = sel('svc');
+  var inp = panel.querySelector('input[name="svc"][value="' + key + '"]');
+  var lab = inp ? inp.closest('label') : null;
+  var nm = lab ? lab.querySelector('.opt-name') : null;
+  var pr = lab ? lab.querySelector('.opt-price') : null;
+  return {
+    key: key,
+    name: nm ? nm.textContent : 'Полировка кузова',
+    price: pr ? pr.textContent : '18 000 ₽'
+  };
+}
+function pickTm(){
+  var key = sel('tm');
+  var inp = panel.querySelector('input[name="tm"][value="' + key + '"]');
+  var lab = inp ? inp.closest('label') : null;
+  var sp = lab ? lab.querySelector('span') : null;
+  return {
+    key: key,
+    label: sp ? sp.textContent : 'Завтра, 10:00',
+    when: TM[key] || TM.t1
+  };
+}
+function fmtSec(ms){
+  return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' с';
+}
+function easeFly(t){
+  return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function cancelFly(){
+  if (flyRaf){ cancelAnimationFrame(flyRaf); flyRaf = 0; }
+  if (flyTimer){ clearTimeout(flyTimer); flyTimer = 0; }
+  if (flyClone && flyClone.parentNode) flyClone.parentNode.removeChild(flyClone);
+  flyClone = null;
+}
+var submittedLead = 'Он дома, а запись уже у него. Нажмите «Подтвердить».';
+
+function showLanded(){
+  if (landed) return;
+  landed = true;
+  if (flyRaf){ cancelAnimationFrame(flyRaf); flyRaf = 0; }
+  if (flyClone && flyClone.parentNode) flyClone.parentNode.removeChild(flyClone);
+  flyClone = null;
+  if (step === 4 && sub.textContent !== submittedLead) sub.textContent = submittedLead;
+  orderCard.style.opacity = '';
+  orderCard.classList.add('is-shown');
+  btnOk.disabled = false;
+  if (!REDUCED){
+    phoneWrap.classList.remove('is-bob');
+    void phoneWrap.offsetWidth;
+    phoneWrap.classList.add('is-bob');
+    phoneScreen.classList.remove('is-sweep');
+    void phoneScreen.offsetWidth;
+    phoneScreen.classList.add('is-sweep');
+  }
+  /* момент «заявка стала видна»: после отрисовки кадра (двойной rAF),
+     чтобы цифра совпала с реальной видимостью на экране */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      if (!landed) return;
+      App.dataset.shown = '1';
+      timerNum.textContent = fmtSec(performance.now() - submitAt);
+    });
+  });
+}
+function startFlight(){
+  flyRaf = 0;
+  var t0 = performance.now();
+  var DUR = 850;
+  var from = flyFrom;
+  if (!from || !flyClone){ showLanded(); return; }
+  var fromW = from.width;
+  var fromH = from.height;
+  var isMob = window.innerWidth <= 760;
+  var radPx = isMob ? (parseFloat(getComputedStyle(orderCard).borderTopLeftRadius) || 20) : 22;
+  function frame(now){
+    var p = (now - t0) / DUR;
+    if (p < 0) p = 0;
+    if (p > 1) p = 1;
+    var e = easeFly(p);
+    var to = orderCard.getBoundingClientRect();
+    if (to.width < 2){
+      flyRaf = requestAnimationFrame(frame);
+      return;
+    }
+    var sx = 1 + (to.width / fromW - 1) * e;
+    var x = from.left + (to.left - from.left) * e;
+    var y = from.top + (to.top - from.top) * e;
+    if (flyClone){
+      flyClone.style.transform = 'translate(' + (x - from.left) + 'px,' + (y - from.top) + 'px) scale(' + sx + ',' + sx + ')';
+      var visH = fromH + (to.height / sx - fromH) * e;
+      var cut = fromH - visH;
+      if (cut < 0) cut = 0;
+      var clip = 'inset(0 0 ' + cut + 'px 0 round ' + (radPx / sx).toFixed(2) + 'px)';
+      flyClone.style.clipPath = clip;
+      flyClone.style.webkitClipPath = clip;
+      flyClone.style.setProperty('--flyc', '1');
+      flyClone.style.opacity = String(p < .6 ? 1 : Math.max(0, 1 - (p - .6) / .18));
+      flyClone.dataset.p = p.toFixed(3);
+    }
+    orderCard.style.opacity = String(p < .76 ? 0 : Math.min(1, (p - .76) / .24));
+    if (p < 1){
+      flyRaf = requestAnimationFrame(frame);
+    } else {
+      flyRaf = 0;
+      showLanded();
+    }
+  }
+  flyRaf = requestAnimationFrame(frame);
+}
+
+function goStep4(){
+  if (step >= 4) return;
+  clearTimers();
+  step = 4;
+  landed = false;
+  if (!submitAt) submitAt = performance.now();
+  App.dataset.shown = '0';
+  var svc = pickSvc();
+  var tm = pickTm();
+  pcSvc.textContent = svc.name;
+  pcTm.textContent = tm.label;
+  pcPrice.textContent = svc.price;
+  sentSub.textContent = 'Ждём вас ' + tm.when;
+
+  var fromRect = null;
+  var clone = null;
+  if (!chat.hidden){
+    fromRect = chat.getBoundingClientRect();
+    clone = chat.cloneNode(true);
+    clone.hidden = false;
+    clone.removeAttribute('hidden');
+    var ids = clone.querySelectorAll('[id]');
+    for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+    clone.className = 'panel chat s4-fly';
+    clone.style.left = fromRect.left + 'px';
+    clone.style.top = fromRect.top + 'px';
+    clone.style.width = fromRect.width + 'px';
+    clone.style.height = fromRect.height + 'px';
+  }
+  chat.hidden = true;
+  chat.classList.remove('is-in', 'is-out');
+  panel.hidden = true;
+  App.dataset.step = '4';
+  App.dataset.night = '1';
+  if (Scene){ Scene.setNight(true); Scene.setLight(true); }
+  sheetSync(null, true);
+  s4copy.hidden = false;
+  s4phone.hidden = false;
+  sentCard.style.top = (orderCard.offsetTop + orderCard.offsetHeight + 8) + 'px';
+  var t1 = 'А это телефон владельца';
+  var t2 = submittedLead;
+
+  if (REDUCED){
+    h1.textContent = t1;
+    sub.textContent = t2;
+    focusH1();
+    s4phone.classList.add('is-up');
+    showLanded();
+    return;
+  }
+  swapLead(t1, '');
+  if (clone){ App.appendChild(clone); flyClone = clone; }
+  flyFrom = fromRect;
+  void s4phone.offsetWidth;
+  s4phone.classList.add('is-up');
+  if (clone && fromRect){
+    flyTimer = setTimeout(function(){
+      flyTimer = 0;
+      startFlight();
+    }, 250);
+  } else {
+    flyTimer = setTimeout(function(){
+      flyTimer = 0;
+      showLanded();
+    }, 1000);
+  }
+}
+
+function confirmOrder(){
+  if (step !== 4 || !landed || btnOk.classList.contains('is-done')) return;
+  btnOk.classList.add('is-done');
+  btnOk.textContent = '✓ Подтверждено';
+  btnOk.setAttribute('aria-disabled', 'true');
+  sentCard.style.top = (orderCard.offsetTop + orderCard.offsetHeight + 8) + 'px';
+  sentCard.hidden = false;
+  sentCard.classList.remove('is-in');
+  void sentCard.offsetWidth;
+  sentCard.classList.add('is-in');
+  sub.textContent = 'Готово. Никто никому не перезванивал.';
 }
 
 function resetAll(){
   clearTimers();
+  cancelFly();
+  landed = false;
+  submitAt = 0;
   step = 1;
   App.dataset.step = '1';
   App.dataset.night = '0';
+  App.dataset.shown = '0';
+  s4copy.hidden = true;
+  s4phone.hidden = true;
+  s4phone.classList.remove('is-up');
+  phoneWrap.classList.remove('is-bob');
+  phoneScreen.classList.remove('is-sweep');
+  orderCard.classList.remove('is-shown');
+  orderCard.style.opacity = '';
+  sentCard.hidden = true;
+  sentCard.classList.remove('is-in');
+  btnOk.disabled = true;
+  btnOk.classList.remove('is-done');
+  btnOk.textContent = 'Подтвердить';
+  btnOk.removeAttribute('aria-disabled');
+  timerNum.textContent = '…';
   chat.hidden = true;
   typing.hidden = true;
   msgBot1.hidden = true;
@@ -1646,12 +2015,14 @@ function resetAll(){
 panel.addEventListener('change', markOpts);
 panel.addEventListener('submit', function(e){
   e.preventDefault();
+  submitAt = performance.now();
   goStep3(false);
 });
 btnFinish.addEventListener('click', function(){
   if (Scene) Scene.finish();
 });
 btnAgain.addEventListener('click', resetAll);
+btnOk.addEventListener('click', confirmOrder);
 
 if (Scene){
   Scene.on('progress', function(p){
