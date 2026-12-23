@@ -29,6 +29,18 @@
 .wk-teplo .tp-btn{align-self:flex-start;justify-self:auto;min-height:48px}
 }
 
+/* Температура и место под прицелом: крестик в центре линзы и плашка со значением. */
+.wk-teplo .tp-cross{position:absolute;left:0;top:0;z-index:5;display:block;width:26px;height:26px;pointer-events:none;opacity:0;will-change:transform;background:
+linear-gradient(rgba(255,250,240,.92),rgba(255,250,240,.92)) 50% 0 / 1.5px 9px no-repeat,
+linear-gradient(rgba(255,250,240,.92),rgba(255,250,240,.92)) 50% 100% / 1.5px 9px no-repeat,
+linear-gradient(rgba(255,250,240,.92),rgba(255,250,240,.92)) 0 50% / 9px 1.5px no-repeat,
+linear-gradient(rgba(255,250,240,.92),rgba(255,250,240,.92)) 100% 50% / 9px 1.5px no-repeat}
+.wk-teplo .tp-read{position:absolute;left:0;top:0;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0;padding:6px 12px 7px;border-radius:12px;background:rgba(8,15,27,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fbf7f0;font-family:inherit;font-weight:500;line-height:1;white-space:nowrap;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:0;visibility:hidden;will-change:transform}
+.wk-teplo.tp-deg-ready .tp-read{opacity:1;visibility:visible}
+.wk-teplo .tp-val{display:block;min-width:3.3em;font-size:clamp(22px,2.08vw,30px);font-weight:500;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.wk-teplo .tp-zone{display:block;font-size:clamp(11px,.9vw,13px);font-weight:400;line-height:1.2;opacity:.9}
+
 @media(prefers-reduced-motion:reduce){
 .wk-teplo .tp-btn,.wk-teplo .tp-btn:hover{transition:none;transform:none}
+.wk-teplo .tp-cross,.wk-teplo .tp-read{will-change:auto}
 }
