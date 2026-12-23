@@ -65,7 +65,7 @@ p{margin:14px 0 18px}
 <link rel="stylesheet" href="css/teplo.css?v=2">
 <link rel="stylesheet" href="css/krug.css?v=1">
 <link rel="stylesheet" href="css/showcase.css?v=3">
-<link rel="stylesheet" href="css/shift.css?v=4">
+<link rel="stylesheet" href="css/shift.css?v=5">
 <link rel="stylesheet" href="css/refresh.css?v=1">
 </head><body><main id="top"><div class="flight"><div class="stage">
 <canvas class="gl" aria-hidden="true"></canvas>
@@ -139,42 +139,71 @@ p{margin:14px 0 18px}
 </div>
 </section>
 <a class="rf-more" href="works.html"><span>Другие работы</span><span aria-hidden="true">→</span></a>
-<section id="shift" class="shift" aria-labelledby="shift-title">
-<svg class="sh-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<filter id="sh-key" color-interpolation-filters="sRGB">
-<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 2 0 0 1"/>
-<feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0.05 0.2 0.45 0.7 0.88 0.97 1"/></feComponentTransfer>
-<feComposite operator="in" in2="SourceGraphic"/>
-</filter>
-</defs></svg>
-<div class="sh-in">
-<div class="sh-left">
-<p class="sh-tag">Интерактивное демо</p>
-<h2 id="shift-title">Робот<br>на смене</h2>
-<p class="sh-lead">Напишите в типографию после закрытия. Бот уточнит заказ и посчитает стоимость.</p>
-<div class="sh-robot"><img src="img/robot-side.webp" alt="" width="1681" height="1312" loading="lazy" decoding="async"></div>
+<section class="shift" id="shift" data-state="night" data-auto="idle" aria-label="Робот на смене">
+<div class="night">
+<div class="stage" aria-hidden="true">
+<div class="frame">
+<img class="nimg" src="img/robot-side.webp" alt="">
+<div class="tint"></div>
+<img class="cimg" src="img/robot-side.webp" alt="">
+<div class="glow"></div>
 </div>
-<div class="sh-right">
-<div class="sh-chat">
-<header class="sh-head">
-<span class="sh-ava" aria-hidden="true"></span>
-<p class="sh-name">Типография</p>
-<p class="sh-meta"><span class="sh-dot" aria-hidden="true"></span>Бот онлайн<span class="sh-time">23:47</span></p>
-<button class="sh-reset" type="button" data-sh-reset>Сброс</button>
-</header>
-<div class="sh-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Переписка с ботом">
-<div class="sh-msg sh-msg--bot">Типография закрыта, но я на смене. Что нужно напечатать и сколько? Например: «Нужно 200 визиток».</div>
+<div class="shade"></div>
 </div>
-<div class="sh-quick" role="group" aria-label="Быстрые варианты">
-<button class="sh-chip" type="button" data-sh-send="100 визиток">100 визиток</button>
-<button class="sh-chip" type="button" data-sh-send="50 листовок">50 листовок</button>
+<div class="nhead">
+<p class="time">23:47</p>
+<h2 class="h2">Робот<br>на смене</h2>
 </div>
-<form class="sh-form" novalidate>
-<label class="sh-sr" for="sh-input">Сообщение для бота</label>
-<input class="sh-input" id="sh-input" name="msg" type="text" placeholder="Нужно 200 визиток" autocomplete="off" maxlength="120" enterkeyhint="send">
-<button class="sh-send" type="submit">Отправить</button>
+<div class="nprice">
+<p class="label" hidden>Итого</p>
+<p class="price" data-shift="sum" data-value="" aria-hidden="true" hidden></p>
+</div>
+<span class="sr" data-shift="sum-live" aria-live="polite" aria-atomic="true"></span>
+<p class="note nnote">Пример для типографии. Цены условные, заявка никуда не уходит.</p>
+<div class="ndlg">
+<div class="log" data-shift="log" role="log" aria-label="Диалог с роботом">
+<p class="bubble bot">Типография закрыта, но я на смене. Что нужно напечатать и сколько? Например: «Нужно 200 визиток».</p>
+</div>
+<div class="chips" data-shift="chips" aria-label="Быстрые ответы"></div>
+<form class="lform" novalidate>
+<input class="linput" data-shift="input" type="text" name="msg" autocomplete="off" placeholder="Напишите заказ" aria-label="Сообщение роботу">
+<button class="lsend" data-shift="send" type="submit">Отправить</button>
 </form>
-<p class="sh-note">Цены для примера. Заявка никуда не отправляется.</p>
+</div>
+</div>
+<div class="morning" inert aria-hidden="true">
+<div class="mbg" aria-hidden="true">
+<div class="mframe">
+<img class="mdim" src="img/robot-side.webp" alt="">
+</div>
+</div>
+<div class="mcontent">
+<h2 class="mh sr" tabindex="-1" data-shift="morning-title">Доброе утро</h2>
+<div class="mphone">
+<div class="mscreen">
+<div class="mlock">
+<p class="mtime">08:30</p>
+<p class="mhello">Доброе утро</p>
+</div>
+<div class="mcard">
+<p class="mnew">Новый заказ</p>
+<p class="mitem"><span data-shift="order-item"></span>, <span class="mqt"><span data-shift="order-qty"></span>&nbsp;шт</span></p>
+<p class="mdel" data-shift="order-delivery"></p>
+<div class="mline"></div>
+<p class="msum" data-shift="order-sum"></p>
+<button class="mbtn" type="button" data-shift="take" aria-pressed="false">Взять в работу</button>
+</div>
+<p class="mpnote">Принят ночью в 23:47</p>
+</div>
+</div>
+<div class="mstat">
+<p class="mnum" data-shift="timer" data-ms=""></p>
+<p class="mcap">столько занял заказ</p>
+<div class="mbtns">
+<a class="cta mcta" data-shift="cta" href="https://t.me/iconzrus" target="_blank" rel="noopener">Хочу такого бота</a>
+<button class="mrestart" type="button" data-shift="restart">Начать заново</button>
+</div>
+<p class="note mnote">Пример для типографии. Цены условные, заявка никуда не уходит.</p>
 </div>
 </div>
 </div>
@@ -245,5 +274,5 @@ p{margin:14px 0 18px}
 <script src="js/teplo.js?v=2"></script>
 <script src="js/krug.js?v=1"></script>
 <script src="js/showcase.js?v=1"></script>
-<script src="js/shift.js?v=3"></script>
+<script src="js/shift.js?v=4"></script>
 </body></html>
