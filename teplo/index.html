@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1626">
+<title>Тёплый контур, загородные дома</title>
+<meta name="description" content="Демо-сайт строителя загородных домов: тепловизор на первом экране, стена в разрезе и расчёт дома.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/two.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/plans.css">
+</head>
+<body id="top">
+<main class="hero" id="hero">
+  <div class="hero-stage">
+    <div class="hero-media">
+      <img class="hero-fallback" src="assets/img/poster.jpg" width="1600" height="900" alt="Загородный дом зимним вечером, в окнах горит тёплый свет" decoding="async">
+      <canvas class="hero-canvas" id="stage" tabindex="0" role="application" aria-label="Тепловизор. Ведите прибором по дому: стрелки двигают линзу, пробел раскрывает весь дом" aria-describedby="thermo-help"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+    </div>
+    <p class="hero-hint" aria-hidden="true">Ведите прибор по стенам, зажмите, чтобы увидеть весь дом</p>
+    <div class="thermo-read" id="thermo-read" aria-hidden="true">
+      <span class="thermo-val" id="thermo-val">−10,9°</span>
+      <span class="thermo-zone" id="thermo-zone">стена</span>
+    </div>
+    <p class="sr-only" id="thermo-help">Линза тепловизора ходит за указателем. Стрелки двигают её по дому, пробел или зажатая кнопка мыши показывают весь дом в тепловых цветах.</p>
+  </div>
+
+  <header class="hero-head">
+    <a class="hero-brand" href="#top">Тёплый контур</a>
+    <nav class="hero-nav" aria-label="Разделы сайта">
+      <a href="#projects">Проекты</a>
+      <a href="#build">Стройка</a>
+      <a href="#prices">Цены</a>
+    </nav>
+  </header>
+
+  <section class="hero-copy" aria-labelledby="hero-title">
+    <h1 id="hero-title">Дом, где тепло в январе</h1>
+    <p>Строим загородные дома из дерева и кирпича. До сдачи проходим каждую стену тепловизором, при вас.</p>
+    <a class="cta" id="cta" href="#prices">Рассчитать дом</a>
+  </section>
+
+  <p class="hero-note">Демо-сайт. Изображение создано нейросетью. Тепловая картина смоделирована.</p>
+  <p class="sr-only" id="thermo-live" aria-live="polite" aria-atomic="true"></p>
+</main>
+
+<section class="wall" id="build" aria-labelledby="wall-title">
+  <div class="wall-copy">
+    <h2 id="wall-title">Потяните стену</h2>
+    <p>Слева мороз, справа комната. Чем толще утеплитель, тем меньше тепла уходит на улицу.</p>
+  </div>
+  <div class="wall-stage" id="wall-stage">
+    <canvas id="wall-canvas" aria-hidden="true"></canvas>
+    <input class="wall-range" id="wall-range" type="range" min="0" max="300" step="10" value="50" aria-label="Толщина утеплителя, миллиметры">
+  </div>
+  <div class="wall-facts">
+    <p><b id="wall-mm">50 мм</b> утеплителя</p>
+    <p><b id="wall-in">+19,7°</b> стена внутри</p>
+    <p><b id="wall-kwh">72 кВт·ч</b> уходит за сутки через 150 м² стен</p>
+  </div>
+  <p class="wall-note">Упрощённый расчёт: на улице −25°, в доме +22°, брус 150 мм и минеральная вата. Окна, крыша и пол не учтены.</p>
+</section>
+
+<section class="plans" id="projects" aria-labelledby="plans-title">
+  <div class="plans-head">
+    <h2 id="plans-title">Три планировки на выбор</h2>
+    <div class="plans-pick" role="radiogroup" aria-label="Площадь дома">
+      <button type="button" role="radio" aria-checked="false" data-plan="a">96 м²</button>
+      <button type="button" role="radio" aria-checked="true" data-plan="b">140 м²</button>
+      <button type="button" role="radio" aria-checked="false" data-plan="c">176 м²</button>
+    </div>
+  </div>
+  <div class="plans-draw" id="plans-draw"></div>
+  <div class="price" id="prices">
+    <h3>Сколько стоит</h3>
+    <div class="price-mat" role="radiogroup" aria-label="Материал стен">
+      <button type="button" role="radio" aria-checked="true" data-mat="wood">Дерево</button>
+      <button type="button" role="radio" aria-checked="false" data-mat="brick">Кирпич</button>
+    </div>
+    <p class="price-sum" id="price-sum" aria-live="polite"></p>
+    <p class="price-line" id="price-line"></p>
+    <a class="cta" href="#light">Обсудить этот дом</a>
+    <p class="price-note">Цены и сроки вымышлены для демо.</p>
+  </div>
+</section>
+
+<section class="light" id="light" aria-labelledby="light-title">
+  <picture class="light-dark"><source media="(max-width: 759.98px)" srcset="assets/img/dark-m.webp"><img src="assets/img/dark.webp" width="2560" height="1440" loading="lazy" alt="Тот же дом ночью, свет в окнах погашен"></picture>
+  <picture class="light-lit" aria-hidden="true"><source media="(max-width: 759.98px)" srcset="assets/img/lit-m.webp"><img src="assets/img/lit.webp" width="2560" height="1440" loading="lazy" alt=""></picture>
+  <div class="light-copy">
+    <h2 id="light-title">Осталось включить свет</h2>
+    <p id="light-choice"></p>
+    <form id="light-form" novalidate>
+      <label for="light-name">Как к вам обращаться</label>
+      <input id="light-name" name="name" type="text" autocomplete="off" maxlength="40">
+      <button class="cta" type="submit">Отправить расчёт</button>
+    </form>
+    <p class="light-done" id="light-done" role="status"></p>
+  </div>
+  <p class="light-foot">Демо-сайт. Компания вымышлена, форма ничего не отправляет. Изображение создано нейросетью.</p>
+</section>
+<script type="module" src="js/two.js"></script>
+<script type="module" src="js/wall.js"></script>
+<script type="module" src="js/plans.js"></script>
+</body>
+</html>

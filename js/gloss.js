@@ -90,15 +90,18 @@
   }
 
   function openGloss(from) {
-    if (!dlg || !frame) { window.location.href = 'gloss/index.html'; return; }
+    const src = (from && from.dataset && from.dataset.demoSrc) || 'gloss/index.html';
+    const title = (from && from.dataset && from.dataset.demoTitle) || 'Глянец, демо';
+    if (!dlg || !frame) { window.location.href = src; return; }
     if (dlg.open) return;
     opener = from || doc.activeElement;
     savedY = window.scrollY || window.pageYOffset || 0;
     iframe = doc.createElement('iframe');
-    iframe.src = 'gloss/index.html';
-    iframe.title = 'Глянец — демо';
+    iframe.src = src;
+    iframe.title = title;
     iframe.setAttribute('allow', 'fullscreen');
     frame.appendChild(iframe);
+    dlg.setAttribute('aria-label', title);
     doc.documentElement.classList.add('gl-open');
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');

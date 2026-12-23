@@ -1,0 +1,93 @@
+/* two.css — вид жеста 2 «Тепловизор» (2.html).
+   Общий вид первого экрана в hero.css, движок в js/stage.js. */
+
+.hero-canvas { cursor: crosshair; }
+.hero-canvas:focus { outline: none; }
+.hero-canvas:focus-visible { outline: 3px solid #ffe3b8; outline-offset: -8px; }
+
+/* Число и слово зоны рядом с линзой: снаружи от круга, на компактной тёмной
+   полупрозрачной подложке светлым текстом — читается и на окне, и на стене. */
+.thermo-read {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin: 0;
+  padding: 5px 11px 6px;
+  border-radius: 12px;
+  background: rgba(8, 15, 27, .78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  will-change: transform;
+  white-space: nowrap;
+  color: #fbf7f0;
+}
+.thermo-val {
+  font-family: var(--font);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.thermo-zone {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  opacity: .9;
+}
+
+/* Десктоп: подсказка стоит слева над заголовком на тёмном лесу, чтобы линза и число
+   во время прогулки по дому её не перекрывали. */
+@media (min-width: 760px) {
+  .hero-hint {
+    left: var(--page-pad);
+    top: auto;
+    bottom: 46%;
+  }
+}
+
+/* Элементы только для чтения с экрана. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Телефон: короткая подсказка одной строкой в нижней затемнённой кромке кадра,
+   не поверх дома и не на светлом снегу. */
+@media (max-width: 759.98px) {
+  .hero-stage .hero-hint {
+    left: 50%;
+    top: auto;
+    bottom: 5px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.3;
+    color: rgba(243, 239, 232, .95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thermo-read { will-change: auto; }
+}
