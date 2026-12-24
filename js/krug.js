@@ -14,7 +14,11 @@
   try { ctx = cv.getContext('2d', { alpha: false }); } catch (e) { ctx = null; }
   if (!ctx) return;
 
-  const COUNT = 41, LAST = COUNT - 1, STEP = 3;
+  // Desktop: the scene is pinned while the vase grows. Portrait keeps the plain layout.
+  const PIN = !(mqPortrait && mqPortrait.matches);
+  const STEP = PIN ? 2 : 3, LAST = 120 / STEP, COUNT = LAST + 1;
+  const stage = wrap.querySelector('.pg-grid');
+  wrap.classList.add('is-pin');
   const srcs = [];
   for (let i = 0; i < COUNT; i++) srcs.push('krug/frames/' + String(i * STEP).padStart(3, '0') + '.webp');
   const imgs = new Array(COUNT).fill(null);
@@ -26,6 +30,12 @@
 
   function progressNow() {
     const vh = window.innerHeight || 1;
+    const travel = stage ? wrap.offsetHeight - stage.offsetHeight : 0;
+    if (travel > 1) {
+      // starts just before the scene locks, ends a little before it lets go
+      const from = vh * 0.2, to = travel * 0.9;
+      return clamp01((from - wrap.getBoundingClientRect().top) / (from + to));
+    }
     const span = vh * 0.85;
     return clamp01((span - wrap.getBoundingClientRect().top) / span);
   }

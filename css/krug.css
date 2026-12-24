@@ -13,6 +13,10 @@
 .wk-krug .wk-krug-btn{pointer-events:auto;min-height:48px;background:#c9996b;color:#1c0d08}
 .wk-krug .wk-krug-btn:hover{background:#d6aa7e;transform:translateY(-2px)}
 .wk-krug .wk-krug-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(min-aspect-ratio:4/5){
+.wk-krug.is-pin{--kh:max(560px,min(100svh,72vw));height:calc(var(--kh) + 100svh)}
+.wk-krug.is-pin .pg-grid{position:sticky;top:min(0px,calc(100svh - var(--kh)))}
+}
 @media(max-aspect-ratio:4/5){
 .wk-krug .pg-grid{height:auto;min-height:0;overflow:visible}
 .wk-krug .pg-grid::after{display:none}
