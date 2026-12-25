@@ -309,11 +309,29 @@
   right: var(--page-pad);
   bottom: 16px;
   z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
   margin: 0;
   font-size: 13px;
   line-height: 1.35;
   color: rgba(243, 239, 232, .9);
 }
+.light-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 160ms ease;
+}
+.light-foot a:hover { color: #f7c57c; }
 
 /* ---------- 375: столбиком, .plans в потоке, дом в верхних 56svh ---------- */
 @media (max-width: 759.98px) {

@@ -248,7 +248,9 @@ body {
   .hero-nav { display: none; }
 
   .hero-copy {
-    position: static;
+    position: relative;
+    left: auto;
+    bottom: auto;
     z-index: 2;
     padding: 22px var(--page-pad) 0;
   }

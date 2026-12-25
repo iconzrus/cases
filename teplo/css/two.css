@@ -50,10 +50,15 @@
 /* Десктоп: подсказка стоит слева над заголовком на тёмном лесу, чтобы линза и число
    во время прогулки по дому её не перекрывали. */
 @media (min-width: 760px) {
-  .hero-hint {
-    left: var(--page-pad);
+  .hero-copy .hero-hint {
+    left: 0;
     top: auto;
-    bottom: 46%;
+    bottom: calc(100% + 47px);
+    margin: 0;
+    max-width: none;
+    font-size: 15px;
+    line-height: 1.3;
+    color: rgba(243, 239, 232, .9);
   }
 }
 
@@ -74,15 +79,17 @@
 /* Телефон: короткая подсказка одной строкой в нижней затемнённой кромке кадра,
    не поверх дома и не на светлом снегу. */
 @media (max-width: 759.98px) {
-  .hero-stage .hero-hint {
+  .hero-copy .hero-hint {
     left: 50%;
     top: auto;
-    bottom: 5px;
+    bottom: calc(100% + 5px);
+    margin: 0;
     transform: translateX(-50%);
     width: max-content;
     max-width: calc(100vw - 24px);
     white-space: nowrap;
     text-align: center;
+    font-size: 15px;
     line-height: 1.3;
     color: rgba(243, 239, 232, .95);
   }
