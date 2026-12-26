@@ -59,6 +59,21 @@ p{margin:14px 0 18px}
 .fly.ready .gl{opacity:1}
 .fly.ready .shot{visibility:hidden}
 @media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
+#video .wk-avatars{position:relative;max-width:1920px;margin:clamp(48px,8vh,96px) auto 0;background:#080203;overflow:hidden}
+#video .wk-avatars > a{position:relative;display:block;color:#fff}
+#video .wk-avatars > a::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,#080203 0%,rgba(8,2,3,.88) 30%,rgba(8,2,3,.48) 55%,rgba(8,2,3,0) 78%)}
+#video .wk-avatars img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;transition:transform .3s}
+#video .wk-avatars > a:hover img{transform:scale(1.02)}
+#video .wk-avatars > a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+#video .wk-avatars-copy{position:absolute;left:0;right:0;bottom:clamp(28px,5.2vh,64px);z-index:2;padding:0 var(--pad);display:flex;flex-direction:column;align-items:flex-start}
+#video .wk-avatars h3{margin:0 0 clamp(8px,1.4vh,14px);color:#fff;font-weight:700;font-size:clamp(44px,6.4vw,118px);line-height:.94;letter-spacing:-.03em}
+#video .wk-avatars-copy p{margin:0;color:#f1d9c8;font-weight:600;font-size:clamp(18px,1.6vw,32px);line-height:1.25;max-width:24em}
+@media(max-aspect-ratio:4/5){
+#video .wk-avatars{margin-top:clamp(36px,6vh,64px)}
+#video .wk-avatars > a::after{display:none}
+#video .wk-avatars-copy{position:relative;bottom:auto;padding:20px var(--pad) 44px}
+#video .wk-avatars h3{font-size:clamp(40px,12vw,64px)}
+}
 </style>
 <link rel="stylesheet" href="css/page.css?v=4">
 <link rel="stylesheet" href="css/gloss.css?v=2">
@@ -137,6 +152,12 @@ p{margin:14px 0 18px}
 </div>
 </div>
 </div>
+<article class="wk wk-avatars">
+<a href="video/#avatars">
+<img src="media/urok.jpg" alt="Кадр мини-урока с ИИ-ведущей" width="1920" height="1080" loading="lazy" decoding="async">
+<div class="wk-avatars-copy"><h3>ИИ-аватары</h3><p>Уроки, экспертные видео и инструктажи без съёмки.</p></div>
+</a>
+</article>
 </section>
 <a class="rf-more" href="works.html"><span>Все работы</span><span aria-hidden="true">→</span></a>
 <section class="shift" id="shift" data-state="night" data-auto="idle" aria-label="Робот на смене">

@@ -60,7 +60,13 @@ p{margin:14px 0 18px}
 .v-page #video{padding-top:clamp(96px,15svh,190px)}
 .v-page .vd-reels{margin-top:0}
 .pg .v-note{margin-top:.8em;opacity:.72}
-.v-page #prices,.v-page #multicam{background:var(--fog);color:var(--ink);min-height:0;padding:clamp(88px,15vh,190px) var(--pad)}
+.v-page #prices,.v-page #multicam,.v-page #avatars{background:var(--fog);color:var(--ink);min-height:0;padding:clamp(88px,15vh,190px) var(--pad)}
+#avatars h2{margin-bottom:clamp(20px,3.4vh,44px)}
+#avatars .vd-grid{margin-top:clamp(48px,8vh,96px)}
+#avatars .vd-item + .vd-item{margin-top:clamp(72px,12vh,150px)}
+#avatars .vd-item:nth-child(2) .vd-media{aspect-ratio:9/16;width:min(100%,calc(72svh*9/16));margin-left:auto}
+#avatars .v-note{margin-top:clamp(40px,7vh,90px)}
+@media(max-aspect-ratio:4/5){#avatars .vd-item:nth-child(2) .vd-media{margin-left:0}}
 .v-two{display:grid;grid-template-columns:7fr 5fr;gap:clamp(56px,9vh,110px) 7vw}
 .v-two h2{margin-bottom:clamp(28px,5vh,64px)}
 .v-two .pr-list,.v-page #prices .pr-row,.v-page #multicam .pr-row{border-color:rgba(12,20,24,.25)}
@@ -75,7 +81,7 @@ p{margin:14px 0 18px}
 <div class="flight"><div class="stage">
 <canvas class="gl" aria-hidden="true"></canvas>
 <div class="sc-b-fade" aria-hidden="true"></div>
-<header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
+<header class="top"><a href="../">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#avatars">Аватары</a><a href="#prices">Цены</a></nav></header>
 <section class="sc a"><div class="shot"><img src="../img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Рилс,<br>шортс и<br>ИИ‑видео</h1><p>Нарезаю короткие ролики из ваших длинных видео: хук в первую секунду, субтитры, акценты. Делаю ИИ-видео под задачу.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a>
 <a class="wk-link" href="#multicam">Монтаж подкаста с трёх камер</a></div></section>
 <section class="sc b"><div class="shot"><img src="../img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Из длинной записи<br>в короткие ролики</h2><p>Присылаете запись, я нахожу сильные моменты и собираю из них рилсы.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
@@ -97,6 +103,25 @@ p{margin:14px 0 18px}
 </article>
 </div>
 </section>
+<section id="avatars" class="pg">
+<h2>ИИ-аватары</h2>
+<p>Ведущий в кадре без съёмки: урок, экспертное видео, инструктаж для сотрудников. Пришлите текст, сделаю ролик с озвучкой, субтитрами и слайдами.</p>
+<div class="vd-grid">
+<article class="vd-item">
+<div class="vd-media"><video src="../media/urok.mp4" poster="../media/urok.jpg" controls playsinline preload="none" width="1920" height="1080"></video></div>
+<div class="vd-cap"><p>Мини-урок. Ведущая открывает тему, дальше слайды под голос.</p></div>
+</article>
+<article class="vd-item">
+<div class="vd-media"><video src="../media/ekspert.mp4" poster="../media/ekspert.jpg" controls playsinline preload="none" width="1080" height="1920"></video></div>
+<div class="vd-cap"><p>Эксперт для соцсетей. Вертикальный ролик: ведущий в кадре и крупные субтитры.</p></div>
+</article>
+<article class="vd-item">
+<div class="vd-media"><video src="../media/instruktazh.mp4" poster="../media/instruktazh.jpg" controls playsinline preload="none" width="1920" height="1080"></video></div>
+<div class="vd-cap"><p>Инструктаж. Ведущая рядом со схемой из трёх шагов.</p></div>
+</article>
+</div>
+<p class="v-note">Демо: ведущие созданы нейросетью, сценарии придуманы для показа.</p>
+</section>
 <section id="multicam" class="pg prices"><div class="v-two">
 <div class="wk-copy"><h2>Подкаст «Скрепа»</h2><p>2 выпуска · 3 камеры</p><ul class="pr-list">
 <li class="pr-row"><span class="pr-name">Сергей Булава</span><span class="pr-price">16:20</span></li>
@@ -117,7 +142,7 @@ p{margin:14px 0 18px}
 <div class="ct-photo"><img src="../media/owner-suit.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy"></div>
 </div>
 </section>
-<footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
+<footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="../#works">Работы</a><a href="../video/" aria-current="page">Видео</a><a href="../java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#avatars">Аватары</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
 </main>
 <dialog class="dlg" id="dlg"><button class="btn dlg-close" type="button">Закрыть</button><video class="dlg-video" controls playsinline preload="none"></video></dialog>
 <script src="../js/eye.js?v=4"></script>
