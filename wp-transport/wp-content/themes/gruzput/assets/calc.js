@@ -91,7 +91,7 @@
 
     setAttr("dwg-ext-l", "x1", BODY_LEFT);
     setAttr("dwg-ext-l", "y1", top - 2);
-    setAttr("dwg-ext-r", "x1", right);
+    setAttr("dwg-ext-r", "x1", right); setAttr("dwg-ext-r", "x2", right);
     setAttr("dwg-ext-r", "y1", top - 2);
     setAttr("dwg-dim-top", "x1", BODY_LEFT);
     setAttr("dwg-dim-top", "x2", right);
