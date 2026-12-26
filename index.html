@@ -82,13 +82,25 @@ p{margin:14px 0 18px}
 <link rel="stylesheet" href="css/showcase.css?v=3">
 <link rel="stylesheet" href="css/shift.css?v=5">
 <link rel="stylesheet" href="css/refresh.css?v=1">
+<link rel="stylesheet" href="css/auto.css?v=1">
 </head><body><main id="top"><div class="flight"><div class="stage">
 <canvas class="gl" aria-hidden="true"></canvas>
 <div class="sc-b-fade" aria-hidden="true"></div>
-<header class="top"><a href="#top">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
+<header class="top"><a href="#top">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="#auto">Автоматизация</a><a href="#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav></header>
 <section class="sc a"><div class="shot"><img src="img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1>Робот<br>возьмёт<br>рутину</h1><p>Делаю сайты, ботов и автоматизацию. Три года разрабатывал «Финуслуги» Московской биржи на Java.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
 <section class="sc b"><div class="shot"><img src="img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Сайты, боты<br>и автоматизация</h2><p>Рутину делает робот, решения остаются за вами. Три года разрабатывал «Финуслуги» Московской биржи на Java.</p><a class="btn" href="https://t.me/iconzrus">Обсудить задачу</a></div></section>
 </div></div>
+<section id="auto" aria-labelledby="auto-h">
+<h2 id="auto-h">Автоматизация</h2>
+<p class="auto-sub">Рабочие сборки на тестовых данных. Подключаю к вашим системам и таблицам.</p>
+<div class="auto-grid">
+<article class="auto-card"><a class="auto-card-link auto-open" href="media/auto/ozon-pribyl-1.webp" data-key="ozon-pribyl"><span class="auto-card-cover"><img src="media/auto/ozon-pribyl-cover.webp" alt="Прибыль магазина на Ozon по неделям" width="1920" height="1200" loading="lazy" decoding="async"></span><h3>Прибыль магазина на Ozon по неделям</h3><p>Считает, сколько осталось после комиссии, логистики, возвратов и рекламы. Убыточные товары показывает первыми.</p></a></article>
+<article class="auto-card"><a class="auto-card-link auto-open" href="media/auto/pisma-v-sdelki-1.webp" data-key="pisma-v-sdelki"><span class="auto-card-cover"><img src="media/auto/pisma-v-sdelki-cover.webp" alt="Письма клиентов сами становятся сделками" width="1920" height="1200" loading="lazy" decoding="async"></span><h3>Письма клиентов сами становятся сделками</h3><p>Письмо с почты попадает в Битрикс24 сделкой с суммой, контактами и списком вложений. Рассылки и повторы пропускает.</p></a></article>
+<article class="auto-card"><a class="auto-card-link auto-open" href="media/auto/dostup-v-kanal-1.webp" data-key="dostup-v-kanal"><span class="auto-card-cover"><img src="media/auto/dostup-v-kanal-cover.webp" alt="Бот продаёт доступ в закрытый канал" width="1920" height="1200" loading="lazy" decoding="async"></span><h3>Бот продаёт доступ в закрытый канал</h3><p>Принимает оплату, выдаёт ссылку, напоминает о продлении и сам закрывает доступ, когда срок вышел.</p></a></article>
+<article class="auto-card"><a class="auto-card-link auto-open" href="media/auto/razbor-zayavok-ii-1.webp" data-key="razbor-zayavok-ii"><span class="auto-card-cover"><img src="media/auto/razbor-zayavok-ii-cover.webp" alt="ИИ разбирает заявки на ремонт" width="1920" height="1200" loading="lazy" decoding="async"></span><h3>ИИ разбирает заявки на ремонт</h3><p>Раскладывает сообщение клиента по полям. Если есть сомнение, отдаёт заявку человеку.</p></a></article>
+</div>
+<a class="auto-all" href="works.html#wk2-auto-h">Все 12 работ по автоматизации</a>
+</section>
 <section id="works" class="pg works">
 <h2 class="wk-h">Работы</h2>
 <article class="wk wk-gloss"><div class="pg-grid">
@@ -289,6 +301,7 @@ p{margin:14px 0 18px}
 <div class="gl-bar"><button class="gl-back" type="button">Вернуться к работам</button><button class="gl-x" type="button" aria-label="Закрыть">×</button></div>
 <div class="gl-frame"></div>
 </dialog>
+<dialog class="auto-dlg" id="auto-dlg" aria-label="Экраны работы"><div class="auto-dlg-bar"><button class="auto-dlg-close" type="button">Закрыть</button></div><div class="auto-dlg-body"></div></dialog>
 <script src="js/eye.js?v=4"></script>
 <script src="js/page.js?v=4"></script>
 <script src="js/gloss.js?v=3"></script>
@@ -296,4 +309,5 @@ p{margin:14px 0 18px}
 <script src="js/krug.js?v=2"></script>
 <script src="js/showcase.js?v=1"></script>
 <script src="js/shift.js?v=4"></script>
+<script src="js/cases.js?v=1"></script>
 </body></html>
