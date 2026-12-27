@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="css/page.css?v=4">
 <link rel="stylesheet" href="css/showcase.css?v=3">
 <link rel="stylesheet" href="css/works.css?v=6">
-<link rel="stylesheet" href="css/auto.css?v=1">
+<link rel="stylesheet" href="css/auto.css?v=2">
 </head><body class="arc-body wk2-page"><main id="top">
 <header class="top wk2-top"><a href="index.html">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="#wk2-auto-h">Автоматизация</a><a href="index.html#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="index.html#prices">Цены</a></nav></header>
 <h1 class="wk2-h1">Все работы</h1>
@@ -35,54 +35,77 @@ a{color:inherit;text-decoration:none}
 <div class="wk2-wrap">
 <h2 class="wk2-h2" id="wk2-auto-h">Автоматизация</h2>
 <p class="wk2-auto-sub">Рабочие сборки на тестовых данных. Подключаю к вашим системам и таблицам.</p>
+<nav class="wk2-auto-groups" aria-label="Задачи автоматизации"><a href="#g-market">Маркетплейсы и склад</a><a href="#g-crm">Заявки, сайт и CRM</a><a href="#g-bots">Боты и ИИ</a><a href="#g-money">Деньги и документы</a></nav>
+<h3 class="wk2-group" id="g-market">Маркетплейсы и склад</h3>
 <div class="wk2-grid">
-<article class="wk2-card">
+<article class="wk2-card" id="ozon-pribyl">
 <a class="wk2-card-media auto-open" href="media/auto/ozon-pribyl-1.webp" data-key="ozon-pribyl"><img src="media/auto/ozon-pribyl-cover.webp" alt="Прибыль магазина на Ozon по неделям" width="1920" height="1200" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Прибыль магазина на Ozon по неделям</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Продажи видно в кабинете, а сколько осталось после комиссии, логистики, возвратов и рекламы, непонятно.</dd></div><div><dt>Что сделал</dt><dd>Программа забирает операции Ozon, добавляет себестоимость из файла и считает прибыль по каждой неделе и каждому товару.</dd></div><div><dt>Что видно</dt><dd>Комплект белья купили 36 раз и 17 раз вернули. Он ушёл в минус на 3 041 ₽ и стоит в списке первым.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/ozon-pribyl-1.webp" data-key="ozon-pribyl">Посмотреть экраны</a>
+<a class="wk2-link auto-open" href="media/auto/ozon-pribyl-1.webp" data-key="ozon-pribyl">Смотреть ролик и экраны</a>
 </article>
-<article class="wk2-card">
-<a class="wk2-card-media auto-open" href="media/auto/pisma-v-sdelki-1.webp" data-key="pisma-v-sdelki"><img src="media/auto/pisma-v-sdelki-cover.webp" alt="Письма клиентов сами становятся сделками" width="1920" height="1200" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Письма клиентов сами становятся сделками</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Заявки приходят на почту, и менеджер переносит их в Битрикс24 руками.</dd></div><div><dt>Что сделал</dt><dd>Письмо от нового клиента становится сделкой с суммой, контактами и списком вложений. Ответ в той же переписке попадает в комментарий к ней.</dd></div><div><dt>Что видно</dt><dd>Из 10 писем за день вышло 4 сделки. Рассылки и повторы пропущены. Битрикс24 один раз не ответил, письмо подождало в очереди и ушло со второй попытки.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/pisma-v-sdelki-1.webp" data-key="pisma-v-sdelki">Посмотреть экраны</a>
+<article class="wk2-card" id="ostatki-obmen">
+<a class="wk2-card-media auto-open" href="media/auto/ostatki-obmen-1.webp" data-key="ostatki-obmen"><img src="media/auto/ostatki-obmen-cover.webp" alt="Остатки МойСклад сразу в десяти кабинетах" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Остатки МойСклад сразу в десяти кабинетах</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Товар один, а кабинетов на Ozon, Wildberries и Яндекс Маркете десять. Последнюю штуку покупают дважды.</dd></div><div><dt>Что сделал</dt><dd>Программа берёт свободный остаток из МойСклад, рассылает его по кабинетам и заводит заказы обратно на склад.</dd></div><div><dt>Что видно</dt><dd>Последнюю кружку купили в двух магазинах. Первый заказ создан, второй отмечен «Нечем закрыть», в девять кабинетов ушёл ноль.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/ostatki-obmen-1.webp" data-key="ostatki-obmen">Посмотреть экраны</a>
 </article>
-<article class="wk2-card">
-<a class="wk2-card-media auto-open" href="media/auto/dostup-v-kanal-1.webp" data-key="dostup-v-kanal"><img src="media/auto/dostup-v-kanal-cover.webp" alt="Бот продаёт доступ в закрытый канал" width="1920" height="1200" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Бот продаёт доступ в закрытый канал</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Оплаты проверяют вручную, а тех, у кого закончился срок, забывают убрать из канала.</dd></div><div><dt>Что сделал</dt><dd>Бот принимает оплату, выдаёт ссылку, напоминает о продлении и сам закрывает доступ.</dd></div><div><dt>Что видно</dt><dd>Кто в канале, до какого числа и сколько заплатил. Если платёжный сервис прислал одно уведомление дважды, срок второй раз не продлится.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/dostup-v-kanal-1.webp" data-key="dostup-v-kanal">Посмотреть экраны</a>
+<article class="wk2-card" id="otzyvy-marketplejsov">
+<a class="wk2-card-media auto-open" href="media/auto/otzyvy-marketplejsov-1.webp" data-key="otzyvy-marketplejsov"><img src="media/auto/otzyvy-marketplejsov-cover.webp" alt="Отзывы Wildberries и Ozon в одной очереди" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Отзывы Wildberries и Ozon в одной очереди</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Отзывы копятся в двух кабинетах, плохие теряются среди хороших и неделями висят без ответа.</dd></div><div><dt>Что сделал</dt><dd>Программа собирает отзывы, ставит жалобы вперёд и готовит черновик ответа. Отправляет его человек.</dd></div><div><dt>Что видно</dt><dd>Покупатель поставил пять звёзд и написал про дырку на рукаве. Такой отзыв попал к жалобам. Слово «суд» и просьбы о возврате остаются человеку без черновика.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/otzyvy-marketplejsov-1.webp" data-key="otzyvy-marketplejsov">Посмотреть экраны</a>
 </article>
-<article class="wk2-card">
-<a class="wk2-card-media auto-open" href="media/auto/razbor-zayavok-ii-1.webp" data-key="razbor-zayavok-ii"><img src="media/auto/razbor-zayavok-ii-cover.webp" alt="ИИ разбирает заявки на ремонт" width="1920" height="1200" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>ИИ разбирает заявки на ремонт</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Клиенты пишут как удобно, и диспетчер сам ищет в тексте телефон, технику и поломку.</dd></div><div><dt>Что сделал</dt><dd>ИИ раскладывает заявку по полям. Если чего-то не хватает или есть сомнение, заявка уходит человеку.</dd></div><div><dt>Что видно</dt><dd>Исходный текст стоит рядом с разобранными полями, и сразу понятно, что проверить.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/razbor-zayavok-ii-1.webp" data-key="razbor-zayavok-ii">Посмотреть экраны</a>
-</article>
-<article class="wk2-card">
-<a class="wk2-card-media auto-open" href="media/auto/dogovor-schet-akt-1.webp" data-key="dogovor-schet-akt"><img src="media/auto/dogovor-schet-akt-cover.webp" alt="Договор, счёт и акт из одной строки таблицы" width="1920" height="1200" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Договор, счёт и акт из одной строки таблицы</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>На каждую сделку заново заполняют договор, счёт и акт, и в реквизитах появляются ошибки.</dd></div><div><dt>Что сделал</dt><dd>Из строки таблицы собираются все документы в PDF, а договор ещё и в Word. Сумма прописью подставляется сама.</dd></div><div><dt>Что видно</dt><dd>Из 18 сделок документы собраны по 16. Две остановлены, и написано, что в них исправить.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/dogovor-schet-akt-1.webp" data-key="dogovor-schet-akt">Посмотреть экраны</a>
-</article>
-<article class="wk2-card">
-<a class="wk2-card-media auto-open" href="media/auto/otchet-utrom-1.webp" data-key="otchet-utrom"><img src="media/auto/otchet-utrom-cover.webp" alt="Утренний отчёт директору в Telegram" width="1920" height="1200" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Утренний отчёт директору в Telegram</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Чтобы узнать вчерашнюю выручку, директор собирает цифры из касс, 1С и доставки.</dd></div><div><dt>Что сделал</dt><dd>В 8:00 бот присылает выручку, чеки, возвраты и списания по каждой точке вместе с графиком.</dd></div><div><dt>Что видно</dt><dd>У одной точки списания 11,8 % при обычных 3,5 %, и это стоит в начале отчёта. Если касса прислала файл позже, приходит уточнение.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/otchet-utrom-1.webp" data-key="otchet-utrom">Посмотреть экраны</a>
-</article>
-<article class="wk2-card">
+<article class="wk2-card" id="sklad-skaner">
 <a class="wk2-card-media auto-open" href="media/auto/sklad-skaner-1.webp" data-key="sklad-skaner"><img src="media/auto/sklad-skaner-cover.webp" alt="Склад по штрихкодам с телефона" width="1920" height="1200" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Склад по штрихкодам с телефона</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Остатки записывают в конце дня, и к утру они уже не сходятся.</dd></div><div><dt>Что сделал</dt><dd>Кладовщик сканирует штрихкод телефоном. Приход, отгрузка и пересчёт сразу попадают в базу.</dd></div><div><dt>Что видно</dt><dd>Отгрузить 999 штук при остатке 6 программа не даст. Товары ниже минимума собраны отдельным списком.</dd></div></dl>
 <a class="wk2-link auto-open" href="media/auto/sklad-skaner-1.webp" data-key="sklad-skaner">Посмотреть экраны</a>
 </article>
-<article class="wk2-card">
+<article class="wk2-card" id="avito-v-tablicu">
 <a class="wk2-card-media auto-open" href="media/auto/avito-v-tablicu-1.webp" data-key="avito-v-tablicu"><img src="media/auto/avito-v-tablicu-cover.webp" alt="Заказы и сообщения с Авито в одной таблице" width="1920" height="1200" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Заказы и сообщения с Авито в одной таблице</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Заказы лежат на Авито, учёт в таблице, а сообщения покупателей теряются.</dd></div><div><dt>Что сделал</dt><dd>Заказы и чаты сами попадают в таблицу с теми столбцами, которые вы выбрали. Её можно выгрузить в Excel.</dd></div><div><dt>Что видно</dt><dd>Из 38 заказов два покупателя ждут ответа. Они стоят сверху, а менеджеру ушло сообщение в Telegram.</dd></div></dl>
 <a class="wk2-link auto-open" href="media/auto/avito-v-tablicu-1.webp" data-key="avito-v-tablicu">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="prajsy-v-katalog">
+<a class="wk2-card-media auto-open" href="media/auto/prajsy-v-katalog-1.webp" data-key="prajsy-v-katalog"><img src="media/auto/prajsy-v-katalog-cover.webp" alt="Пять прайсов поставщиков в одном каталоге" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Пять прайсов поставщиков в одном каталоге</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Каждый поставщик присылает свой Excel или CSV, и цены сравнивают руками.</dd></div><div><dt>Что сделал</dt><dd>Программа читает файлы разного вида, сводит товары по артикулу и штрихкоду и выделяет лучшую цену.</dd></div><div><dt>Что видно</dt><dd>В каталоге 194 товара и 331 цена. Набор бит вместо 1 250 ₽ пришёл по 12 500 ₽, и такая цена ждёт проверки, а в каталоге пока прежняя.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/prajsy-v-katalog-1.webp" data-key="prajsy-v-katalog">Посмотреть экраны</a>
+</article>
+<article class="wk2-card">
+<a class="wk2-card-media" href="media/case-ceny.webp" aria-hidden="true" tabindex="-1"><img src="media/case-ceny.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Цены конкурентов в одной таблице</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Каждое утро знать, у кого товар дешевле.</dd></div><div><dt>Что сделал</dt><dd>Скрипт собирает цены трёх магазинов в Google Таблицу.</dd></div><div><dt>Что видно</dt><dd>Минимальная цена по каждому товару и всё, что подорожало или подешевело со вчера.</dd></div></dl>
+<a class="wk2-link" href="media/case-ceny.webp">Посмотреть таблицу</a>
+</article>
+</div>
+<h3 class="wk2-group" id="g-crm">Заявки, сайт и CRM</h3>
+<div class="wk2-grid">
+<article class="wk2-card" id="pisma-v-sdelki">
+<a class="wk2-card-media auto-open" href="media/auto/pisma-v-sdelki-1.webp" data-key="pisma-v-sdelki"><img src="media/auto/pisma-v-sdelki-cover.webp" alt="Письма клиентов сами становятся сделками" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Письма клиентов сами становятся сделками</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Заявки приходят на почту, и менеджер переносит их в Битрикс24 руками.</dd></div><div><dt>Что сделал</dt><dd>Письмо от нового клиента становится сделкой с суммой, контактами и списком вложений. Ответ в той же переписке попадает в комментарий к ней.</dd></div><div><dt>Что видно</dt><dd>Из 10 писем за день вышло 4 сделки. Рассылки и повторы пропущены. Битрикс24 один раз не ответил, письмо подождало в очереди и ушло со второй попытки.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/pisma-v-sdelki-1.webp" data-key="pisma-v-sdelki">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="zayavka-ne-teryaetsya">
+<a class="wk2-card-media auto-open" href="media/auto/zayavka-ne-teryaetsya-1.webp" data-key="zayavka-ne-teryaetsya"><img src="media/auto/zayavka-ne-teryaetsya-cover.webp" alt="Заявка в Битрикс24 не остаётся без ответа" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Заявка в Битрикс24 не остаётся без ответа</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Заявка приходит, менеджер занят, и о ней вспоминают, когда клиент уже ушёл.</dd></div><div><dt>Что сделал</dt><dd>Программа считает рабочие минуты до первого ответа, через 15 напоминает менеджеру, а потом передаёт заявку другому.</dd></div><div><dt>Что видно</dt><dd>За декабрь вовремя ответили на 47 заявок из 72. По каждой просрочке видно, кому напомнили, кому передали и когда ответили.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/zayavka-ne-teryaetsya-1.webp" data-key="zayavka-ne-teryaetsya">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="sajt-i-1s">
+<a class="wk2-card-media auto-open" href="media/auto/sajt-i-1s-1.webp" data-key="sajt-i-1s"><img src="media/auto/sajt-i-1s-cover.webp" alt="Обмен сайта с 1С без двойных заказов" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Обмен сайта с 1С без двойных заказов</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Заказы с сайта перебивают в 1С вручную, а цены и остатки на сайте отстают.</dd></div><div><dt>Что сделал</dt><dd>Сайт забирает из 1С цены и остатки и передаёт обратно заказы по стандартному обмену CommerceML.</dd></div><div><dt>Что видно</dt><dd>Заказ на 48 290 ₽ совпал с документом по всем семи полям. Файл с остатками пришёл оборванным, сайт его не принял и оставил прежние данные.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/sajt-i-1s-1.webp" data-key="sajt-i-1s">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="magazin-kraski">
+<a class="wk2-card-media auto-open" href="media/auto/magazin-kraski-1.webp" data-key="magazin-kraski"><img src="media/auto/magazin-kraski-cover.webp" alt="Магазин краски с расчётом банок и счётом" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Магазин краски с расчётом банок и счётом</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Покупатель выбирает цвет, но не знает, сколько брать, а компании нужен счёт.</dd></div><div><dt>Что сделал</dt><dd>Магазин показывает оттенок в комнате, считает банки по площади, держит резерв 20 минут и выставляет счёт.</dd></div><div><dt>Что видно</dt><dd>На 36 м² в два слоя нужны три банки. Последнюю банку продали один раз, второму покупателю предложили похожий цвет. Битрикс24 не ответил, заказ ушёл со второй попытки.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/magazin-kraski-1.webp" data-key="magazin-kraski">Посмотреть экраны</a>
 </article>
 <article class="wk2-card">
 <a class="wk2-card-media" href="media/case-amocrm.webp" aria-hidden="true" tabindex="-1"><img src="media/case-amocrm.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
@@ -90,23 +113,77 @@ a{color:inherit;text-decoration:none}
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Не переносить заявки в CRM руками и не терять их.</dd></div><div><dt>Что сделал</dt><dd>Форма создаёт контакт и сделку с комментарием клиента. Если amoCRM не отвечает, заявка сохраняется.</dd></div><div><dt>Что видно</dt><dd>На тестовом стенде три заявки стали тремя сделками, повторный клиент не задвоился.</dd></div></dl>
 <a class="wk2-link" href="media/case-amocrm.webp">Посмотреть экран</a>
 </article>
+</div>
+<h3 class="wk2-group" id="g-bots">Боты и ИИ</h3>
+<div class="wk2-grid">
+<article class="wk2-card" id="dostup-v-kanal">
+<a class="wk2-card-media auto-open" href="media/auto/dostup-v-kanal-1.webp" data-key="dostup-v-kanal"><img src="media/auto/dostup-v-kanal-cover.webp" alt="Бот продаёт доступ в закрытый канал" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Бот продаёт доступ в закрытый канал</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Оплаты проверяют вручную, а тех, у кого закончился срок, забывают убрать из канала.</dd></div><div><dt>Что сделал</dt><dd>Бот принимает оплату, выдаёт ссылку, напоминает о продлении и сам закрывает доступ.</dd></div><div><dt>Что видно</dt><dd>Кто в канале, до какого числа и сколько заплатил. Если платёжный сервис прислал одно уведомление дважды, срок второй раз не продлится.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/dostup-v-kanal-1.webp" data-key="dostup-v-kanal">Смотреть ролик и экраны</a>
+</article>
+<article class="wk2-card" id="razbor-zayavok-ii">
+<a class="wk2-card-media auto-open" href="media/auto/razbor-zayavok-ii-1.webp" data-key="razbor-zayavok-ii"><img src="media/auto/razbor-zayavok-ii-cover.webp" alt="ИИ разбирает заявки на ремонт" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>ИИ разбирает заявки на ремонт</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Клиенты пишут как удобно, и диспетчер сам ищет в тексте телефон, технику и поломку.</dd></div><div><dt>Что сделал</dt><dd>ИИ раскладывает заявку по полям. Если чего-то не хватает или есть сомнение, заявка уходит человеку.</dd></div><div><dt>Что видно</dt><dd>Исходный текст стоит рядом с разобранными полями, и сразу понятно, что проверить.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/razbor-zayavok-ii-1.webp" data-key="razbor-zayavok-ii">Смотреть ролик и экраны</a>
+</article>
+<article class="wk2-card" id="zapis-k-masteru">
+<a class="wk2-card-media auto-open" href="media/auto/zapis-k-masteru-1.webp" data-key="zapis-k-masteru"><img src="media/auto/zapis-k-masteru-cover.webp" alt="Бот записывает клиентов в салон и ночью" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Бот записывает клиентов в салон и ночью</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Клиенты пишут вечером и ночью, утром администратор отвечает, а человек уже записался в другое место.</dd></div><div><dt>Что сделал</dt><dd>Бот показывает свободное время мастеров, записывает, переносит и напоминает за сутки и за два часа.</dd></div><div><dt>Что видно</dt><dd>На 27 декабря 18 записей, половина пришла ночью. Одно напоминание не ушло с первого раза, через 15 минут бот отправил его снова.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/zapis-k-masteru-1.webp" data-key="zapis-k-masteru">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="baza-znanij">
+<a class="wk2-card-media auto-open" href="media/auto/baza-znanij-1.webp" data-key="baza-znanij"><img src="media/auto/baza-znanij-cover.webp" alt="ИИ отвечает сотрудникам по документам" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>ИИ отвечает сотрудникам по документам</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Сотрудники спрашивают одно и то же, а нужный пункт лежит в одном из двенадцати документов.</dd></div><div><dt>Что сделал</dt><dd>Помощник находит пункт, отвечает коротко и показывает цитату. Если в документах ответа нет, вопрос уходит человеку.</dd></div><div><dt>Что видно</dt><dd>На проверке из 30 вопросов верных ответов 20, ещё 10 переданы человеку, ошибочных нет. На вопрос про собаку в офисе он ничего не выдумал.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/baza-znanij-1.webp" data-key="baza-znanij">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="kofe-k-vremeni">
+<a class="wk2-card-media auto-open" href="media/auto/kofe-k-vremeni-1.webp" data-key="kofe-k-vremeni"><img src="media/auto/kofe-k-vremeni-cover.webp" alt="Заказ кофе к нужному времени в Telegram" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Заказ кофе к нужному времени в Telegram</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Утром очередь, гости уходят, а бариста не знает, сколько заказов придёт через десять минут.</dd></div><div><dt>Что сделал</dt><dd>Гость выбирает напиток и время в мини-приложении, а бариста видит очередь на своём экране.</dd></div><div><dt>Что видно</dt><dd>На каждые пять минут есть предел работы двух бариста. Когда место кончилось, гость получает ближайшее свободное время. Готовый заказ приходит сообщением.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/kofe-k-vremeni-1.webp" data-key="kofe-k-vremeni">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="otchet-utrom">
+<a class="wk2-card-media auto-open" href="media/auto/otchet-utrom-1.webp" data-key="otchet-utrom"><img src="media/auto/otchet-utrom-cover.webp" alt="Утренний отчёт директору в Telegram" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Утренний отчёт директору в Telegram</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Чтобы узнать вчерашнюю выручку, директор собирает цифры из касс, 1С и доставки.</dd></div><div><dt>Что сделал</dt><dd>В 8:00 бот присылает выручку, чеки, возвраты и списания по каждой точке вместе с графиком.</dd></div><div><dt>Что видно</dt><dd>У одной точки списания 11,8 % при обычных 3,5 %, и это стоит в начале отчёта. Если касса прислала файл позже, приходит уточнение.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/otchet-utrom-1.webp" data-key="otchet-utrom">Посмотреть экраны</a>
+</article>
 <article class="wk2-card">
 <a class="wk2-card-media" href="index.html#shift" aria-hidden="true" tabindex="-1"><img src="media/case-bot.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Бот принимает заказы типографии ночью</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Не терять клиентов, которые пишут после закрытия.</dd></div><div><dt>Что сделал</dt><dd>Собрал сценарий, в котором бот считает тираж и доставку, подтверждает заказ и передаёт его менеджеру.</dd></div><div><dt>Что видно</dt><dd>Весь путь заказа. Его можно пройти самому.</dd></div></dl>
 <a class="wk2-link" href="index.html#shift">Попробовать бота</a>
 </article>
+</div>
+<h3 class="wk2-group" id="g-money">Деньги и документы</h3>
+<div class="wk2-grid">
+<article class="wk2-card" id="sverka-oplat">
+<a class="wk2-card-media auto-open" href="media/auto/sverka-oplat-1.webp" data-key="sverka-oplat"><img src="media/auto/sverka-oplat-cover.webp" alt="Сверка оплат ЮKassa с заказами" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Сверка оплат ЮKassa с заказами</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Деньги пришли, а заказ висит неоплаченным. Или заказ отправили, а платежа нет.</dd></div><div><dt>Что сделал</dt><dd>Программа сопоставляет платежи, возвраты, заказы и выписку банка и показывает только то, с чем надо разобраться.</dd></div><div><dt>Что видно</dt><dd>Сошлось 112 строк из 121. Осталось девять расхождений на 53 600 ₽: двойная оплата, отправка без платежа, недоплата за доставку.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/sverka-oplat-1.webp" data-key="sverka-oplat">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="dolgi-napominaniya">
+<a class="wk2-card-media auto-open" href="media/auto/dolgi-napominaniya-1.webp" data-key="dolgi-napominaniya"><img src="media/auto/dolgi-napominaniya-cover.webp" alt="Напоминания о неоплаченных счетах" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Напоминания о неоплаченных счетах</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Бухгалтер помнит о крупных долгах, а про остальные клиентам не пишет никто.</dd></div><div><dt>Что сделал</dt><dd>Программа смотрит счета и оплаты, пишет клиенту до срока и после него, а на 30-й день ставит задачу позвонить.</dd></div><div><dt>Что видно</dt><dd>Двенадцать клиентов должны 801 500 ₽. Один заплатил утром, и письмо ему не ушло. Другой внёс 50 000 из 126 000 ₽, в письме стоит остаток.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/dolgi-napominaniya-1.webp" data-key="dolgi-napominaniya">Посмотреть экраны</a>
+</article>
+<article class="wk2-card" id="dogovor-schet-akt">
+<a class="wk2-card-media auto-open" href="media/auto/dogovor-schet-akt-1.webp" data-key="dogovor-schet-akt"><img src="media/auto/dogovor-schet-akt-cover.webp" alt="Договор, счёт и акт из одной строки таблицы" width="1920" height="1200" loading="lazy" decoding="async"></a>
+<div class="wk2-heading"><h3>Договор, счёт и акт из одной строки таблицы</h3></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>На каждую сделку заново заполняют договор, счёт и акт, и в реквизитах появляются ошибки.</dd></div><div><dt>Что сделал</dt><dd>Из строки таблицы собираются все документы в PDF, а договор ещё и в Word. Сумма прописью подставляется сама.</dd></div><div><dt>Что видно</dt><dd>Из 18 сделок документы собраны по 16. Две остановлены, и написано, что в них исправить.</dd></div></dl>
+<a class="wk2-link auto-open" href="media/auto/dogovor-schet-akt-1.webp" data-key="dogovor-schet-akt">Посмотреть экраны</a>
+</article>
 <article class="wk2-card">
 <a class="wk2-card-media" href="media/case-sverka.webp" aria-hidden="true" tabindex="-1"><img src="media/case-sverka.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Сверка счетов 1С с выпиской банка</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Узнать, кто оплатил счета, без ручной проверки выписки.</dd></div><div><dt>Что сделал</dt><dd>Google Таблица сопоставляет платежи со счетами по номеру, ИНН и сумме.</dd></div><div><dt>Что видно</dt><dd>Из 40 счетов 29 оплачены, 4 нет. Частичные оплаты, переплата и дубль отмечены цветом.</dd></div></dl>
 <a class="wk2-link" href="media/case-sverka.webp">Посмотреть таблицу</a>
-</article>
-<article class="wk2-card">
-<a class="wk2-card-media" href="media/case-ceny.webp" aria-hidden="true" tabindex="-1"><img src="media/case-ceny.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Цены конкурентов в одной таблице</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Каждое утро знать, у кого товар дешевле.</dd></div><div><dt>Что сделал</dt><dd>Скрипт собирает цены трёх магазинов в Google Таблицу.</dd></div><div><dt>Что видно</dt><dd>Минимальная цена по каждому товару и всё, что подорожало или подешевело со вчера.</dd></div></dl>
-<a class="wk2-link" href="media/case-ceny.webp">Посмотреть таблицу</a>
 </article>
 </div>
 </div>
@@ -211,5 +288,5 @@ a{color:inherit;text-decoration:none}
 <dialog class="auto-dlg" id="auto-dlg" aria-label="Экраны работы"><div class="auto-dlg-bar"><button class="auto-dlg-close" type="button">Закрыть</button></div><div class="auto-dlg-body"></div></dialog>
 <script src="js/page.js?v=4"></script>
 <script src="js/showcase.js?v=1"></script>
-<script src="js/cases.js?v=1"></script>
+<script src="js/cases.js?v=2"></script>
 </body></html>
