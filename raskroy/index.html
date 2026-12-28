@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ecebe7">
+<meta name="description" content="ЛИСТ — расчёт партии табличек: раскрой листа 3000×1500 мм, расход материала, рез по периметру и стоимость партии. Демо, тарифы условные.">
+<title>ЛИСТ — расчёт производства табличек</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23fff' stroke='%231b1d21' stroke-width='2'/%3E%3Crect x='6' y='6' width='9' height='12' fill='%231846ac'/%3E%3Crect x='17' y='6' width='9' height='8' fill='%231846ac'/%3E%3Crect x='17' y='16' width='9' height='10' fill='%23e8811f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="28" height="28" fill="#fff" stroke="#1b1d21" stroke-width="2"/>
+      <rect x="6" y="6" width="9" height="12" fill="#1846ac"/>
+      <rect x="17" y="6" width="9" height="8" fill="#1846ac"/>
+      <rect x="17" y="16" width="9" height="10" fill="#e8811f"/>
+    </svg>
+    <h1 class="brand-name">ЛИСТ</h1>
+    <span class="brand-sub">расчёт партии табличек</span>
+  </div>
+  <p class="top-note">Демо · тарифы условные</p>
+</header>
+
+<main class="layout">
+
+  <aside class="card params" aria-labelledby="params-title">
+    <header class="card-head">
+      <h2 class="card-title" id="params-title">Параметры партии</h2>
+    </header>
+
+    <div class="field-grid">
+      <label class="field" for="w">
+        <span class="field-label">Ширина</span>
+        <span class="input-wrap">
+          <input id="w" name="w" type="number" inputmode="numeric" min="50" max="2980" step="1" value="600" autocomplete="off">
+          <span class="unit" aria-hidden="true">мм</span>
+        </span>
+      </label>
+      <label class="field" for="h">
+        <span class="field-label">Высота</span>
+        <span class="input-wrap">
+          <input id="h" name="h" type="number" inputmode="numeric" min="50" max="2980" step="1" value="400" autocomplete="off">
+          <span class="unit" aria-hidden="true">мм</span>
+        </span>
+      </label>
+      <label class="field" for="qty">
+        <span class="field-label">Тираж</span>
+        <span class="input-wrap">
+          <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="10000" step="1" value="50" autocomplete="off">
+          <span class="unit" aria-hidden="true">шт</span>
+        </span>
+      </label>
+      <label class="field" for="material">
+        <span class="field-label">Материал</span>
+        <select id="material" name="material">
+          <option value="composite" selected>Композит 3 мм</option>
+          <option value="pvc">ПВХ 5 мм</option>
+          <option value="acrylic">Акрил 3 мм</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="check" for="rotate">
+      <input id="rotate" name="rotate" type="checkbox" checked>
+      <span class="switch" aria-hidden="true"></span>
+      <span class="check-text">
+        <strong>Поворот детали</strong>
+        <small>Разрешить поворот на 90°, если мест на листе больше</small>
+      </span>
+    </label>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <div class="params-actions">
+      <button class="btn-reset" id="reset" type="button">Сбросить параметры</button>
+    </div>
+
+    <hr class="rule">
+
+    <h2 class="sub-title">Условия раскроя</h2>
+    <dl class="facts">
+      <div><dt>Лист</dt><dd>3000 × 1500 мм</dd></div>
+      <div><dt>Поле</dt><dd>10 мм с каждой стороны</dd></div>
+      <div><dt>Зазор</dt><dd>5 мм между деталями</dd></div>
+      <div><dt>Рез</dt><dd>по периметру каждой детали</dd></div>
+      <div><dt>Подготовка</dt><dd>1 200 ₽ раз за заказ</dd></div>
+      <div><dt>Остатки</dt><dd>не выкупаются</dd></div>
+      <div><dt>Раскладка</dt><dd>Две ориентации</dd></div>
+    </dl>
+    <div class="formula" aria-label="Формулы расчёта">
+      <div><span>Мест на листе</span><code>Число столбцов × число рядов</code></div>
+      <div><span>Листов</span><code>Тираж ÷ мест на листе, округляем вверх</code></div>
+    </div>
+    <p class="fine">Установка и печать в расчёт не входят. Размеры деталей — целые, от 50 до 2980 мм.</p>
+  </aside>
+
+  <section class="card scheme" aria-labelledby="scheme-title">
+    <header class="scheme-head">
+      <div class="scheme-titles">
+        <h2 class="card-title" id="scheme-title">Схема раскроя</h2>
+        <p class="scheme-sub" id="scheme-sub">Лист 1 из 4 · 14 деталей</p>
+      </div>
+      <label class="sheet-toggle" for="last">
+        <input id="last" name="last" type="checkbox">
+        <span class="switch switch-sm" aria-hidden="true"></span>
+        <span>Последний лист</span>
+      </label>
+    </header>
+    <div class="drawing" id="drawing" role="img" aria-label="Схема раскладки деталей на листе"></div>
+    <footer class="scheme-foot">
+      <div class="compare" aria-label="Сравнение ориентаций">
+        <div class="cmp-card" id="cmp-normal">
+          <div class="cmp-top">
+            <span class="cmp-name">Без поворота</span>
+            <span class="cmp-badge" id="cmp-normal-badge">выбрано</span>
+          </div>
+          <div class="cmp-main">
+            <strong id="cmp-normal-cap">12 шт/лист</strong>
+            <span id="cmp-normal-grid">4 × 3</span>
+          </div>
+          <div class="cmp-cost" id="cmp-normal-cost">5 листов · 29 800 ₽</div>
+        </div>
+        <div class="cmp-card" id="cmp-turned">
+          <div class="cmp-top">
+            <span class="cmp-name">С поворотом</span>
+            <span class="cmp-badge" id="cmp-turned-badge">выбрано</span>
+          </div>
+          <div class="cmp-main">
+            <strong id="cmp-turned-cap">14 шт/лист</strong>
+            <span id="cmp-turned-grid">7 × 2</span>
+          </div>
+          <div class="cmp-cost" id="cmp-turned-cost">4 листа · 25 000 ₽</div>
+        </div>
+      </div>
+      <div class="scheme-meta">
+        <p class="cmp-note" id="cmp-note"></p>
+        <ul class="legend" aria-label="Обозначения на схеме">
+          <li><i class="sw sw-part" aria-hidden="true"></i>деталь</li>
+          <li><i class="sw sw-rem" aria-hidden="true"></i>остаток</li>
+          <li><i class="sw sw-field" aria-hidden="true"></i>поле 10 · зазор 5</li>
+        </ul>
+      </div>
+    </footer>
+  </section>
+
+  <section class="card summary" aria-label="Итог расчёта">
+    <div class="breakdown">
+      <div class="b-item">
+        <span class="b-label">Материал</span>
+        <strong id="b-material">Композит 3 мм</strong>
+        <span class="b-sub" id="b-rate">4 800 ₽/лист · 46 ₽/м</span>
+      </div>
+      <div class="b-item">
+        <span class="b-label">Листы</span>
+        <strong id="b-sheets">19 200 ₽</strong>
+        <span class="b-sub" id="b-sheets-sub">4 × 4 800 ₽</span>
+      </div>
+      <div class="b-item">
+        <span class="b-label">Рез</span>
+        <strong id="b-cut">4 600 ₽</strong>
+        <span class="b-sub" id="b-cut-sub">100 м × 46 ₽/м</span>
+      </div>
+      <div class="b-item">
+        <span class="b-label">Подготовка</span>
+        <strong id="b-setup">1 200 ₽</strong>
+        <span class="b-sub">1 раз за заказ</span>
+      </div>
+    </div>
+    <div class="total-box">
+      <div class="total-main">
+        <span class="t-label">Итого за партию</span>
+        <strong class="t-value" id="total">25 000 ₽</strong>
+        <span class="t-unit"><b id="unit">500</b> ₽ за штуку</span>
+      </div>
+      <div class="actions">
+        <button id="download" class="btn btn-primary" type="button">Скачать смету PDF</button>
+        <button id="preview" class="btn btn-ghost" type="button">Предпросмотр сметы</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+  <div class="dialog-head">
+    <h2 id="preview-title">Смета · предпросмотр</h2>
+    <button type="button" class="dialog-close" id="preview-close" aria-label="Закрыть предпросмотр">×</button>
+  </div>
+  <div class="dialog-body" id="preview-body"></div>
+  <div class="dialog-foot">
+    <span>Лист A4 · тарифы условные</span>
+    <button type="button" class="btn btn-primary" id="download-dialog">Скачать PDF</button>
+  </div>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
