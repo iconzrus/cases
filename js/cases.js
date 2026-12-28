@@ -154,6 +154,7 @@
   };
 
   var VIDEOS = {
+    'orbita': 'media/auto/orbita.mp4',
     'ozon-pribyl': 'media/auto/ozon-pribyl.mp4',
     'dostup-v-kanal': 'media/auto/dostup-v-kanal.mp4',
     'razbor-zayavok-ii': 'media/auto/razbor-zayavok-ii.mp4'
@@ -178,11 +179,21 @@
       video.setAttribute('playsinline', '');
       video.setAttribute('preload', 'none');
       video.setAttribute('poster', 'media/auto/' + key + '-poster.webp');
-      video.width = 1440;
-      video.height = 1080;
+      var orbita = key === 'orbita';
+      if (orbita) {
+        var cc = document.createElement('track');
+        cc.kind = 'captions';
+        cc.label = 'Русский';
+        cc.srclang = 'ru';
+        cc.src = 'media/auto/orbita.vtt';
+        video.appendChild(cc);
+        video.setAttribute('aria-label', 'Орбита. Как директор проверяет обещания клиентам');
+      }
+      video.width = orbita ? 1280 : 1440;
+      video.height = orbita ? 720 : 1080;
       video.src = VIDEOS[key];
       var vcap = document.createElement('figcaption');
-      vcap.textContent = 'Ролик на минуту: как это работает';
+      vcap.textContent = orbita ? 'Орбита · 1 мин 15 с · Включите звук или русские субтитры' : 'Ролик на минуту: как это работает';
       vfig.appendChild(video);
       vfig.appendChild(vcap);
       body.appendChild(vfig);
