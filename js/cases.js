@@ -1,6 +1,12 @@
 /* Диалог «Посмотреть экраны»: 4 полных экрана подряд, картинки грузятся только при открытии */
 (function () {
   var CAPS = {
+    'orbita': [
+      'Демо на вымышленных данных. Из шести покупателей трое ждут монтаж за пять дней. 1,35 млн ₽ — сумма двух открытых сделок.',
+      'Покупатель ждёт готовый склад. В его карточке можно сравнить обещание из рекламы с регламентом.',
+      'Директор оставляет одну сделку себе и подтверждает две задачи. До согласования в реестре ничего не меняется.',
+      'В 14:00 директор проверяет исполнение. Анна ждёт инженера, Илья подготовил правку. Публикация ещё впереди.'
+    ],
     'ozon-pribyl': [
       'Прибыль магазина на Ozon по неделям',
       'Товары за период: 12 артикулов',
@@ -181,6 +187,16 @@
       vfig.appendChild(vcap);
       body.appendChild(vfig);
     }
+    if (key === 'orbita') {
+      var intro = document.createElement('div');
+      intro.style.cssText = 'padding:0 0 18px;max-width:68ch;line-height:1.45';
+      var heading = document.createElement('h2');
+      heading.textContent = 'Орбита · ИИ для директора';
+      heading.style.cssText = 'margin:0 0 8px;font-size:clamp(21px,3vw,32px);line-height:1.15';
+      intro.appendChild(heading);
+      intro.appendChild(document.createTextNode('Реклама обещает монтаж за пять дней. Продажи могут подтвердить только отгрузку. Директор поручает двум отделам разобраться и проверяет результат. Четыре экрана работающего стенда на вымышленных данных.'));
+      body.appendChild(intro);
+    }
     var caps = CAPS[key] || [];
     for (var i = 0; i < 4; i++) {
       var fig = document.createElement('figure');
@@ -188,17 +204,36 @@
       var sc = document.createElement('div');
       sc.className = 'auto-dlg-scroll';
       var img = document.createElement('img');
-      img.src = 'media/auto/' + key + '-' + (i + 1) + '.webp';
-      img.width = 1920;
-      img.height = 1200;
+      var png = key === 'orbita';
+      img.src = 'media/auto/' + key + '-' + (i + 1) + (png ? '.png' : '.webp');
+      img.width = png ? 1440 : 1920;
+      img.height = png ? 900 : 1200;
       img.alt = caps[i] || '';
       img.decoding = 'async';
-      sc.appendChild(img);
+      if (png) {
+        var picture = document.createElement('picture');
+        var phone = document.createElement('source');
+        phone.media = '(max-width: 700px)';
+        phone.srcset = 'media/auto/orbita-phone-' + (i + 1) + '.png';
+        picture.appendChild(phone);
+        img.style.cssText = 'width:100%;max-width:100%;min-width:0;height:auto';
+        picture.appendChild(img);
+        sc.appendChild(picture);
+      } else sc.appendChild(img);
       var cap = document.createElement('figcaption');
       cap.textContent = caps[i] || '';
       fig.appendChild(sc);
       fig.appendChild(cap);
       body.appendChild(fig);
+    }
+    if (key === 'orbita') {
+      var link = document.createElement('a');
+      link.textContent = 'Обсудить живой показ в Telegram';
+      link.href = 'https://t.me/iconzrus';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.style.cssText = 'display:block;text-align:center;color:inherit;text-decoration:underline;padding:20px 10px';
+      body.appendChild(link);
     }
     body.scrollTop = 0;
   }
@@ -219,6 +254,17 @@
     dlg.showModal();
   });
 
+  function openOrbitaFromHash() {
+    if (location.hash !== '#orbita') return;
+    var t = document.querySelector('a.auto-open[data-key="orbita"]');
+    if (!t || dlg.open || typeof dlg.showModal !== 'function') return;
+    lastTrigger = t;
+    render('orbita');
+    dlg.showModal();
+  }
+  window.addEventListener('hashchange', openOrbitaFromHash);
+  openOrbitaFromHash();
+
   closeBtn.addEventListener('click', close);
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg) close();
@@ -230,5 +276,9 @@
     currentKey = null;
     if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
     lastTrigger = null;
+    if (location.hash === '#orbita') {
+      try { history.replaceState(null, '', location.pathname + location.search); }
+      catch (e) { location.replace(location.pathname + location.search); }
+    }
   });
 })();
