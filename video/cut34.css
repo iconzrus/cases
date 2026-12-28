@@ -1,0 +1,114 @@
+/* Страница видеоработ: тёмный киноэкран. Ревизия 34, только локально. */
+@font-face{font-family:T;src:url(../fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%}
+:root{--night:#0c1417;--snow:#f4f3ed;--fog:#dfe6e8;--rust:#c14a20;--ink:#0c1417;--acc:#ff7348;--pad:clamp(20px,3.6vw,96px)}
+@media(min-aspect-ratio:22/10){:root{--pad:5.6vw}}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+body{background:#0c1417;color:var(--snow);font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.v-page{background:#0c1417}
+.v-page a:focus-visible,.v-page button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* шапка */
+.vh-top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:clamp(12px,2.2vh,22px) var(--pad);font-weight:600;font-size:clamp(15px,1.05vw,19px);color:var(--snow)}
+.vh-top .vh-name{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:clamp(17px,1.3vw,23px);letter-spacing:-.01em}
+.vh-top nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px clamp(14px,1.9vw,34px)}
+.vh-top nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:rgba(244,243,237,.82);transition:color .18s}
+.vh-top nav a:hover{color:var(--snow)}
+
+/* hero: две колонки, тёмный фон */
+#video.cinema{background:#0c1417;color:var(--snow);padding:clamp(8px,1.6vh,20px) var(--pad) clamp(40px,6vh,80px)}
+.cin-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.2fr);column-gap:clamp(24px,4.4vw,84px);align-items:center;max-width:1760px;margin:0 auto;min-height:min(calc(100svh - 100px),940px)}
+.cin-copy{min-width:0}
+.cin-copy h1{font-weight:700;letter-spacing:-.035em;line-height:.94;font-size:clamp(46px,5.3vw,104px);text-wrap:balance}
+.cin-copy h1 .hl{display:block;color:var(--acc)}
+.cin-copy p{margin:clamp(16px,2.6vh,28px) 0 clamp(20px,3.2vh,34px);font-weight:500;font-size:clamp(18px,1.3vw,26px);line-height:1.4;max-width:23em;color:rgba(244,243,237,.84);text-wrap:pretty}
+.btn{display:inline-block;background:var(--acc);color:#0c1417;font-weight:700;font-size:clamp(17px,1.2vw,22px);padding:1.05em 1.6em;border-radius:99px;transition:transform .2s,background-color .18s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.cin-cta{min-height:44px}
+.cin-jump{list-style:none;margin:clamp(24px,3.6vh,44px) 0 0;padding:0;max-width:30em;border-top:1px solid rgba(244,243,237,.18)}
+.cin-jump li{border-bottom:1px solid rgba(244,243,237,.18)}
+.cin-jump a{display:flex;align-items:baseline;gap:.55em;min-height:44px;padding:10px 0;font-weight:500;font-size:clamp(16px,1.08vw,20px);line-height:1.3;color:rgba(244,243,237,.72);transition:color .18s}
+.cin-jump b{color:var(--snow);font-weight:700;white-space:nowrap;transition:color .18s}
+.cin-jump a:hover,.cin-jump a:hover b{color:var(--acc)}
+
+/* живой проигрыватель */
+.cin-player{min-width:0}
+.cine{margin:0}
+.cine-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid rgba(244,243,237,.14)}
+.cin-player.is-vert .cine-frame{aspect-ratio:9/16;width:min(100%,calc(70svh*9/16));margin:0 auto}
+.cine-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.cine-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;border:0;background:linear-gradient(to top,rgba(12,20,23,.62),rgba(12,20,23,.12) 62%);color:var(--snow);font-family:inherit;font-weight:700;font-size:clamp(15px,1.05vw,19px);cursor:pointer;text-align:center}
+.cine-play[hidden]{display:none}
+.cine-disc{display:flex;align-items:center;justify-content:center;width:clamp(56px,5.2vw,78px);height:clamp(56px,5.2vw,78px);border-radius:50%;background:var(--acc);color:#0c1417}
+.cine-disc svg{width:42%;height:42%;margin-left:8%}
+.cine-play-label{text-shadow:0 1px 12px rgba(0,0,0,.65)}
+.cine-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cine-tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:8px 16px;border:1px solid rgba(244,243,237,.28);background:transparent;color:var(--snow);font-family:inherit;cursor:pointer;text-align:left;transition:background-color .18s,color .18s,border-color .18s}
+.cine-tab:hover{border-color:var(--acc)}
+.cine-tab.is-on{background:var(--snow);color:#0c1417;border-color:var(--snow)}
+.cine-tab .ct-name{font-weight:700;font-size:clamp(16px,1.08vw,19px);line-height:1.15}
+.cine-tab .ct-meta{font-weight:500;font-size:clamp(13px,.86vw,15px);opacity:.72;font-variant-numeric:tabular-nums}
+.cine-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px;font-weight:500;font-size:clamp(15px,.98vw,18px);line-height:1.35;color:rgba(244,243,237,.76)}
+.cine-cap b{font-weight:600;color:var(--snow)}
+.cine-cap .cine-len{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* сохранённые разделы: рилсы, аватары, подкаст, цены, контакт */
+#reels{background:#0c1417;color:var(--snow);padding:clamp(56px,9vh,110px) 0 clamp(64px,10vh,120px)}
+.pg .v-note{margin-top:.8em;opacity:.72}
+#avatars h2{margin-bottom:clamp(20px,3.4vh,44px)}
+#avatars .vd-grid{margin-top:clamp(48px,8vh,96px)}
+#avatars .vd-item + .vd-item{margin-top:clamp(72px,12vh,150px)}
+#avatars .vd-item:nth-child(2) .vd-media{aspect-ratio:9/16;width:min(100%,calc(72svh*9/16));margin-left:auto}
+#avatars .v-note{margin-top:clamp(40px,7vh,90px)}
+#avatars .vd-media video{object-fit:contain;background:#000}
+.v-page #prices,.v-page #multicam,.v-page #avatars{background:var(--fog);color:var(--ink);min-height:0;padding:clamp(88px,15vh,190px) var(--pad)}
+.v-two{display:grid;grid-template-columns:7fr 5fr;gap:clamp(56px,9vh,110px) 7vw}
+.v-two h2{margin-bottom:clamp(28px,5vh,64px)}
+.v-two .pr-list,.v-page #prices .pr-row,.v-page #multicam .pr-row{border-color:rgba(12,20,24,.25)}
+.v-page #prices .pr-row,.v-page #multicam .pr-row{padding-left:0;padding-right:0}
+.v-page #prices .pr-row:hover,.v-page #prices .pr-row:focus-visible,.v-page #multicam .pr-row:hover,.v-page #multicam .pr-row:focus-visible{background:none;color:var(--rust)}
+.v-steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.v-steps li{counter-increment:s;display:grid;grid-template-columns:1.6em 1fr;font-weight:600;font-size:clamp(20px,1.6vw,36px);line-height:1.3;padding:clamp(14px,1.9vh,26px) 0}
+.v-steps li::before{content:counter(s);color:var(--rust);font-weight:800}
+.v-two h2.v-sm{font-size:clamp(40px,min(4.4vw,10vh),110px);line-height:.92}
+
+/* портретный экран: заголовок, ролик и кнопки сразу */
+@media(max-aspect-ratio:4/5){
+.vh-top{padding:6px var(--pad);gap:0 10px;font-size:13.5px}
+.vh-top .vh-name{font-size:16px;min-height:44px}
+.vh-top nav{gap:0 12px}
+.vh-top nav a{min-height:44px}
+#video.cinema{padding:2px var(--pad) 40px}
+.cin-grid{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0;max-width:none}
+.cin-copy h1{font-size:clamp(38px,11.4vw,58px);line-height:.94}
+.cin-copy p{margin:10px 0 14px;font-size:17px;line-height:1.4}
+.cin-cta{font-size:17px;padding:.85em 1.4em}
+.cin-jump{display:flex;gap:8px;margin-top:14px;border-top:0;max-width:none}
+.cin-jump li{flex:1 1 0;min-width:0;border:1px solid rgba(244,243,237,.28);border-radius:99px}
+.cin-jump a{justify-content:center;gap:0;padding:0 6px;font-size:15px;text-align:center;min-height:44px;color:var(--snow)}
+.cin-jump span{display:none}
+.cin-jump b{font-weight:600;white-space:normal}
+.cine-frame{max-width:100%}
+.cin-player.is-vert .cine-frame{width:min(100%,calc(64svh*9/16))}
+.cine-tabs{gap:6px}
+.cine-tab{flex:1 1 auto;min-height:44px;padding:7px 12px}
+.v-two{grid-template-columns:1fr}
+#avatars .vd-item:nth-child(2) .vd-media{margin-left:0}
+}
+
+.cine-tabs{display:grid;grid-template-columns:1fr 1fr 1.2fr}
+.cine-tab{min-width:0;justify-content:center}
+@media(max-width:760px){
+ .cin-jump a{align-items:center}
+ .cine-tab{padding:9px 6px;align-items:center;text-align:center}
+ .cine-tab .ct-name{font-size:clamp(13px,3.65vw,16px)}
+ .cine-tab .ct-meta{display:none}
+ .cine-cap{font-size:14px}
+}
+@media(max-width:359px){
+ .ft nav{flex-wrap:wrap}
+ .cin-jump a{font-size:13px;padding:0}
+ body{overflow-x:clip}
+}

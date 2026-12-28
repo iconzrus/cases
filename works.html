@@ -32,10 +32,51 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="css/showcase.css?v=3">
 <link rel="stylesheet" href="css/works.css?v=6">
 <link rel="stylesheet" href="css/auto.css?v=2">
+<link rel="stylesheet" href="css/finder34.css?v=1">
 </head><body class="arc-body wk2-page"><main id="top">
 <header class="top wk2-top"><a href="index.html">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="#wk2-auto-h">Автоматизация</a><a href="index.html#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="index.html#prices">Цены</a></nav></header>
-<h1 class="wk2-h1">Все работы</h1>
-<nav class="wk2-dirs" aria-label="Направления работ"><a href="#wk2-auto-h">Автоматизация</a><a href="#wk2-sites-h">Сайты</a><a href="#wk2-video">Видео</a><a href="#wk2-mini">Мини-апп</a></nav>
+<header class="wk3-head">
+<h1 class="wk2-h1">Работы<span class="wk3-count" id="wk3-count" aria-hidden="true"></span></h1>
+<p class="wk3-lead">Выберите задачу или откройте демо, чтобы попробовать сервис на тестовых данных.</p>
+</header>
+<section class="wk3-bar" aria-label="Поиск и разделы работ">
+<div class="wk3-search">
+<label class="wk3-sr" for="wk3-q">Поиск по работам</label>
+<svg class="wk3-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+<input id="wk3-q" class="wk3-input" type="search" placeholder="Поиск по задаче, например 1С" autocomplete="off" spellcheck="false" enterkeyhint="search">
+<button type="button" class="wk3-clear" id="wk3-clear" aria-label="Очистить поиск" hidden>×</button>
+</div>
+<div class="wk3-tabs" role="group" aria-label="Разделы работ">
+<button type="button" class="wk3-tab" data-tab="all" aria-pressed="true">Все</button>
+<button type="button" class="wk3-tab" data-tab="new" aria-pressed="false">Новое</button>
+<button type="button" class="wk3-tab" data-tab="demo" aria-pressed="false">Демо</button>
+<button type="button" class="wk3-tab" data-tab="auto" aria-pressed="false">Автоматизация</button>
+<button type="button" class="wk3-tab" data-tab="sites" aria-pressed="false">Сайты</button>
+<button type="button" class="wk3-tab" data-tab="video" aria-pressed="false">Видео</button>
+<button type="button" class="wk3-tab" data-tab="mini" aria-pressed="false">Мини-апп</button>
+</div>
+<p class="wk3-status" id="wk3-status" role="status" aria-live="polite"></p>
+</section>
+<div class="wk3-empty" id="wk3-empty" hidden>
+<p>Ничего не нашлось. Попробуйте другое слово или сбросьте фильтр.</p>
+<button type="button" class="wk3-reset" id="wk3-reset">Показать все работы</button>
+</div>
+<section class="wk3-featured" id="wk3-featured" aria-label="Главные демо">
+<div class="wk2-wrap wk3-featured-grid">
+<article class="wk2-card" id="orbita">
+<a class="wk2-card-media auto-open" href="media/auto/orbita.mp4?v=2" data-key="orbita"><img src="media/auto/orbita-1.png" alt="Орбита · ИИ для директора и двух отделов" width="1440" height="900" loading="eager" decoding="async"></a>
+<div class="wk2-heading"><h3>Орбита · ИИ для директора и двух отделов</h3><p class="wk2-demo">Демо</p></div>
+<div class="wk3-actions"><a class="try-desk" href="orbita/">Открыть демо ↗</a><a class="wk2-link auto-open" href="media/auto/orbita.mp4?v=2" data-key="orbita">Видео за 75 секунд</a></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Реклама обещает монтаж за пять дней. По регламенту за это время товар только отгружают.</dd></div><div><dt>Что сделал</dt><dd>Связал ИИ-агентов маркетинга и продаж с общей базой знаний. Директор проверяет выводы и подтверждает поручения в одном диалоге.</dd></div><div><dt>Что видно</dt><dd>На демоданных три покупателя ждут монтаж. Через два часа одна задача просрочена, вторая закрыта. Реклама ещё не исправлена.</dd></div></dl>
+</article>
+<article class="wk2-card" id="potok">
+<a class="wk2-card-media" href="potok/" aria-hidden="true" tabindex="-1"><img src="potok/cover.webp" alt="" width="1440" height="900" loading="eager" decoding="async"></a>
+<div class="wk2-heading"><h3>Поток · закупка на 40 позиций одним заказом</h3><p class="wk2-demo">Демо</p></div>
+<div class="wk3-actions"><a class="try-desk" href="potok/demo/">Открыть демо ↗</a><a class="wk2-link" href="potok/">Разбор работы</a></div>
+<dl class="wk2-facts"><div><dt>Задача</dt><dd>Заменить две позиции без остатка и согласовать заказ на сумму выше лимита без пересылки таблиц.</dd></div><div><dt>Что сделал</dt><dd>Собрал демо B2B-сервиса с импортом Excel, подбором замен и согласованием закупок.</dd></div><div><dt>Что видно</dt><dd>После двух замен сумма выросла на 7 800 ₽. Директор согласовал заказ, а поставщик подтвердил его. В PDF попали 38 строк.</dd></div></dl>
+</article>
+</div>
+</section>
 <section class="wk2-sites wk2-auto" aria-labelledby="wk2-auto-h">
 <div class="wk2-wrap">
 <h2 class="wk2-h2" id="wk2-auto-h">Автоматизация</h2>
@@ -43,7 +84,7 @@ a{color:inherit;text-decoration:none}
 <nav class="wk2-auto-groups" aria-label="Задачи автоматизации"><a href="#g-market">Маркетплейсы и склад</a><a href="#g-crm">Заявки, сайт и CRM</a><a href="#g-bots">Боты и ИИ</a><a href="#g-money">Деньги и документы</a></nav>
 <h3 class="wk2-group" id="g-market">Маркетплейсы и склад</h3>
 <div class="wk2-grid">
-<article class="wk2-card" id="ceny-postavshchika">
+<article class="wk2-card" id="ceny-postavshchika" data-new data-terms="мониторинг закупочных цен поставщика">
 <a class="wk2-card-media auto-open" href="media/auto/ceny-postavshchika-1.webp" data-key="ceny-postavshchika"><img src="media/auto/ceny-postavshchika-cover.webp" alt="Как меняются цены поставщика" width="1920" height="1200" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Как меняются цены поставщика</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Закупщик мебельной мастерской сверяет цены материалов вручную.</dd></div><div><dt>Что сделал</dt><dd>Настроил ежедневную проверку цен по артикулам и выгрузку истории в CSV.</dd></div><div><dt>Что видно</dt><dd>После смены разметки на сайте поставщика вместо цены появился ноль. Система предупредила закупщика и сохранила последнюю верную цену.</dd></div></dl>
@@ -94,7 +135,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <h3 class="wk2-group" id="g-crm">Заявки, сайт и CRM</h3>
 <div class="wk2-grid">
-<article class="wk2-card" id="zvonok">
+<article class="wk2-card" id="zvonok" data-new data-terms="разбор звонка звонки">
 <a class="wk2-card-media" href="zvonok/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-zvonok.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Из звонка в карточку клиента</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Менеджеру нужно быстро проверить заказ и срок по записи разговора.</dd></div><div><dt>Что сделал</dt><dd>Локально распознал речь и связал поля карточки с репликами.</dd></div><div><dt>Что видно</dt><dd>Клиент просит смету завтра до 15:00. По нажатию слышна сама просьба. Выбор материала остался открытым.</dd></div></dl>
@@ -142,7 +183,7 @@ a{color:inherit;text-decoration:none}
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Не переносить заявки в CRM руками и не терять их.</dd></div><div><dt>Что сделал</dt><dd>Форма создаёт контакт и сделку с комментарием клиента. Если amoCRM не отвечает, заявка сохраняется.</dd></div><div><dt>Что видно</dt><dd>На тестовом стенде три заявки стали тремя сделками, повторный клиент не задвоился.</dd></div></dl>
 <a class="wk2-link" href="media/case-amocrm.webp">Посмотреть экран</a>
 </article>
-<article class="wk2-card" id="excel-crm">
+<article class="wk2-card" id="excel-crm" data-new data-terms="импорт excel в crm">
 <a class="wk2-card-media" href="excel-crm/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-excel-crm.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Excel в мини-CRM без дублей</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>В таблице 14 строк с контактами: телефоны записаны по-разному, а у двух разных людей один номер.</dd></div><div><dt>Что сделал</dt><dd>Разобрал книгу Excel в браузере: привёл телефоны к одному виду, собрал карточки и вынес спорные пары на ручное решение.</dd></div><div><dt>Что видно</dt><dd>Из 14 строк получилось 9 карточек. Дарья и Денис Ким на одном телефоне ждут решения, их можно оставить отдельно или объединить.</dd></div></dl>
@@ -151,21 +192,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <h3 class="wk2-group" id="g-bots">Боты и ИИ</h3>
 <div class="wk2-grid">
-<article class="wk2-card" id="orbita">
-<a class="wk2-card-media auto-open" href="media/auto/orbita.mp4?v=2" data-key="orbita"><img src="media/auto/orbita-1.png" alt="Орбита · ИИ для директора и двух отделов" width="1440" height="900" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Орбита · ИИ для директора и двух отделов</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Реклама обещает монтаж за пять дней. По регламенту за это время товар только отгружают.</dd></div><div><dt>Что сделал</dt><dd>Связал ИИ-агентов маркетинга и продаж с общей базой знаний. Директор проверяет выводы и подтверждает поручения в одном диалоге.</dd></div><div><dt>Что видно</dt><dd>На демоданных три покупателя ждут монтаж. Через два часа одна задача просрочена, вторая закрыта. Реклама ещё не исправлена.</dd></div></dl>
-<a class="wk2-link auto-open" href="media/auto/orbita.mp4?v=2" data-key="orbita">Посмотреть видео за 75 секунд</a>
-<a class="try-desk" href="orbita/">Открыть демо ↗</a>
-</article>
-<article class="wk2-card" id="potok">
-<a class="wk2-card-media" href="potok/" aria-hidden="true" tabindex="-1"><img src="potok/cover.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
-<div class="wk2-heading"><h3>Поток · закупка на 40 позиций одним заказом</h3></div>
-<dl class="wk2-facts"><div><dt>Задача</dt><dd>Заменить две позиции без остатка и согласовать заказ на сумму выше лимита без пересылки таблиц.</dd></div><div><dt>Что сделал</dt><dd>Собрал демо B2B-сервиса с импортом Excel, подбором замен и согласованием закупок.</dd></div><div><dt>Что видно</dt><dd>После двух замен сумма выросла на 7 800 ₽. Директор согласовал заказ, а поставщик подтвердил его. В PDF попали 38 строк.</dd></div></dl>
-<a class="wk2-link" href="potok/">Открыть разбор</a>
-<a class="try-desk" href="potok/demo/">Открыть демо ↗</a>
-</article>
-<article class="wk2-card" id="bot-kursa">
+<article class="wk2-card" id="bot-kursa" data-new data-terms="бот курса оплата уроков">
 <a class="wk2-card-media auto-open" href="media/auto/bot-kursa-1.webp" data-key="bot-kursa"><img src="media/auto/bot-kursa-cover.webp" alt="Бот открывает уроки по расписанию" width="1920" height="1200" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Бот открывает уроки по расписанию</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Автору курса нужно выдавать уроки по одному после оплаты.</dd></div><div><dt>Что сделал</dt><dd>В демо-боте связал оплату, расписание и прогресс ученика.</dd></div><div><dt>Что видно</dt><dd>За минуту до срока второй урок закрыт. Через сутки после оплаты бот открывает его, если первый пройден.</dd></div></dl>
@@ -219,7 +246,7 @@ a{color:inherit;text-decoration:none}
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Не терять клиентов, которые пишут после закрытия.</dd></div><div><dt>Что сделал</dt><dd>Собрал сценарий, в котором бот считает тираж и доставку, подтверждает заказ и передаёт его менеджеру.</dd></div><div><dt>Что видно</dt><dd>Весь путь заказа. Его можно пройти самому.</dd></div></dl>
 <a class="wk2-link" href="index.html#shift">Попробовать бота</a>
 </article>
-<article class="wk2-card" id="otchet-stroy">
+<article class="wk2-card" id="otchet-stroy" data-new data-terms="стройка отчеты со стройки">
 <a class="wk2-card-media" href="otchet-stroy/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-otchet-stroy.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Отчёты со стройки в одном PDF</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Прораб пишет отчёты в общий чат, а руководителю к концу недели нужна сводка по объекту.</dd></div><div><dt>Что сделал</dt><dd>Смоделировал переписку с ботом без подключения к Telegram. Из сообщений и фото собирается журнал работ и PDF за неделю.</dd></div><div><dt>Что видно</dt><dd>За семь дней пришло пять отчётов, один из них без фото. В PDF отдельно отмечены два дня без отчётов.</dd></div></dl>
@@ -228,7 +255,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <h3 class="wk2-group" id="g-money">Деньги и документы</h3>
 <div class="wk2-grid">
-<article class="wk2-card" id="tabel-smen">
+<article class="wk2-card" id="tabel-smen" data-new data-terms="табель смены зарплата">
 <a class="wk2-card-media" href="tabel-smen/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-tabel-smen.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Табель и оплата ночных смен</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Управляющей пекарни нужно сверить часы перед выплатой.</dd></div><div><dt>Что сделал</dt><dd>Связал график с отметками о приходе и уходе. Смены с пересечениями или без времени ухода вынес на проверку.</dd></div><div><dt>Что видно</dt><dd>С 21:30 до 06:30 с перерывом в полчаса отработано 8 ч 30 мин. По ставке 480 ₽ в час начислено 4 080 ₽.</dd></div></dl>
@@ -258,13 +285,13 @@ a{color:inherit;text-decoration:none}
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Узнать, кто оплатил счета, без ручной проверки выписки.</dd></div><div><dt>Что сделал</dt><dd>Google Таблица сопоставляет платежи со счетами по номеру, ИНН и сумме.</dd></div><div><dt>Что видно</dt><dd>Из 40 счетов 29 оплачены, 4 нет. Частичные оплаты, переплата и дубль отмечены цветом.</dd></div></dl>
 <a class="wk2-link" href="media/case-sverka.webp">Посмотреть таблицу</a>
 </article>
-<article class="wk2-card" id="nakladnye">
+<article class="wk2-card" id="nakladnye" data-new data-terms="сверка накладных">
 <a class="wk2-card-media" href="nakladnye/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-nakladnye.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Сверка накладных со скана</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Накладные перебивают в таблицу вручную, а ошибку в сумме замечают уже после проведения.</dd></div><div><dt>Что сделал</dt><dd>Заранее распознал два скана на компьютере, разложил строки по колонкам и сверил сумму строк с печатным итогом.</dd></div><div><dt>Что видно</dt><dd>Первая накладная сошлась на 24 600 ₽. Во второй OCR прочитал «зо» вместо 30: после ввода 30 остаётся 600 ₽ расхождения, проведение заблокировано.</dd></div></dl>
 <a class="wk2-link" href="nakladnye/index.html">Открыть сверку накладных</a>
 </article>
-<article class="wk2-card" id="soglasovanie">
+<article class="wk2-card" id="soglasovanie" data-new data-terms="согласование счетов">
 <a class="wk2-card-media" href="soglasovanie/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-soglasovanie.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Согласование счетов по лимиту</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Счета теряются в переписке, а решение зависит от суммы: до 100 000 ₽ хватает руководителя отдела.</dd></div><div><dt>Что сделал</dt><dd>Собрал очередь счетов с ролями и лимитом: счёт дороже 100 000 ₽ после отдела уходит директору, повторный счёт с тем же номером от того же поставщика отклоняется.</dd></div><div><dt>Что видно</dt><dd>Счёт № 148-А на 148 000 ₽ прошёл два этапа: сначала руководитель отдела, затем директор. В журнале оба решения с именами и временем.</dd></div></dl>
@@ -313,35 +340,38 @@ a{color:inherit;text-decoration:none}
 <button type="button" class="reel-btn m-scale" data-full="media/podcast.mp4" aria-label="Смотреть со звуком"><video src="media/loop-podcast.mp4" poster="media/podcast.webp" muted loop playsinline preload="none" width="720" height="1280"></video></button>
 </div>
 </div>
+</div></section>
+<section class="wk2-reels wk3-films" aria-labelledby="final-reels-h"><div class="wk2-wrap">
 <div id="final-reels" style="margin-top:clamp(28px,3.4vw,56px);max-width:min(100%,720px)">
 <div class="wk2-heading"><h3 id="final-reels-h">Предметный ролик и инфографика</h3><p class="wk2-demo">Демо</p></div>
 <p class="wk2-text" style="margin-top:12px">В обоих роликах голос синтезирован. Под каждым видео можно открыть раскадровку из шести кадров.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2.4vw,32px);margin-top:20px;max-width:min(100%,700px)">
-<figure id="reel-minutka" style="margin:0;min-width:0">
+<figure id="reel-minutka" data-new data-terms="минутка предметный ролик таймер" style="margin:0;min-width:0">
 <video controls playsinline preload="none" poster="reels/minutka.jpg" src="reels/minutka.mp4" width="1080" height="1920" style="display:block;width:100%;max-width:min(100%,320px);height:auto;aspect-ratio:9/16;background:#000"></video>
 <figcaption style="margin-top:12px;max-width:min(100%,320px);font-weight:500;font-size:clamp(15px,1.05vw,18px);line-height:1.45">Ролик товара «Минутка», 16 секунд. Анимированный концепт настольного таймера, синтезированная озвучка.</figcaption>
 <a class="wk2-link" href="reels/minutka-board.jpg" target="_blank" rel="noopener">Раскадровка «Минутки»</a>
 </figure>
-<figure id="reel-polnoch" style="margin:0;min-width:0">
+<figure id="reel-polnoch" data-new data-terms="ночная смена полночь инфографика" style="margin:0;min-width:0">
 <video controls playsinline preload="none" poster="reels/polnoch.jpg" src="reels/polnoch.mp4" width="1080" height="1920" style="display:block;width:100%;max-width:min(100%,320px);height:auto;aspect-ratio:9/16;background:#000"></video>
 <figcaption style="margin-top:12px;max-width:min(100%,320px);font-weight:500;font-size:clamp(15px,1.05vw,18px);line-height:1.45">«Ночная смена», 35 секунд. Как вычесть перерыв и получить 4 080 ₽ за смену по условной ставке.</figcaption>
 <a class="wk2-link" href="reels/polnoch-board.jpg" target="_blank" rel="noopener">Раскадровка «Ночной смены»</a>
 </figure>
 </div>
 </div>
+<p class="wk3-more"><a class="wk2-link" href="video/#avatars">Говорящие персонажи и аватары</a></p>
 </div>
 </section>
 <section class="wk2-sites" aria-labelledby="wk2-sites-h">
 <div class="wk2-wrap">
 <h2 class="wk2-h2" id="wk2-sites-h">Сайты</h2>
 <div class="wk2-grid">
-<article class="wk2-card" id="raskroy">
+<article class="wk2-card" id="raskroy" data-new data-terms="раскрой резка смета калькулятор">
 <a class="wk2-card-media" href="raskroy/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-raskroy.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Калькулятор раскроя и смета в PDF</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Мастерской нужно оценить партию табличек и объяснить заказчику цену.</dd></div><div><dt>Что сделал</dt><dd>Связал размеры и тираж со схемой раскроя, расходом листов и длиной реза.</dd></div><div><dt>Что видно</dt><dd>Для 50 табличек поворот деталей сокращает расход с пяти листов до четырёх. По условным тарифам это 4 800 ₽ разницы.</dd></div></dl>
 <a class="wk2-link" href="raskroy/index.html">Открыть калькулятор</a>
 </article>
-<article class="wk2-card" id="karta-tc">
+<article class="wk2-card" id="karta-tc" data-new data-terms="карта тц аренда помещений">
 <a class="wk2-card-media" href="karta-tc/index.html" aria-hidden="true" tabindex="-1"><img src="media/case-karta-tc.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>План торгового центра из Excel</h3><p class="wk2-demo">Демо</p></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Показать покупателю свободные помещения и лоты с арендаторами.</dd></div><div><dt>Что сделал</dt><dd>Связал план этажа с таблицей цен и площадей. Добавил фильтры и проверку строк при загрузке.</dd></div><div><dt>Что видно</dt><dd>Покупатель выбирает помещение на плане. Редактор видит номер каждой ошибочной строки и причину.</dd></div></dl>
@@ -374,7 +404,7 @@ a{color:inherit;text-decoration:none}
 </div>
 </div>
 </section>
-<section class="wk2-mini-sec" id="wk2-mini" aria-label="Мини-апп">
+<section class="wk2-mini-sec" id="wk2-mini" aria-label="Мини-апп" data-demo="1">
 <article class="wk2-case wk2-mini">
 <div class="wk2-wrap wk2-mini-grid">
 <div class="wk2-copy">
@@ -402,4 +432,5 @@ a{color:inherit;text-decoration:none}
 <script src="js/page.js?v=4"></script>
 <script src="js/showcase.js?v=1"></script>
 <script src="js/cases.js?v=desks1"></script>
+<script src="js/finder34.js?v=1"></script>
 </body></html>

@@ -1,0 +1,72 @@
+/* Главная, ревизия 34: шапка, первый экран, второй слайд, секция демо.
+   Загружается последней, перекрывает старые правила по тем же селекторам. */
+
+/* Шапка: имя, меню, ссылка «Написать» справа на широком экране */
+.top{align-items:center;gap:clamp(20px,2.8vw,56px)}
+.top a.top-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 0 auto;padding:0 clamp(16px,1.4vw,24px);border:0;border-radius:99px;background:#f4f3ed;color:#0d0706;font-weight:700;font-size:clamp(15px,1.05vw,20px);line-height:1;letter-spacing:-.01em;white-space:nowrap;transition:background-color .18s,color .18s}
+@media(hover:hover){
+.top a.top-cta:hover{background:#ff7348;color:#1a0a05}
+}
+@media(max-width:860px){.top a.top-cta{display:none}}
+
+/* Первый экран: оранжевое поле, робот справа, текст слева от глаза */
+.sc.a .t{max-width:58vw}
+.sc.a h1{font-size:clamp(40px,5.2vw,132px);line-height:.86;letter-spacing:-.03em}
+.br1,.br3{display:none}
+.br2{display:inline}
+.hero-lead{margin:clamp(16px,2.4vh,28px) 0 0;max-width:24em;font-size:clamp(17px,1.3vw,23px);line-height:1.42;color:#150806}
+.hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(14px,1.6vw,24px);margin-top:clamp(20px,3.4vh,36px)}
+.hero-main{display:inline-flex;align-items:center;min-height:48px;padding:1.05em 1.6em;border-radius:99px;background:#0d0706;color:#f4f3ed;font-weight:700;font-size:clamp(17px,1.2vw,22px);line-height:1.1;transition:transform .2s,background-color .18s}
+@media(hover:hover){.hero-main:hover{transform:translateY(-2px);background:#1c0d09}}
+.hero-second{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:clamp(17px,1.2vw,22px);line-height:1.2;color:#0d0706;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.24em}
+@media(hover:hover){.hero-second:hover{text-decoration-thickness:3px}}
+
+/* Второй слайд: сценарий автоматизации, один крупный переход к демо */
+.sc.b .t h2,.sc.b .t p,.sc.b .t .b-link{text-shadow:0 2px 18px rgba(8,18,28,.5)}
+.sc.b .t p{max-width:26em}
+.sc.b .b-link{display:inline-flex;align-items:center;gap:.35em;min-height:44px;margin-top:clamp(6px,1vh,14px);font-weight:700;font-size:clamp(22px,2.3vw,44px);line-height:1.12;letter-spacing:-.015em;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+@media(hover:hover){.sc.b .b-link:hover{text-decoration-thickness:4px}}
+
+/* Короче путь скроллом до первого кейса; анимация считается от высоты .flight */
+.fly .flight{height:230vh}
+
+@media(max-aspect-ratio:4/5){
+.sc.a .t{max-width:none}
+.sc.a h1{font-size:clamp(26px,9.8vw,72px);line-height:.88}
+.br1,.br3{display:inline}
+.br2{display:none}
+.hero-acts{margin-top:18px}
+.fly .flight{height:210vh}
+}
+
+/* Автоматизация на главной: заголовок, быстрые разделы, два живых демо */
+#auto{padding-top:clamp(48px,6.5vh,96px)}
+#auto h2{font-size:clamp(34px,5.6vw,118px);line-height:.9;text-wrap:balance}
+.auto-sub{margin-top:clamp(14px,2vh,22px);max-width:38em;font-size:clamp(17px,1.25vw,24px)}
+.auto-dirs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,1.8vw,32px);margin:clamp(24px,3.4vh,44px) 0 0}
+.auto-dirs a{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:44px;padding:14px 0 16px;border-top:1px solid rgba(242,245,246,.32);font-weight:700;font-size:clamp(17px,1.25vw,24px);line-height:1.2;letter-spacing:-.01em;color:var(--snow,#f2f5f6);transition:border-color .18s}
+.auto-dirs-arrow{flex:none;font-weight:600;opacity:.6;transition:transform .18s,opacity .18s}
+@media(hover:hover){
+.auto-dirs a:hover{border-color:#f2f5f6}
+.auto-dirs a:hover .auto-dirs-arrow{opacity:1;transform:translate(2px,-2px)}
+}
+.auto-grid{gap:clamp(32px,3.4vw,56px) clamp(20px,2.6vw,48px);margin-top:clamp(32px,4.6vh,60px)}
+.auto-card-big h3{margin-top:clamp(18px,1.8vw,26px);font-size:clamp(26px,2.3vw,46px)}
+.auto-card-big p{max-width:34em;font-size:clamp(17px,1.25vw,24px);color:rgba(242,245,246,.86)}
+.auto-card-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(18px,2vw,28px);margin-top:clamp(18px,1.8vw,26px)}
+.auto-card-acts .try-desk{align-self:center;min-height:52px;margin-top:0;padding:0 clamp(20px,1.8vw,30px)}
+.auto-card-more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:clamp(17px,1.15vw,21px);line-height:1.2;color:var(--snow,#f2f5f6);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+@media(hover:hover){.auto-card-more:hover{text-decoration-thickness:2px}}
+.auto-all{margin-top:clamp(32px,4.6vh,60px)}
+
+@media(max-width:760px){
+.auto-dirs{grid-template-columns:1fr 1fr;gap:0 18px}
+.auto-dirs a{font-size:16px}
+.auto-card-acts .try-desk{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+.auto-dirs a,.auto-dirs-arrow,.top a.top-cta{transition:none}
+}
+
+.sc.a h1{line-height:.96}
+@media(max-width:760px){.sc.a h1{line-height:.97}.sc.a .hero-lead{margin-top:16px}.sc.a .hero-acts{margin-top:16px;row-gap:4px}}
