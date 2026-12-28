@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2b20">
+<meta name="description" content="Поток — интерактивное демо закупок в браузере. Данные хранятся только в этом браузере.">
+<title>Поток — закупки без переписки</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-order" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-catalog" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 15c2 .6 3 2.2 3 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация">
+    <div class="side-head">
+      <a class="brand" href="./" aria-label="Поток — демо в браузере">
+        <svg class="mark" viewBox="0 0 30 26" aria-hidden="true"><path d="M1 24 9 4h4.5L5.5 24Z" fill="#c3f35b"/><path d="M9.5 24 17.5 4h4.5l-8 20Z" fill="#c3f35b" opacity=".72"/><path d="M18 24 26 4h3.5l-8 20Z" fill="#c3f35b" opacity=".45"/></svg>
+        <span>Поток</span>
+      </a>
+      <button class="icon-btn side-close" id="sideClose" type="button" aria-label="Закрыть меню"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="org-pick">
+      <label for="orgSelect">Компания</label>
+      <div class="org-select-wrap">
+        <select id="orgSelect" aria-label="Компания">
+          <option value="0">Вектор</option>
+          <option value="1">Маяк</option>
+        </select>
+        <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+      </div>
+      <div class="org-note">Две компании для сравнения</div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <button class="nav-item" type="button" data-view="order"><svg class="ic" aria-hidden="true"><use href="#i-order"/></svg><span>Закупка</span><span class="nav-badge" id="navIssues" hidden></span></button>
+      <button class="nav-item" type="button" data-view="catalog"><svg class="ic" aria-hidden="true"><use href="#i-catalog"/></svg><span>Каталог</span></button>
+      <button class="nav-item" type="button" data-view="team"><svg class="ic" aria-hidden="true"><use href="#i-team"/></svg><span>Команда и тариф</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="demo-note">
+        <strong>Демо в этом браузере</strong>
+        <span>У каждой компании свой заказ и свои цены. Для повтора нажмите «Сбросить демо».</span>
+      </div>
+      <button class="side-btn" id="btnReset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span>Сбросить демо</span></button>
+      <a class="side-link" href="../"><span>Назад к кейсу</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <nav class="crumbs" id="crumbs" aria-label="Хлебные крошки"></nav>
+      <div class="roles" id="roles" role="group" aria-label="Роль в демо"></div>
+      <div class="avatar" id="avatar" aria-hidden="true">—</div>
+    </header>
+
+    <div class="demo-ribbon" id="demoRibbon">
+      <strong>Демо в браузере</strong>
+      <span>Изменения видны только в этом браузере.</span>
+      <span class="demo-ribbon-warn" id="demoStorageNote" hidden></span>
+      <a id="pairDesk" target="_blank" rel="noopener" href="?org=0&amp;role=director">Директор в новой вкладке ↗</a><a style="margin-left:0" href="../">← К кейсу</a>
+    </div>
+
+    <div class="banner" id="banner" hidden role="status"></div>
+
+    <main class="content" id="main" tabindex="-1">
+      <div class="loading" id="loading" hidden><span class="spinner" aria-hidden="true"></span><span>Загружаем данные…</span></div>
+
+      <section class="view" id="view-order" hidden>
+        <div class="page-head" id="orderHead"></div>
+        <div class="layout" id="orderLayout">
+          <div class="card table-card" id="orderCard"></div>
+          <aside class="card summary-card" id="summaryCard" aria-label="Итог и действие"></aside>
+          <aside class="card history-card" id="historyCard" aria-label="История"></aside>
+        </div>
+        <div class="card supplier-lock" id="supplierLock" hidden></div>
+      </section>
+
+      <section class="view" id="view-catalog" hidden>
+        <div class="page-head" id="catalogHead"></div>
+        <div class="card catalog-card" id="catalogCard"></div>
+      </section>
+
+      <section class="view" id="view-team" hidden>
+        <div class="page-head" id="teamHead"></div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".xlsx" hidden>
+
+<dialog class="dlg" id="dlgReplace" aria-labelledby="dlgReplaceTitle"></dialog>
+<dialog class="dlg" id="dlgReplaceAll" aria-labelledby="dlgAllTitle"></dialog>
+<dialog class="dlg dlg-sm" id="dlgReset" aria-labelledby="dlgResetTitle"></dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="docs.js"></script>
+<script src="browser.js"></script>
+</body>
+</html>

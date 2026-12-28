@@ -159,6 +159,22 @@
     if (currentKey === key) return;
     currentKey = key;
     body.innerHTML = '';
+    if (key === 'orbita') {
+      var demoBar = document.createElement('div');
+      demoBar.className = 'auto-dlg-demo';
+      demoBar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:0 0 clamp(16px,1.8vw,24px);padding:12px 16px;border-radius:4px;background:#c4f558;color:#103b31';
+      var demoBarText = document.createElement('p');
+      demoBarText.textContent = 'Орбита · Демо на тестовых данных';
+      demoBarText.style.cssText = 'margin:0;font-weight:700;font-size:clamp(16px,1.2vw,20px);line-height:1.25';
+      var demoBarLink = document.createElement('a');
+      demoBarLink.className = 'try-desk';
+      demoBarLink.href = 'orbita/';
+      demoBarLink.textContent = 'Открыть демо ↗';
+      demoBarLink.style.cssText = 'display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:2px;background:#103b31;color:#f6f7f2;font-weight:700;font-size:clamp(16px,1.1vw,19px);line-height:1.2;text-decoration:none;white-space:nowrap';
+      demoBar.appendChild(demoBarText);
+      demoBar.appendChild(demoBarLink);
+      body.appendChild(demoBar);
+    }
     if (VIDEOS[key]) {
       var vfig = document.createElement('figure');
       vfig.className = 'auto-dlg-fig auto-dlg-video';
@@ -227,7 +243,7 @@
     }
     if (key === 'orbita') {
       var link = document.createElement('a');
-      link.textContent = 'Обсудить живой показ в Telegram';
+      link.textContent = 'Обсудить проект в Telegram';
       link.href = 'https://t.me/iconzrus';
       link.target = '_blank';
       link.rel = 'noopener';
