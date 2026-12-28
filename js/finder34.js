@@ -49,7 +49,7 @@
   };
 
   function norm(s) {
-    return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+    return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»“”"„]/g, '').replace(/\s+/g, ' ').trim();
   }
 
   function catOf(el) {
