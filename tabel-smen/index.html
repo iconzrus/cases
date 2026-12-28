@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Табель пекарни — Пересменка</title>
+<meta name="description" content="Учебный табель смен пекарни: недельная сетка, спорные смены, разбор ночной смены и экспорт CSV.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <path d="M7 21a9 9 0 0 1 18 0Z" fill="#ffbb43"/>
+        <g stroke="#ffbb43" stroke-width="2" stroke-linecap="round">
+          <path d="M16 5v4"/><path d="M4.5 11.5l3 3"/><path d="M27.5 11.5l-3 3"/>
+        </g>
+        <rect x="0" y="22" width="32" height="2.5" rx="1.25" fill="#ffbb43"/>
+      </svg>
+      <span>Пересменка</span>
+    </div>
+    <span class="demo-badge">Демо · условные ставки</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="head-text">
+      <h1>Табель пекарни</h1>
+      <p class="sub">Неделя 14–20 декабря 2026 · 6 сотрудников · нажмите на смену, чтобы проверить и исправить</p>
+    </div>
+    <div class="tools" role="group" aria-label="Действия с табелем">
+      <button id="issues" type="button" class="btn filter" aria-pressed="false">Спорные · 0</button>
+      <button id="export" type="button" class="btn">Экспорт CSV</button>
+      <button id="reset" type="button" class="btn ghost">Вернуть образец</button>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="Итоги недели">
+    <div class="stat pay">
+      <span class="stat-label">К начислению</span>
+      <b id="total" class="stat-value">—</b>
+      <span id="totalSub" class="stat-sub"></span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Отработано</span>
+      <b id="hoursTotal" class="stat-value small">—</b>
+      <span id="planTotal" class="stat-sub"></span>
+    </div>
+    <div class="stat state" id="stateCard">
+      <span class="stat-label">Спорные смены</span>
+      <b id="issueValue" class="stat-value small">—</b>
+      <span id="issueSub" class="stat-sub"></span>
+    </div>
+  </section>
+
+  <section class="sheet" aria-label="Недельная сетка смен">
+    <div id="viewNote" class="view-note" hidden></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <footer class="foot">
+    <span>Демо · условные ставки · учебная модель, не бухгалтерская система</span>
+    <span>Правки хранятся в памяти до перезагрузки страницы</span>
+  </footer>
+</main>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<aside id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <div class="panel-head">
+    <div>
+      <p id="panelDate" class="eyebrow"></p>
+      <h2 id="panelTitle"></h2>
+      <p id="panelRole" class="sub"></p>
+    </div>
+    <button id="close" type="button" class="icon-btn" aria-label="Закрыть без сохранения">×</button>
+  </div>
+
+  <div class="panel-body">
+    <section class="psec">
+      <h3>График и факт</h3>
+      <div class="compare">
+        <div><span>План</span><b id="planText"></b></div>
+        <div><span>Факт</span><b id="factText"></b></div>
+      </div>
+      <div id="scale" class="scale"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+
+    <section class="psec">
+      <h3>Начисление</h3>
+      <div id="calcBox" class="calcbox"></div>
+    </section>
+
+    <section class="psec">
+      <h3>Исправить отметки</h3>
+      <div class="fields">
+        <label for="start"><span>Приход</span><input id="start" type="time"></label>
+        <label for="end"><span>Уход</span><input id="end" type="time"></label>
+        <label for="breakStart"><span>Перерыв с</span><input id="breakStart" type="time"></label>
+        <label for="breakMin"><span>Перерыв, мин</span><input id="breakMin" type="number" min="0" step="5" inputmode="numeric"></label>
+        <label class="check" for="next"><input id="next" type="checkbox"><span>Уход на следующий день</span></label>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+    </section>
+  </div>
+
+  <div class="panel-foot">
+    <button id="cancel" type="button" class="btn ghost">Отмена</button>
+    <button id="save" type="button" class="btn primary">Сохранить смену</button>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
