@@ -22,6 +22,11 @@
 html{overflow-x:clip}
 body{background:#0c1418;color:#f2f5f6;font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+.wk2-card .try-desk{display:inline-flex;align-items:center;align-self:flex-start;min-height:48px;margin-top:12px;padding:0 clamp(18px,1.6vw,26px);border-radius:2px;background:#c4f558;color:#103b31;font-weight:700;font-size:clamp(16px,1.1vw,20px);line-height:1.2;letter-spacing:-.01em;text-decoration:none;transition:background-color .18s,transform .18s}
+.wk2-card .try-desk:hover{background:#d5ff74}
+.wk2-card .try-desk:active{transform:translateY(1px)}
+.wk2-card .try-desk:focus-visible{outline-color:#c4f558}
+.auto-dlg .try-desk:focus-visible{outline:3px solid #103b31;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="css/page.css?v=4">
 <link rel="stylesheet" href="css/showcase.css?v=3">
@@ -145,12 +150,14 @@ a{color:inherit;text-decoration:none}
 <div class="wk2-heading"><h3>Орбита · ИИ для директора и двух отделов</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Реклама обещает монтаж за пять дней. По регламенту за это время товар только отгружают.</dd></div><div><dt>Что сделал</dt><dd>Связал ИИ-агентов маркетинга и продаж с общей базой знаний. Директор проверяет выводы и подтверждает поручения в одном диалоге.</dd></div><div><dt>Что видно</dt><dd>На демоданных три покупателя ждут монтаж. Через два часа одна задача просрочена, вторая закрыта. Реклама ещё не исправлена.</dd></div></dl>
 <a class="wk2-link auto-open" href="media/auto/orbita.mp4?v=2" data-key="orbita">Посмотреть видео за 75 секунд</a>
+<a class="try-desk" href="orbita/">Открыть демо ↗</a>
 </article>
 <article class="wk2-card" id="potok">
 <a class="wk2-card-media" href="potok/" aria-hidden="true" tabindex="-1"><img src="potok/cover.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
 <div class="wk2-heading"><h3>Поток · закупка на 40 позиций одним заказом</h3></div>
 <dl class="wk2-facts"><div><dt>Задача</dt><dd>Заменить две позиции без остатка и согласовать заказ на сумму выше лимита без пересылки таблиц.</dd></div><div><dt>Что сделал</dt><dd>Собрал демо B2B-сервиса с импортом Excel, подбором замен и согласованием закупок.</dd></div><div><dt>Что видно</dt><dd>После двух замен сумма выросла на 7 800 ₽. Директор согласовал заказ, а поставщик подтвердил его. В PDF попали 38 строк.</dd></div></dl>
 <a class="wk2-link" href="potok/">Открыть разбор</a>
+<a class="try-desk" href="potok/demo/">Открыть демо ↗</a>
 </article>
 <article class="wk2-card" id="bot-kursa">
 <a class="wk2-card-media auto-open" href="media/auto/bot-kursa-1.webp" data-key="bot-kursa"><img src="media/auto/bot-kursa-cover.webp" alt="Бот открывает уроки по расписанию" width="1920" height="1200" loading="lazy" decoding="async"></a>
@@ -354,5 +361,5 @@ a{color:inherit;text-decoration:none}
 <dialog class="auto-dlg" id="auto-dlg" aria-label="Экраны работы"><div class="auto-dlg-bar"><button class="auto-dlg-close" type="button">Закрыть</button></div><div class="auto-dlg-body"></div></dialog>
 <script src="js/page.js?v=4"></script>
 <script src="js/showcase.js?v=1"></script>
-<script src="js/cases.js?v=orbitavideo2"></script>
+<script src="js/cases.js?v=desks1"></script>
 </body></html>
