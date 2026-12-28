@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сверка — распознанные накладные (демо)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">✓</div>
+    <div>
+      <h1>Сверка <span class="demo-tag">Демо</span></h1>
+      <p class="brand-sub">Распознанные накладные · проверка строк, произведения и итога</p>
+    </div>
+  </div>
+  <div class="switch" role="tablist" aria-label="Выбор накладной">
+    <button class="switch-btn" data-doc="701" role="tab">№ 701</button>
+    <button class="switch-btn" data-doc="702" role="tab">№ 702</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel scan-panel" aria-label="Скан накладной">
+    <div class="panel-head">
+      <h2 id="scan-title">Скан накладной № 701</h2>
+      <button class="zoom-hint" id="zoom-open" type="button">Увеличить ⤢</button>
+    </div>
+    <div class="scan-viewport">
+      <div class="scan-frame" id="scan-frame">
+        <img id="scan-img" src="701.png" alt="Скан товарной накладной № 701 (демо)" width="1300" height="1500">
+        <div class="scan-hl" id="scan-hl" hidden></div>
+      </div>
+    </div>
+    <p class="scan-note">Клик по скану — увеличение. Выберите строку таблицы, чтобы подсветить её на скане.</p>
+  </section>
+
+  <section class="panel work-panel" aria-label="Сверка таблицы">
+    <div class="doc-meta" id="doc-meta"></div>
+    <div class="table-wrap">
+      <table class="grid" id="grid">
+        <colgroup>
+          <col class="c-num"><col class="c-name"><col class="c-qty"><col class="c-price"><col class="c-sum"><col class="c-prod"><col class="c-status">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Наименование</th>
+            <th>Кол-во <span class="th-src" id="th-qty">OCR</span></th>
+            <th>Цена, ₽</th>
+            <th title="Сумма в документе (распознана OCR)">Сумма, ₽</th>
+            <th class="col-prod" title="Количество × цена">Расчёт, ₽</th>
+            <th class="col-status">Проверка</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="totals" id="totals"></div>
+    <div class="actions">
+      <div class="verdict" id="verdict" role="status"></div>
+      <div class="action-btns">
+        <button class="btn btn-csv" id="btn-csv" type="button">Выгрузить CSV (Excel)</button>
+        <button class="btn btn-post" id="btn-post" type="button">Провести документ</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>OCR выполнен заранее локально (Windows.Media.Ocr) по образцам, шаблон один.</span>
+  <span>Демо. Данные и названия вымышлены.</span>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-frame" id="lightbox-frame">
+    <img id="lightbox-img" src="701.png" alt="Увеличенный скан накладной" width="1300" height="1500">
+    <div class="scan-hl" id="lightbox-hl" hidden></div>
+  </div>
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть увеличенный скан">× Закрыть</button>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

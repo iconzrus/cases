@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакт — импорт базы Excel в мини-CRM (демо)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="import">
+<a class="skip" href="#main">К содержанию</a>
+
+<aside class="side" aria-label="Навигация демо">
+  <div class="brand">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#c8f169"/>
+      <path d="M8 10h16v12H8z" fill="none" stroke="#0e2a21" stroke-width="2.4"/>
+      <path d="M12 14h8M12 18h5" stroke="#0e2a21" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="brand__name">Контакт <span class="pill">Демо</span></div>
+      <div class="brand__sub">мини-CRM · импорт из Excel</div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Этапы">
+    <button type="button" class="nav__item is-active" data-nav="import" aria-current="page">
+      <span class="nav__num">1</span><span class="nav__label">Импорт базы</span><span class="nav__meta" id="navImportMeta">шаг 1</span>
+    </button>
+    <button type="button" class="nav__item" data-nav="conflicts">
+      <span class="nav__num">2</span><span class="nav__label">Спорные пары</span><span class="nav__meta nav__meta--hot" id="navConflicts">0</span>
+    </button>
+    <button type="button" class="nav__item" data-nav="registry">
+      <span class="nav__num">3</span><span class="nav__label">Реестр записей</span><span class="nav__meta" id="navRecords">0</span>
+    </button>
+  </nav>
+
+  <div class="meter" aria-label="Счётчик сохранности">
+    <div class="meter__title">Сверка строк</div>
+    <div class="meter__row"><span>Строк в Excel</span><b id="sideRows">0</b></div>
+    <div class="meter__row"><span>Записей в CRM</span><b id="sideRecords">0</b></div>
+    <div class="meter__row meter__row--ok"><span>Потеряно строк</span><b id="sideLost">0</b></div>
+    <p class="meter__foot" id="sideFoot">Загрузите файл, чтобы увидеть сверку.</p>
+  </div>
+
+  <div class="side__actions">
+    <button type="button" class="btn btn--lime" id="exportCsv">Экспорт CSV</button>
+    <button type="button" class="btn btn--ghost" id="reset">Сбросить</button>
+  </div>
+  <p class="side__note">Демо на вымышленных данных. Всё считается в памяти вкладки, файлы никуда не отправляются.</p>
+</aside>
+
+<main class="main" id="main">
+  <header class="top">
+    <div class="top__text">
+      <p class="eyebrow" id="viewEyebrow">Шаг 1 · импорт</p>
+      <h1 id="viewTitle">База контактов из Excel</h1>
+      <p class="lead" id="viewLead">Загрузите таблицу — CRM приведёт телефоны к одному виду, склеит безопасные дубли и покажет спорные пары отдельно.</p>
+    </div>
+    <div class="top__act">
+      <label class="btn btn--solid" for="upload">Загрузить .xlsx</label>
+      <input type="file" id="upload" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden">
+      <a class="btn btn--line" href="sample.xlsx" download="sample.xlsx">Скачать sample.xlsx</a>
+    </div>
+  </header>
+  <p class="status" id="uploadStatus" role="status">Файл ещё не выбран. Образец: 14 строк, 4 столбца — Имя, Телефон, Почта, Комментарий.</p>
+
+  <!-- ШАГ 1: импорт -->
+  <section class="view" id="viewImport" aria-label="Импорт базы">
+    <div id="emptyState">
+      <div class="grid2">
+        <article class="card card--drop">
+          <div class="drop__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48"><rect x="6" y="8" width="36" height="32" rx="6" fill="#eef7e4" stroke="#1f7a55" stroke-width="2.4"/><path d="M15 19h18M15 26h18M15 33h11" stroke="#1f7a55" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <h2>В CRM пока пусто: 0 записей</h2>
+          <p>Нажмите «Загрузить .xlsx» и выберите файл с листом «Контакты». Подойдёт и наш образец — в нём 14 намеренно неидеальных строк.</p>
+          <ul class="factlist">
+            <li><b>14</b> строк в образце</li>
+            <li><b>4</b> столбца: Имя, Телефон, Почта, Комментарий</li>
+            <li><b>0</b> отправок в сеть — файл читается в браузере</li>
+          </ul>
+        </article>
+        <article class="card card--steps">
+          <h2>Что сделает импорт</h2>
+          <ol class="steps">
+            <li><b>Телефоны к одному виду.</b> +7 900 000-00-01, 89000000001 и 8 (900) 000-00-01 — один номер.</li>
+            <li><b>Точные дубли склеит.</b> Совпали имя, телефон, почта и комментарий — останется одна запись, обе строки-источника сохранятся.</li>
+            <li><b>Спорные пары не трогает.</b> Один телефон, разные имена — на ручной разбор.</li>
+            <li><b>Пустой телефон не теряет.</b> Контакт без номера попадёт в реестр с пометкой «без телефона».</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+
+    <div id="resultState" hidden>
+      <div class="kpis" role="group" aria-label="Сравнение до и после">
+        <div class="kpi"><span class="kpi__label">Было: строк Excel</span><b class="kpi__num" id="kpiRows">0</b><span class="kpi__hint" id="kpiRowsHint">исходные строки</span></div>
+        <div class="kpi kpi--accent"><span class="kpi__label">Стало: записей CRM</span><b class="kpi__num" id="kpiRecords">0</b><span class="kpi__hint" id="kpiRecordsHint">без дублей</span></div>
+        <div class="kpi"><span class="kpi__label">Спорных пар</span><b class="kpi__num" id="kpiConflicts">0</b><span class="kpi__hint">решение вручную</span></div>
+        <div class="kpi kpi--ok"><span class="kpi__label">Потеряно строк</span><b class="kpi__num" id="kpiLost">0</b><span class="kpi__hint">каждая строка учтена</span></div>
+      </div>
+      <div class="chips" id="chips" aria-label="Что нашлось в файле"></div>
+      <div class="grid2 grid2--compare">
+        <article class="card card--dark">
+          <div class="card__head"><h2>До · строки Excel</h2><span class="tag" id="beforeCount">0</span></div>
+          <p class="card__hint">Как было в файле, без изменений</p>
+          <ul class="rawlist" id="beforeList"></ul>
+        </article>
+        <article class="card card--white">
+          <div class="card__head"><h2>После · записи CRM</h2><span class="tag tag--green" id="afterCount">0</span></div>
+          <p class="card__hint">Склеено по правилам, у каждой записи видны строки-источники</p>
+          <ul class="rawlist rawlist--after" id="afterList"></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАГ 2: спорные пары -->
+  <section class="view" id="viewConflicts" hidden aria-label="Спорные пары">
+    <div id="conflictBox" hidden>
+      <div class="pair" aria-label="Сравнение двух записей">
+        <article class="card card--rec" id="pairA"></article>
+        <div class="pair__mid" aria-hidden="true">
+          <span class="pair__line"></span>
+          <span class="pair__same">тот же<small>телефон</small></span>
+          <span class="pair__line"></span>
+        </div>
+        <article class="card card--rec card--rec-b" id="pairB"></article>
+      </div>
+      <div class="decision" id="decisionBar">
+        <div class="decision__text">
+          <h2>Один человек или разные?</h2>
+          <p>Телефон совпадает, имена и почты разные. Автоматически не склеиваем — выберите ответ, он попадёт в реестр и CSV.</p>
+        </div>
+        <div class="decision__btns">
+          <button type="button" class="btn btn--solid" id="decMerge">Это один человек — объединить</button>
+          <button type="button" class="btn btn--line" id="decSplit">Разные люди — оставить обе</button>
+        </div>
+      </div>
+    </div>
+    <div class="card card--done" id="conflictDone" hidden>
+      <span class="done__mark" aria-hidden="true">✓</span>
+      <div>
+        <h2 id="doneTitle">Спорных пар не осталось</h2>
+        <p id="doneText"></p>
+      </div>
+      <button type="button" class="btn btn--solid" data-nav="registry">Открыть реестр</button>
+    </div>
+  </section>
+
+  <!-- ШАГ 3: реестр -->
+  <section class="view" id="viewRegistry" hidden aria-label="Реестр записей">
+    <article class="card card--table">
+      <div class="table-head">
+        <div>
+          <h2>Реестр контактов</h2>
+          <p class="card__hint" id="regSummary">Импорт ещё не выполнялся</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot dot--ok"></i>с телефона</span>
+          <span><i class="dot dot--nophone"></i>без телефона</span>
+          <span><i class="dot dot--manual"></i>решено вручную</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="reg" id="registryTable">
+          <thead>
+            <tr>
+              <th scope="col">Имя</th>
+              <th scope="col">Телефон</th>
+              <th scope="col">Почта</th>
+              <th scope="col">Комментарий</th>
+              <th scope="col">Строки Excel</th>
+              <th scope="col">Статус</th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+      <p class="tempty" id="registryEmpty">В реестре пока нет записей. <button type="button" class="linkbtn" data-nav="import">К импорту</button></p>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <span>Контакт · демонстрационный кейс, данные и организации вымышлены</span>
+    <span>Excel читается в браузере, без сети и зависимостей</span>
+  </footer>
+</main>
+
+<script src="excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

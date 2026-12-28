@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виза — согласование счетов студии</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#card">К карточке счёта</a>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.6l4.3 4.3L19 6.9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand__name">Виза</span>
+      <span class="brand__sep" aria-hidden="true">/</span>
+      <span class="brand__meta">Согласование счетов студии «Полдень»</span>
+    </div>
+    <div class="topbar__tools">
+      <span class="demo-tag">Демо · счета и люди вымышлены</span>
+      <div class="role" role="group" aria-label="Роль в демонстрации">
+        <span class="role__label">Роль</span>
+        <button type="button" class="role__btn" data-role="dept" id="roleDept" aria-pressed="false">Руководитель отдела</button>
+        <button type="button" class="role__btn" data-role="dir" id="roleDir" aria-pressed="false">Директор</button>
+      </div>
+      <button type="button" class="btn-reset" id="resetBtn">Сбросить демо</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="panel queue" aria-labelledby="queueTitle">
+    <div class="queue__head">
+      <div>
+        <p class="eyebrow">Реестр студии</p>
+        <h1 id="queueTitle">Очередь документов</h1>
+      </div>
+      <button type="button" class="btn-new" id="newBtn">+ Новый счёт</button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Разделы очереди">
+      <button type="button" role="tab" class="tab is-active" id="tabQueue" data-tab="queue" aria-selected="true">Очередь <span class="tab__count" id="queueCount">0</span></button>
+      <button type="button" role="tab" class="tab" id="tabJournal" data-tab="journal" aria-selected="false">Журнал <span class="tab__count" id="journalCount">0</span></button>
+    </div>
+
+    <div id="queuePane">
+      <div class="filters" id="filters" role="group" aria-label="Фильтр по статусу"></div>
+      <ul class="inv-list" id="invList" aria-label="Список счетов"></ul>
+    </div>
+
+    <div id="journalPane" hidden>
+      <p class="journal__hint">Каждое действие в демо записывается сюда: подача, согласование, передача директору, отказ с причиной.</p>
+      <ol class="journal" id="journalList"></ol>
+    </div>
+  </section>
+
+  <section class="panel card" id="card" tabindex="-1" aria-label="Карточка счёта"></section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" id="modalBackdrop"></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">Подача документа</p>
+        <h2 id="modalTitle">Новый счёт</h2>
+      </div>
+      <button type="button" class="icon-btn" id="modalClose" aria-label="Закрыть окно">×</button>
+    </div>
+    <form id="newForm" novalidate>
+      <div class="form-grid">
+        <label class="field">
+          <span class="field__label">Номер счёта</span>
+          <input id="fNumber" name="number" type="text" autocomplete="off" placeholder="Например, 128-Н" maxlength="32">
+        </label>
+        <label class="field">
+          <span class="field__label">Поставщик</span>
+          <input id="fSupplier" name="supplier" type="text" autocomplete="off" placeholder="ООО «Фотон-Медиа»" maxlength="80">
+        </label>
+        <label class="field">
+          <span class="field__label">Сумма, ₽</span>
+          <input id="fAmount" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="74 000" maxlength="15">
+        </label>
+        <label class="field field--wide">
+          <span class="field__label">Назначение</span>
+          <input id="fPurpose" name="purpose" type="text" autocomplete="off" placeholder="Съёмка и монтаж промо-ролика" maxlength="120">
+        </label>
+      </div>
+      <div class="form-route" id="formRoute" aria-live="polite">
+        <span class="form-route__label">Маршрут</span>
+        <span class="form-route__text" id="formRouteText">Укажите сумму — покажем этапы согласования</span>
+      </div>
+      <p class="form-dup" id="formDup" hidden></p>
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="cancelBtn">Отмена</button>
+        <button type="submit" class="btn btn--primary" id="submitBtn">Отправить на согласование</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

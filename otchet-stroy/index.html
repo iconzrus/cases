@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ход работ — отчёты с объекта (демо)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="9" fill="#e2701f"/>
+      <rect x="10" y="9" width="20" height="22" rx="2.5" fill="#fffdf9"/>
+      <path d="M14 15h12M14 20h12M14 25h7" stroke="#363c2f" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="brand__txt">
+      <div class="brand__name">Ход работ <span class="tag-demo">Демо</span></div>
+      <div class="brand__sub">Отчёты с объекта · локальная имитация бота, без подключения к Telegram</div>
+    </div>
+  </div>
+
+  <div class="weeknav" aria-label="Выбранная неделя">
+    <button id="prevWeek" type="button" class="iconbtn" aria-label="Предыдущая неделя">←</button>
+    <div class="weeknav__cur">
+      <span class="weeknav__label">Неделя</span>
+      <b id="weekRange">14–20 декабря 2026</b>
+    </div>
+    <button id="nextWeek" type="button" class="iconbtn" aria-label="Следующая неделя">→</button>
+  </div>
+
+  <div class="top__actions">
+    <button id="openPreview" type="button" class="btn btn--ghost">Предпросмотр A4</button>
+    <button id="downloadPdf" type="button" class="btn btn--primary">Скачать PDF</button>
+    <button id="reset" type="button" class="btn btn--ghost">Сброс демо</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="journal" aria-label="Журнал недели">
+    <div class="journal__head">
+      <div class="journal__title">
+        <div class="eyebrow">Журнал объекта</div>
+        <h1>Квартира 54 м² · ремонт под ключ</h1>
+        <div class="objmeta">Объект «Демо» · вымышленные данные и отчёты</div>
+      </div>
+      <div class="stats" aria-label="Итоги недели">
+        <div class="stat"><span class="stat__k">Отчётов</span><span class="stat__v"><b id="statReports">0</b><i> из 7</i></span></div>
+        <div class="stat"><span class="stat__k">Фото</span><span class="stat__v"><b id="statPhotos">0</b></span></div>
+        <div class="stat stat--warn"><span class="stat__k">Без фото</span><span class="stat__v"><b id="statNoPhoto">0</b></span></div>
+        <div class="stat"><span class="stat__k">Без отчёта</span><span class="stat__v"><b id="statEmpty">0</b></span></div>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Фильтр дней">
+      <button type="button" class="chip is-active" data-filter="all">Все дни <b id="cntAll">7</b></button>
+      <button type="button" class="chip" data-filter="photo">С фото <b id="cntPhoto">0</b></button>
+      <button type="button" class="chip chip--warn" data-filter="nophoto">Без фото <b id="cntNoPhoto">0</b></button>
+      <button type="button" class="chip" data-filter="empty">Без отчёта <b id="cntEmpty">0</b></button>
+    </div>
+
+    <div id="warning" class="warn" hidden></div>
+    <ol class="days" id="days"></ol>
+  </section>
+
+  <aside class="chat" aria-label="Бот отчётов">
+    <div class="chat__head">
+      <div class="chat__ava" aria-hidden="true">Х</div>
+      <div class="chat__who">
+        <div class="chat__name">Бот «Ход работ»</div>
+        <div class="chat__status">имитация переписки · демо, Telegram не подключён</div>
+      </div>
+    </div>
+
+    <div class="chat__log" id="chatLog" aria-live="polite"></div>
+
+    <div class="chat__composer">
+      <button id="openForm" type="button" class="btn btn--primary btn--wide">Добавить отчёт</button>
+      <form id="reportForm" hidden novalidate>
+        <div class="form__row">
+          <label for="fDate">Дата отчёта</label>
+          <select id="fDate"></select>
+        </div>
+        <div class="form__row">
+          <label for="fText">Что сделано за день</label>
+          <textarea id="fText" rows="3" maxlength="220" placeholder="Коротко: работы, материалы, замечания"></textarea>
+          <div class="counter"><span id="fCount">0</span> / 220 знаков</div>
+        </div>
+        <div class="form__row">
+          <label for="fPhoto">Фото <span class="opt">необязательно</span></label>
+          <input id="fPhoto" type="file" accept="image/*">
+          <div class="form__hint" id="fPhotoInfo">Без фото отчёт попадёт в журнал и PDF с пометкой «без фото».</div>
+        </div>
+        <div id="formMsg" class="form__msg" role="alert" hidden></div>
+        <div class="form__actions">
+          <button type="submit" id="fSend" class="btn btn--primary">Отправить отчёт</button>
+          <button type="button" id="fCancel" class="btn btn--ghost">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+</main>
+
+<div id="previewModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div>
+        <div class="eyebrow">Предпросмотр листа</div>
+        <h2 id="previewTitle">PDF недели · один лист A4</h2>
+      </div>
+      <div class="modal__actions">
+        <button id="modalDownload" type="button" class="btn btn--primary">Скачать PDF</button>
+        <button id="modalClose" type="button" class="btn btn--ghost">Закрыть</button>
+      </div>
+    </div>
+    <div class="modal__sheet" id="previewSheet"></div>
+  </div>
+</div>
+
+<script src="photo-data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
