@@ -154,7 +154,7 @@
   };
 
   var VIDEOS = {
-    'orbita': 'media/auto/orbita.mp4',
+    'orbita': 'media/auto/orbita.mp4?v=2',
     'ozon-pribyl': 'media/auto/ozon-pribyl.mp4',
     'dostup-v-kanal': 'media/auto/dostup-v-kanal.mp4',
     'razbor-zayavok-ii': 'media/auto/razbor-zayavok-ii.mp4'
@@ -185,7 +185,7 @@
         cc.kind = 'captions';
         cc.label = 'Русский';
         cc.srclang = 'ru';
-        cc.src = 'media/auto/orbita.vtt';
+        cc.src = 'media/auto/orbita.vtt?v=2';
         video.appendChild(cc);
         video.setAttribute('aria-label', 'Орбита. Как директор проверяет обещания клиентам');
       }
