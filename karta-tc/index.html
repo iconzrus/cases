@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галерея — помещения на продажу</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#selection">К содержанию</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="4" fill="#172d2b"/>
+        <path d="M8 23V9h4v10h6v4H8z" fill="#f7f5ef"/>
+        <path d="M19 9h5v7h-5z" fill="#ffbd47"/>
+      </svg>
+      <span class="brand__name">Галерея</span>
+      <span class="brand__meta">торговые помещения · 1 этаж</span>
+    </div>
+    <nav class="modes" aria-label="Режим страницы">
+      <button type="button" class="mode is-active" id="tabSelect" aria-pressed="true">Подбор</button>
+      <button type="button" class="mode" id="editor" aria-pressed="false">Загрузка</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="pageTitle">
+    <div class="intro__head">
+      <h1 id="pageTitle">Помещения на продажу</h1>
+      <p class="intro__lead">Выберите помещение на плане, чтобы узнать цену, площадь и кто его арендует.</p>
+    </div>
+
+    <form class="filters" id="filters" aria-label="Фильтры подбора" onsubmit="return false">
+      <div class="filters__group">
+        <span class="filters__label">Площадь</span>
+        <button type="button" class="chip" id="small" aria-pressed="false">до 50 м²</button>
+      </div>
+      <div class="filters__group">
+        <span class="filters__label">Цена, до</span>
+        <input type="range" id="price" min="0" max="21000000" step="100000" value="21000000" aria-label="Максимальная цена">
+        <output class="filters__out" id="priceOut" for="price">21 000 000 ₽</output>
+      </div>
+      <div class="filters__group">
+        <label class="filters__label" for="tenant">Арендатор</label>
+        <select id="tenant">
+          <option value="all">любой</option>
+          <option value="yes">есть арендатор</option>
+          <option value="no">без арендатора</option>
+        </select>
+      </div>
+      <div class="filters__group filters__group--end">
+        <span class="count" id="count" aria-live="polite">Найдено: 12 из 12</span>
+        <button type="button" class="reset" id="reset">Сбросить</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="board" id="selection" aria-label="План этажа и выбранный лот">
+    <article class="plan-card">
+      <div class="plan-head">
+        <h2 class="plan-title">План 1 этажа</h2>
+        <span class="plan-note">секции 101–112</span>
+      </div>
+      <div class="plan-stage" id="planStage">
+        <svg id="plan" class="plan" viewBox="0 0 800 520" role="group" aria-label="Интерактивная планировка этажа">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#f1eee5"/>
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#cfc8b7" stroke-width="1.6"/>
+            </pattern>
+            <pattern id="esc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="7" fill="#172d2b"/>
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#ffbd47" stroke-width="1.4"/>
+            </pattern>
+          </defs>
+          <!-- здание и общий проход -->
+          <path class="shell" d="M48 24H752L776 48V472L752 496H48L24 472V48Z"/>
+          <rect class="corridor" x="30" y="232" width="740" height="56" rx="3"/>
+          <line class="corridor__axis" x1="64" y1="260" x2="336" y2="260"/>
+          <line class="corridor__axis" x1="464" y1="260" x2="736" y2="260"/>
+          <!-- эскалатор -->
+          <g class="escalator" aria-hidden="true">
+            <rect x="352" y="240" width="96" height="40" rx="6" fill="url(#esc)" stroke="#172d2b" stroke-width="1.5"/>
+            <path d="M396 250l9 10-9 10" fill="none" stroke="#f7f5ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text class="svg-label" x="460" y="265">эскалатор</text>
+          <!-- колонны -->
+          <g class="cols" aria-hidden="true">
+            <rect x="166" y="227" width="6" height="6"/><rect x="328" y="227" width="6" height="6"/>
+            <rect x="466" y="227" width="6" height="6"/><rect x="628" y="227" width="6" height="6"/>
+            <rect x="166" y="287" width="6" height="6"/><rect x="328" y="287" width="6" height="6"/>
+            <rect x="466" y="287" width="6" height="6"/><rect x="628" y="287" width="6" height="6"/>
+          </g>
+          <!-- входы -->
+          <g class="doors" aria-hidden="true">
+            <path d="M4 260l16-10v20z"/><rect x="24" y="238" width="8" height="44" class="door-gap"/>
+            <path d="M796 260l-16-10v20z"/><rect x="768" y="238" width="8" height="44" class="door-gap"/>
+          </g>
+          <text class="svg-label" x="64" y="265">вход</text>
+          <text class="svg-label" x="736" y="265" text-anchor="end">вход</text>
+          <!-- секции -->
+          <g id="lots"></g>
+        </svg>
+        <div class="plan-empty" id="planEmpty" hidden>
+          <p>По выбранным условиям помещений нет.</p>
+          <button type="button" class="empty-reset" data-reset>Сбросить фильтры</button>
+        </div>
+      </div>
+      <ul class="legend" aria-label="Легенда плана">
+        <li><span class="sw sw--free"></span>свободно</li>
+        <li><span class="sw sw--busy"></span>с арендатором</li>
+        <li><span class="sw sw--sel"></span>выбрано</li>
+        <li><span class="sw sw--dim"></span>скрыто фильтром</li>
+        <li><span class="sw sw--esc"></span>эскалатор, колонны, входы</li>
+      </ul>
+    </article>
+
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+  <section class="list-wrap" id="listWrap" aria-labelledby="listTitle">
+    <div class="list-head">
+      <h2 id="listTitle">Сравнение помещений</h2>
+      <span class="list-hint">нажмите строку, чтобы выбрать секцию на плане</span>
+    </div>
+    <div class="table-scroll">
+      <table class="lots-table">
+        <thead>
+          <tr>
+            <th scope="col">Секция</th>
+            <th scope="col">Площадь</th>
+            <th scope="col">Цена</th>
+            <th scope="col" class="col-ppm">За м²</th>
+            <th scope="col">Арендатор</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="list-empty" id="listEmpty" hidden>Ничего не найдено. <button type="button" class="empty-reset" data-reset>Сбросить фильтры</button></p>
+  </section>
+
+  <section class="editor" id="editorPanel" hidden aria-labelledby="editorTitle">
+    <div class="editor-head">
+      <div>
+        <h2 id="editorTitle">Редактор данных</h2>
+        <p class="editor-lead">Скачайте образец .xlsx и заполните его для секций 101–112. На план попадут только строки без ошибок. Изменения видны в этой вкладке до перезагрузки страницы.</p>
+      </div>
+      <div class="editor-actions">
+        <a class="btn btn--ghost" href="sample.xlsx" download="sample.xlsx">Скачать образец</a>
+        <label class="btn btn--solid" for="upload">Загрузить файл</label>
+        <input type="file" id="upload" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden">
+        <button type="button" class="btn btn--ghost" id="restore">Вернуться к образцу</button>
+      </div>
+    </div>
+    <p class="editor-status" id="editorStatus" role="status">Данные из образца sample.xlsx.</p>
+    <div class="editor-grid">
+      <div class="editor-box">
+        <h3>Ошибки в файле <span class="badge" id="errCount">0</span></h3>
+        <ul class="report" id="report"></ul>
+      </div>
+      <div class="editor-box">
+        <h3>Принятые помещения <span class="badge badge--ok" id="okCount">0</span></h3>
+        <ul class="report report--ok" id="accepted"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>Галерея · демонстрационный проект, данные вымышлены</span>
+    <span>План и интерфейс свёрстаны кодом</span>
+  </div>
+</footer>
+
+<script src="excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
