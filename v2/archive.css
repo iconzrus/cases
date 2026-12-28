@@ -127,3 +127,18 @@ body.wk2-page .arc-hero .wk3-tab{color:#16100e}
  .arc-hero::before{background-position:56% center}
  .arc-hero::after{background:linear-gradient(90deg,#ee682c 20%,#ed662af5 49%,transparent 80%),linear-gradient(#ec6529 0%,#ec6529e6 18%,transparent 32%,transparent 46%,#ec6529 65%)}
 }
+
+.auto-dlg-bar{align-items:center;gap:10px}
+#gallery-title{margin-right:auto;font-size:clamp(15px,1.6vw,21px);line-height:1.2}
+#gallery-zoom{color:white;background:transparent;border:1px solid #ffffff66}
+#gallery-zoom[hidden]{display:none}
+.auto-dlg .auto-dlg-scroll img{min-width:0;width:100%;height:auto;aspect-ratio:auto}
+.auto-dlg .expanded .auto-dlg-scroll{overflow:auto;overscroll-behavior-x:contain}
+.auto-dlg .expanded .auto-dlg-scroll img{width:max(960px,150%);max-width:none}
+@media(max-width:690px){
+ .auto-dlg-bar{gap:6px;flex-wrap:wrap;justify-content:space-between}
+ #gallery-title{font-size:15px;flex-basis:100%}
+ .auto-dlg .auto-dlg-close{padding-inline:14px;font-size:14px}
+}
+
+.wk2-page .case-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}

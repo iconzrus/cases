@@ -13,7 +13,7 @@
   if (!q || !tabs.length) return;
 
   var items = Array.prototype.slice.call(doc.querySelectorAll(
-    '.wk2-card, #wk2-video, .wk2-podcast, .wk2-reels:not(.wk3-films), #final-reels figure, #wk2-mini .wk2-case'
+    '.wk2-card, #wk2-video, .wk2-reels:not(.wk3-films), #final-reels figure, #wk2-mini .wk2-case'
   )).filter(function (el) {
     return !el.closest('#dlg, #auto-dlg');
   });
@@ -54,7 +54,7 @@
 
   function catOf(el) {
     if (el.closest('.wk2-mini-sec')) return 'mini';
-    if (el.matches('.wk2-reels, .wk2-podcast, #wk2-video, #final-reels figure')) return 'video';
+    if (el.matches('.wk2-reels, #wk2-video, #final-reels figure')) return 'video';
     if (el.closest('.wk2-auto') || el.closest('.wk3-featured')) return 'auto';
     if (el.closest('.wk2-sites')) return 'sites';
     return 'auto';
@@ -134,6 +134,7 @@
       mini.hidden = miniHidden;
     }
 
+    doc.getElementById('movies').hidden = !data.some(rec => rec.cat === 'video' && !rec.el.hidden);
     var films = doc.querySelector('.wk3-films');
     if (films) films.hidden = !films.querySelector('figure:not([hidden])');
     if (countEl) countEl.textContent = String(shown);

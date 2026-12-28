@@ -1,6 +1,9 @@
 /* Диалог «Посмотреть экраны»: 4 полных экрана подряд, картинки грузятся только при открытии */
 (function () {
   var CAPS = {
+    'case-ceny': ['Зелёным отмечена самая низкая цена. Внизу видно, где цена изменилась за сутки.'],
+    'case-amocrm': ['Слева три заявки с сайта, справа уведомления о создании и обновлении сделок.'],
+    'case-sverka': ['Четыре неоплаченных счёта и два платежа без счёта вынесены в сводку.'],
     'orbita': [
       'Демо на вымышленных данных. Из шести покупателей трое ждут монтаж за пять дней. 1,35 млн ₽ — сумма двух открытых сделок.',
       'Покупатель ждёт готовый склад. В его карточке можно сравнить обещание из рекламы с регламентом.',
@@ -163,13 +166,20 @@
   var dlg = document.getElementById('auto-dlg');
   if (!dlg) return;
   var body = dlg.querySelector('.auto-dlg-body');
-  var closeBtn = dlg.querySelector('.auto-dlg-close');
+  var closeBtn = dlg.querySelector('.auto-dlg-close:not(#gallery-zoom)');
   var lastTrigger = null;
   var currentKey = null;
 
   function render(key) {
-    if (currentKey === key) return;
+    if (currentKey === key && dlg.open) return;
     currentKey = key;
+    var source = lastTrigger && lastTrigger.closest('.wk2-card');
+    var title = source && source.querySelector('h3');
+    document.getElementById('gallery-title').textContent = title ? title.textContent : 'Экраны проекта';
+    body.classList.remove('expanded');
+    zoom.hidden = key === 'orbita';
+    zoom.setAttribute('aria-pressed', 'false');
+    zoom.textContent = 'Увеличить';
     body.innerHTML = '';
     if (key === 'orbita') {
       var demoBar = document.createElement('div');
@@ -225,14 +235,14 @@
       body.appendChild(intro);
     }
     var caps = CAPS[key] || [];
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < caps.length; i++) {
       var fig = document.createElement('figure');
       fig.className = 'auto-dlg-fig';
       var sc = document.createElement('div');
       sc.className = 'auto-dlg-scroll';
       var img = document.createElement('img');
       var png = key === 'orbita';
-      img.src = 'media/auto/' + key + '-' + (i + 1) + (png ? '.png' : '.webp');
+      img.src = key.startsWith('case-') ? 'media/' + key + '.webp' : 'media/auto/' + key + '-' + (i + 1) + (png ? '.png' : '.webp');
       img.width = png ? 1440 : 1920;
       img.height = png ? 900 : 1200;
       img.alt = caps[i] || '';
@@ -281,6 +291,17 @@
     dlg.showModal();
   });
 
+  var zoom = document.getElementById('gallery-zoom');
+  zoom.addEventListener('click', function () {
+    var panels = Array.from(body.querySelectorAll('.auto-dlg-scroll'));
+    var current = panels.find(el => el.getBoundingClientRect().bottom > body.getBoundingClientRect().top);
+    var top = current && current.getBoundingClientRect().top;
+    var large = body.classList.toggle('expanded');
+    zoom.setAttribute('aria-pressed', String(large));
+    zoom.textContent = large ? 'Целиком' : 'Увеличить';
+    if (current) body.scrollTop += current.getBoundingClientRect().top - top;
+  });
+
   function openOrbitaFromHash() {
     if (location.hash !== '#orbita') return;
     var t = document.querySelector('a.auto-open[data-key="orbita"]');
@@ -297,6 +318,7 @@
     if (e.target === dlg) close();
   });
   dlg.addEventListener('close', function () {
+    if (dlg.open) return;
     var v = body.querySelector('video');
     if (v) v.pause();
     body.innerHTML = '';
