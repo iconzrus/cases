@@ -529,7 +529,7 @@
 }
 @media(min-width:761px){.story .intro-h{font-size:clamp(50px,7.45vw,144px);line-height:1}.story .intro-star{order:3}}
 @media(prefers-reduced-motion:reduce){.lens::before{animation:none;opacity:.17}}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
 @media(max-width:380px) and (max-height:670px){.sky-stage{min-height:646px}.sky-stage .sky-ctrl{bottom:calc(100% - 12px)}}
 
 .spread-acts button.tlink{background:transparent;color:white;cursor:pointer;border:none;font-family:inherit;padding:0;min-height:44px}

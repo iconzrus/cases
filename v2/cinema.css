@@ -87,4 +87,7 @@
  #video.cinema .cine-play:hover .cine-disc{transform:none}
 }
 @media(max-width:365px){.v2cta{display:none}}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes page-arrive{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{animation:page-arrive .32s ease-out}
+}

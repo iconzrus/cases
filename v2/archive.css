@@ -117,7 +117,10 @@ body.wk2-page .arc-hero .wk3-ico{z-index:1;pointer-events:none}
 }
 @media(max-width:460px){.v2nav a:nth-child(2){display:none}}
 @media(max-width:365px){.v2cta{display:none}.v2nav{font-size:13px;gap:10px}}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes page-arrive{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{animation:page-arrive .32s ease-out}
+}
 body.wk2-page .arc-hero .v2bar :is(.v2brand,.v2nav a){color:#100d0b}
 body.wk2-page .arc-hero .wk3-tab{color:#16100e}
 @media(max-width:1100px){
