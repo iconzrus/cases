@@ -551,3 +551,15 @@
  #auto .spread--orbit .spread-shade{background:linear-gradient(180deg,#030622ed,#060f36bd 40%,#070e3440 83%)}
  #auto .spread-media{width:min(100%,62svh);justify-self:center}
 }
+
+/* Native-size glass detail shares the base plate’s cover crop and camera. */
+.sky-layer.with-optic::after{
+  content:"";position:absolute;pointer-events:none;
+  left:var(--optic-x);top:var(--optic-y);width:1586px;height:992px;
+  background:url("v2/optic.webp") center/contain no-repeat;
+  transform-origin:0 0;will-change:transform;
+  transform:scale3d(var(--optic-scale),var(--optic-scale),1) translate3d(-847px,-479px,0);
+  mask-image:radial-gradient(ellipse 49% 50% at 50% 50%,#000 64%,#000d 77%,transparent 100%);
+}
+
+.runway.fl-fly .lens::before{animation:none;opacity:0.06}

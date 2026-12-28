@@ -60,7 +60,9 @@
 
     function cssUrl(src) { return 'url("' + String(src).replace(/"/g, '\\"') + '")'; }
     function setLayerImg(layer, src) {
-      if (layer && src) layer.style.setProperty('--sky-img', cssUrl(src));
+      if (!layer || !src) return;
+      layer.style.setProperty('--sky-img', cssUrl(src));
+      layer.classList.toggle('with-optic', src === INTRO.img);
     }
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
@@ -83,6 +85,10 @@
       var pos = getComputedStyle(layerA);
       lens.style.left = (unit * 2 * .689 + (w - unit*2) * parseFloat(pos.backgroundPositionX) / 100) + 'px';
       lens.style.top = (unit * .403 + (h - unit) * parseFloat(pos.backgroundPositionY) / 100) + 'px';
+      // Macro plate: 1586x992, optical centre (847,479); 398px wide in sky.webp.
+      bg.style.setProperty('--optic-x', lens.style.left);
+      bg.style.setProperty('--optic-y', lens.style.top);
+      bg.style.setProperty('--optic-scale', (398 * unit / (887 * 1586)).toFixed(6));
     }
     new ResizeObserver(placeLens).observe(bg);
     placeLens();

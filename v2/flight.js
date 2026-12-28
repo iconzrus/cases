@@ -38,8 +38,7 @@
   }
 
   /* timeline: normalised progress p over the runway scroll range [0,1] */
-  var SCALE_MAX = 11;    /* exponential zoom 1 -> ~11 */
-  var SCALE_CAP = 12;    /* hard cap for compositing cost */
+  var SCALE_MAX = 11;    /* drive curve, softened to <6x at the pupil */
   var ZOOM_END = 0.80;   /* zoom reaches max when the iris covers the stage */
   var FOCUS_END = 0.52;  /* lens centre arrives at the viewport centre */
   var IRIS_IN = 0.39;
@@ -231,7 +230,8 @@
       /* 3. camera: exponential zoom to the real lens centre, then keep it centred */
       var tgt = lensTarget();
       var S = Math.pow(SCALE_MAX, clamp(p / ZOOM_END, 0, 1));
-      if (S > SCALE_CAP) S = SCALE_CAP;
+      // Ease into the optical limit while the iris takes over the frame.
+      if (S > 3.3) S = 3.3 + 2.65 * (1 - Math.exp(-(S - 3.3) / 2.65));
       var kf = smooth(clamp(p / FOCUS_END, 0, 1));
       var Lx = tgt.x + (W / 2 - tgt.x) * kf;
       var Ly = tgt.y + (H / 2 - tgt.y) * kf;
