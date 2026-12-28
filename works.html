@@ -20,30 +20,39 @@
 :root{--pad:clamp(20px,3.6vw,96px)}
 @media(min-aspect-ratio:22/10){:root{--pad:5.6vw}}
 html{overflow-x:clip}
-body{background:#0c1418;color:#f2f5f6;font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#0a1230;color:#f7f8fb;font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wk2-card .try-desk{display:inline-flex;align-items:center;align-self:flex-start;min-height:48px;margin-top:12px;padding:0 clamp(18px,1.6vw,26px);border-radius:2px;background:#c4f558;color:#103b31;font-weight:700;font-size:clamp(16px,1.1vw,20px);line-height:1.2;letter-spacing:-.01em;text-decoration:none;transition:background-color .18s,transform .18s}
-.wk2-card .try-desk:hover{background:#d5ff74}
+.wk2-card .try-desk{display:inline-flex;align-items:center;align-self:flex-start;min-height:52px;margin-top:12px;padding:0 clamp(20px,1.7vw,30px);border-radius:999px;background:#134eef;color:#fff;font-weight:700;font-size:clamp(16px,1.1vw,20px);line-height:1.2;letter-spacing:-.01em;text-decoration:none;box-shadow:0 12px 28px rgba(8,20,80,.35);transition:background-color .18s,transform .18s}
+.wk2-card .try-desk:hover{background:#2a63ff}
 .wk2-card .try-desk:active{transform:translateY(1px)}
-.wk2-card .try-desk:focus-visible{outline-color:#c4f558}
-.auto-dlg .try-desk:focus-visible{outline:3px solid #103b31;outline-offset:3px}
+.wk2-card .try-desk:focus-visible{outline-color:#fff}
+.auto-dlg .try-desk:focus-visible{outline:3px solid #134eef;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="css/page.css?v=4">
 <link rel="stylesheet" href="css/showcase.css?v=3">
 <link rel="stylesheet" href="css/works.css?v=6">
 <link rel="stylesheet" href="css/auto.css?v=2">
 <link rel="stylesheet" href="css/finder34.css?v=1">
+<link rel="stylesheet" href="v2/archive.css?v=1">
 </head><body class="arc-body wk2-page"><main id="top">
-<header class="top wk2-top"><a href="index.html">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="#wk2-auto-h">Автоматизация</a><a href="index.html#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="index.html#prices">Цены</a></nav></header>
+<div class="arc-hero">
+<header class="v2bar">
+<a class="v2brand" href="index.html" aria-label="Юрий Бишель — на главную">
+<svg class="v2sun" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20.6 12h2.6M19.45 16.3l2.25 1.3M16.3 19.45l1.3 2.25M12 20.6v2.6M7.7 19.45l-1.3 2.25M4.55 16.3l-2.25 1.3M3.4 12H.8M4.55 7.7 2.3 6.4M7.7 4.55 6.4 2.3M12 3.4V.8M16.3 4.55l1.3-2.25M19.45 7.7l2.25-1.3"/></svg>
+<span>Юрий Бишель</span>
+</a>
+<nav class="v2nav" aria-label="Разделы сайта"><a href="#wk2-auto-h">Автоматизация</a><a href="index.html#works">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="index.html#prices">Цены</a></nav>
+<a class="v2cta" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить проект <span aria-hidden="true">↗</span></a>
+</header>
 <header class="wk3-head">
 <h1 class="wk2-h1">Работы<span class="wk3-count" id="wk3-count" aria-hidden="true"></span></h1>
-<p class="wk3-lead">Выберите задачу или откройте демо, чтобы попробовать сервис на тестовых данных.</p>
+<p class="wk3-lead">Выберите задачу или попробуйте демо на тестовых данных.</p>
 </header>
 <section class="wk3-bar" aria-label="Поиск и разделы работ">
 <div class="wk3-search">
 <label class="wk3-sr" for="wk3-q">Поиск по работам</label>
 <svg class="wk3-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-<input id="wk3-q" class="wk3-input" type="search" placeholder="Поиск по задаче, например 1С" autocomplete="off" spellcheck="false" enterkeyhint="search">
+<input id="wk3-q" class="wk3-input" type="search" placeholder="Поиск по задаче" autocomplete="off" spellcheck="false" enterkeyhint="search">
 <button type="button" class="wk3-clear" id="wk3-clear" aria-label="Очистить поиск" hidden>×</button>
 </div>
 <div class="wk3-tabs" role="group" aria-label="Разделы работ">
@@ -57,6 +66,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <p class="wk3-status" id="wk3-status" role="status" aria-live="polite"></p>
 </section>
+</div>
 <div class="wk3-empty" id="wk3-empty" hidden>
 <p>Ничего не нашлось. Попробуйте другое слово или сбросьте фильтр.</p>
 <button type="button" class="wk3-reset" id="wk3-reset">Показать все работы</button>

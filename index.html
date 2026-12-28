@@ -11,176 +11,222 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Юрий Бишель: сайты, боты и автоматизация">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://iconzrus.github.io/cases/"><title>Юрий Бишель: сайты, боты и автоматизация</title><style>
-@font-face{font-family:T;src:url(fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%}
-:root{--bgA:#be4520;--bgB:#668ca4;--pad:clamp(20px,3.6vw,96px)}
-@media(min-aspect-ratio:22/10){:root{--pad:5.6vw}}
-*{box-sizing:border-box;margin:0}
-html{overflow-x:clip}
-a{color:inherit;text-decoration:none}
-body{background:var(--bgA);color:#0d0706;font-family:T,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.stage{position:relative}
-.gl{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none}
-.sc{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;padding:0 var(--pad);background:var(--bgA)}
-.sc.b{background:var(--bgB);color:#fff}
-.shot{position:absolute;inset:0;z-index:0}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sc.a .shot img{object-position:34% 30%}
-.sc.b .shot img{object-position:46% 35%}
-.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:flex-start;gap:clamp(24px,4vw,72px);padding:clamp(20px,3.4vh,40px) var(--pad);font-weight:600;font-size:clamp(16px,1.15vw,22px);color:#0d0706}
-.on-b .top{color:#fff;justify-content:space-between}
-nav{display:flex;gap:1.8em}
-nav a{padding:.5em 0;margin:-.5em 0}
-.t{position:relative;z-index:2;transform-origin:0 0;margin:auto 0 clamp(32px,8vh,96px)}
-h1{font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;line-height:.84;font-size:clamp(68px,min(9.6vw,21vh),250px)}
-h2{font-weight:420;font-stretch:120%;letter-spacing:-.045em;line-height:.98;font-size:clamp(34px,min(4.7vw,11vh),112px)}
-p{font-weight:600;max-width:27em;margin:clamp(18px,3vh,34px) 0;font-size:clamp(17px,1.25vw,24px);line-height:1.42;text-wrap:pretty}
-.btn{display:inline-block;background:#0d0706;color:#fff;font-weight:700;font-size:clamp(17px,1.2vw,22px);padding:1.05em 1.6em;border-radius:99px;transition:transform .2s}
-.sc.b .btn{background:#e2492f}
-@media(min-aspect-ratio:4/5){.sc.b .t p{max-width:23em}}
-.btn:hover{transform:translateY(-2px)}
-a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-@media(max-aspect-ratio:4/5){
-.top{justify-content:space-between}
-.sc{padding-top:clamp(64px,10vh,104px)}
-.t{order:1;margin:2.5vh 0 0}
-p{margin:14px 0 18px}
-.shot{order:2;position:relative;inset:auto;flex:1;min-height:38svh;margin:12px calc(-1 * var(--pad)) 0}
-:root{--bgA:#c54a21}
-.sc.a .shot img{object-position:77% 40%}
-.shot img{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
-.sc.b .shot img{object-position:60% 60%}
-}
-.fly .flight{height:290vh}
-.fly .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
-.fly .sc{position:absolute;inset:0;height:100%;min-height:0}
-.fly .gl{display:block}
-.fly .sc.b{visibility:hidden}
-.fly.ready .gl{opacity:1}
-.fly.ready .shot{visibility:hidden}
-@media(max-aspect-ratio:4/5){.fly .flight{height:270vh}}
-#video .wk-avatars{position:relative;max-width:1920px;margin:clamp(48px,8vh,96px) auto 0;background:#080203;overflow:hidden}
-#video .wk-avatars > a{position:relative;display:block;color:#fff}
-#video .wk-avatars > a::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,#080203 0%,rgba(8,2,3,.88) 30%,rgba(8,2,3,.48) 55%,rgba(8,2,3,0) 78%)}
-#video .wk-avatars img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;transition:transform .3s}
-#video .wk-avatars > a:hover img{transform:scale(1.02)}
-#video .wk-avatars > a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
-#video .wk-avatars-copy{position:absolute;left:0;right:0;bottom:clamp(28px,5.2vh,64px);z-index:2;padding:0 var(--pad);display:flex;flex-direction:column;align-items:flex-start}
-#video .wk-avatars h3{margin:0 0 clamp(8px,1.4vh,14px);color:#fff;font-weight:700;font-size:clamp(44px,6.4vw,118px);line-height:.94;letter-spacing:-.03em}
-#video .wk-avatars-copy p{margin:0;color:#f1d9c8;font-weight:600;font-size:clamp(18px,1.6vw,32px);line-height:1.25;max-width:24em}
-@media(max-aspect-ratio:4/5){
-#video .wk-avatars{margin-top:clamp(36px,6vh,64px)}
-#video .wk-avatars > a::after{display:none}
-#video .wk-avatars-copy{position:relative;bottom:auto;padding:20px var(--pad) 44px}
-#video .wk-avatars h3{font-size:clamp(40px,12vw,64px)}
-}
-#auto .try-desk{display:inline-flex;align-items:center;align-self:flex-start;min-height:48px;margin-top:clamp(14px,1.6vw,22px);padding:0 clamp(18px,1.6vw,26px);border-radius:2px;background:#c4f558;color:#103b31;font-family:T,Arial,sans-serif;font-weight:700;font-size:clamp(16px,1.1vw,20px);line-height:1.2;letter-spacing:-.01em;text-decoration:none;transition:background-color .18s,transform .18s}
-@media(hover:hover){#auto .try-desk:hover{background:#d5ff74}}
-#auto .try-desk:active{transform:translateY(1px)}
-#auto .try-desk:focus-visible{outline-color:#f2f5f6}
+<link rel="canonical" href="https://iconzrus.github.io/cases/"><title>Юрий Бишель: сайты, боты и автоматизация</title>
+<style>
+@font-face{font-family:T;src:url(fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%;font-display:swap}
+:root{--ink:#10152c;--blue:#134eef;--orange:#ff5c21;--paper:#f7f8fb;--pad:clamp(20px,5vw,88px)}
 </style>
-<link rel="stylesheet" href="css/page.css?v=4">
-<link rel="stylesheet" href="css/gloss.css?v=2">
-<link rel="stylesheet" href="css/teplo.css?v=2">
-<link rel="stylesheet" href="css/krug.css?v=2">
-<link rel="stylesheet" href="css/showcase.css?v=3">
+<link rel="stylesheet" href="story.css?v=1">
 <link rel="stylesheet" href="css/shift.css?v=5">
-<link rel="stylesheet" href="css/refresh.css?v=1">
-<link rel="stylesheet" href="css/auto.css?v=2">
-<link rel="stylesheet" href="css/home34.css?v=1">
-</head><body><main id="top"><div class="flight"><div class="stage">
-<canvas class="gl" aria-hidden="true"></canvas>
-<div class="sc-b-fade" aria-hidden="true"></div>
-<header class="top"><a href="#top">Юрий Бишель</a><nav aria-label="Разделы сайта"><a href="#auto">Автоматизация</a><a href="works.html">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a class="top-cta" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать ↗</a></header>
-<section class="sc a"><div class="shot"><img src="img/portrait.webp" alt="Голова робота из чёрного стекла и хрома со светящимся глазом-объективом"></div><div class="t"><h1><span class="h1s1">Сайты,</span><br class="br1"> <span class="h1s2">боты</span><br class="br2"> <span class="h1s3">и</span><br class="br3"> <span class="h1s4">автоматизация</span></h1><p class="hero-lead">Связываю заявки с сайта, CRM и склад. Три года разрабатывал «Финуслуги» Московской биржи на Java.</p><div class="hero-acts"><a class="btn hero-main" href="works.html">Смотреть работы</a><a class="hero-second" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить задачу ↗</a></div></div></section>
-<section class="sc b"><div class="shot"><img src="img/beach.webp" alt="Красный робот-гигант наклонился на берегу к человеку с ноутбуком"></div><div class="t"><h2>Рутину —<br>роботу</h2><p>Заявка с сайта сама становится задачей, письмо из почты — сделкой в CRM, отчёт приходит по кнопке. Собираю такие цепочки под ваши таблицы, почту и сервисы.</p><a class="b-link" href="#auto">Попробуйте в деле <span aria-hidden="true">↓</span></a></div></section>
-</div></div>
-<section id="auto" aria-labelledby="auto-h">
-<h2 id="auto-h">Попробуйте в деле</h2>
-<p class="auto-sub">Два рабочих примера на тестовых данных. Откройте демо и пройдите сценарий сами, остальные сборки собраны в работах.</p>
-<nav class="auto-dirs" aria-label="Разделы работ по автоматизации">
-<a href="works.html#g-market"><span>Маркетплейсы и склад</span><span class="auto-dirs-arrow" aria-hidden="true">↗</span></a>
-<a href="works.html#g-crm"><span>Заявки, сайт и CRM</span><span class="auto-dirs-arrow" aria-hidden="true">↗</span></a>
-<a href="works.html#g-bots"><span>Боты и ИИ</span><span class="auto-dirs-arrow" aria-hidden="true">↗</span></a>
-<a href="works.html#g-money"><span>Деньги и документы</span><span class="auto-dirs-arrow" aria-hidden="true">↗</span></a>
-</nav>
-<div class="auto-grid">
-<article class="auto-card auto-card-big"><a class="auto-card-link auto-open" href="media/auto/orbita.mp4?v=2" data-key="orbita"><span class="auto-card-cover"><img src="media/auto/orbita-1.png" alt="Орбита: директор спрашивает, где реклама расходится с отгрузкой" width="1440" height="900" loading="lazy" decoding="async"></span><h3>Орбита · ИИ для директора</h3></a><p>Директор спрашивает, где реклама расходится с отгрузкой, и проверяет, что сделали продажи с маркетингом. Ответ в одном диалоге.</p><div class="auto-card-acts"><a class="try-desk" href="orbita/">Открыть демо ↗</a><a class="auto-card-more" href="works.html#orbita">Смотреть разбор</a></div></article>
-<article class="auto-card auto-card-big"><a class="auto-card-link" href="potok/"><span class="auto-card-cover"><img src="potok/cover.webp" alt="Поток: заказ поставщику на 40 позиций, две требуют замены" width="1440" height="900" loading="lazy" decoding="async"></span><h3>Поток · закупки без переписки</h3></a><p>Закупщик загружает 40 позиций из Excel и выбирает две замены. Директор согласует сумму, поставщик подтверждает заказ.</p><div class="auto-card-acts"><a class="try-desk" href="potok/demo/">Открыть демо ↗</a><a class="auto-card-more" href="works.html#potok">Смотреть разбор</a></div></article>
+<link rel="preload" href="v2/sky.webp" as="image">
+<link rel="stylesheet" href="stage.css">
+</head><body><main>
+<div class="sky-stage" id="top" data-sky-mode="intro">
+  <div class="sky-bg"><a class="lens" href="#shift" aria-label="Попробовать чат с роботом"><span>Чат с роботом ↓</span></a>
+    <div class="sky-layer sky-a" data-sky="layer-a"></div>
+    <div class="sky-layer sky-b" data-sky="layer-b"></div>
+  </div>
+  <div class="sky-tint" aria-hidden="true"></div>
+
+  <header class="sky-head">
+    <a class="sky-brand" href="#top" data-sky="reset" aria-label="Юрий Бишель — в начало">
+      <svg class="sky-sun" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M20.6 12h2.6M19.45 16.3l2.25 1.3M16.3 19.45l1.3 2.25M12 20.6v2.6M7.7 19.45l-1.3 2.25M4.55 16.3l-2.25 1.3M3.4 12H.8M4.55 7.7 2.3 6.4M7.7 4.55 6.4 2.3M12 3.4V.8M16.3 4.55l1.3-2.25M19.45 7.7l2.25-1.3"/>
+      </svg>
+      <span>Юрий Бишель</span>
+    </a>
+    <nav class="sky-nav" id="sky-nav" aria-label="Основная навигация">
+      <a href="works.html">Работы</a>
+      <a href="video/">Видео</a>
+      <a href="#prices">Цены</a>
+      <a href="#contact">Контакты</a>
+      <a class="sky-nav-cta" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить проект ↗</a>
+    </nav>
+    <a class="sky-cta" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить проект <span aria-hidden="true">↗</span></a>
+    <button class="sky-burger" type="button" aria-expanded="false" aria-controls="sky-nav">
+      <span class="sky-burger-txt">Меню</span>
+      <span class="sky-burger-ico" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <section class="sky-hero" data-sky="hero" aria-live="polite">
+    <p class="sky-kicker"><span class="sky-dot" aria-hidden="true"></span><span data-sky="label">Разработка и дизайн</span></p>
+    <h1 class="sky-title" data-sky="title">Сайты, боты<br>и ИИ-сервисы</h1>
+    <p class="sky-sub" data-sky="desc">Разрабатываю сервисы для бизнеса. От первой заявки на сайте до заказа у поставщика.</p>
+    <div class="sky-actions">
+      <a class="sky-btn" href="#auto" data-sky="primary"><span data-sky="primary-txt">Смотреть работы</span><span class="sky-btn-ico" data-sky="primary-ico" aria-hidden="true">↓</span></a>
+      <a class="sky-play" href="video/" data-sky="secondary">
+        <span class="sky-play-ico" aria-hidden="true">
+          <svg class="sky-ico-play" viewBox="0 0 24 24" width="18" height="18"><path d="M9 5.6v12.8L19.6 12z" fill="currentColor"/></svg>
+          <svg class="sky-ico-back" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+        </span>
+        <span data-sky="secondary-txt">Видео</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="sky-foot">
+    <p class="sky-foot-label">Избранные проекты</p>
+    <div class="sky-rail">
+      <ul class="sky-strip" data-sky="strip">
+        <li class="sky-item">
+          <button class="sky-thumb" type="button" data-index="0" data-title="Орбита" data-label="ИИ для бизнеса · Демо" data-desc="Директор сверяет обещания рекламы с регламентом и ставит задачи двум отделам в одном диалоге." data-href="orbita/" data-img="v2/orbit.webp" aria-pressed="false">
+            <img src="v2/orbit.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <span class="sky-thumb-title">Орбита</span>
+          </button>
+          <a class="sky-thumb-go" href="orbita/" aria-label="Открыть демо: Орбита"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
+        </li>
+        <li class="sky-item">
+          <button class="sky-thumb" type="button" data-index="1" data-title="Поток" data-label="Закупки · Демо" data-desc="Загрузите заказ из Excel, выберите замену и согласуйте закупку у поставщика." data-href="potok/demo/" data-img="v2/flow.webp" aria-pressed="false">
+            <img src="v2/flow.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <span class="sky-thumb-title">Поток</span>
+          </button>
+          <a class="sky-thumb-go" href="potok/demo/" aria-label="Открыть демо: Поток"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
+        </li>
+        <li class="sky-item">
+          <button class="sky-thumb" type="button" data-index="2" data-title="Тёплый контур" data-label="Сайт · Демо" data-desc="Осмотрите дом через тепловизор и рассчитайте стоимость строительства." data-href="teplo/" data-img="teplo/night.webp" aria-pressed="false">
+            <img src="teplo/night.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <span class="sky-thumb-title">Тёплый контур</span>
+          </button>
+          <a class="sky-thumb-go" href="teplo/" aria-label="Открыть демо: Тёплый контур"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
+        </li>
+        <li class="sky-item">
+          <button class="sky-thumb" type="button" data-index="3" data-title="Мафия" data-label="Видео · Заказ" data-desc="Интро для игры с говорящим персонажем. От выхода из лифта до первой реплики за 87 секунд." data-href="works.html#wk2-video" data-img="reels/mafia.jpg" aria-pressed="false">
+            <img src="reels/mafia.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <span class="sky-thumb-title">Мафия</span>
+          </button>
+          <a class="sky-thumb-go" href="works.html#wk2-video" aria-label="Открыть кейс: Мафия"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
+        </li>
+      </ul>
+      <div class="sky-ctrl">
+        <button class="sky-arrow" type="button" data-sky="prev" aria-label="Предыдущий проект"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button>
+        <span class="sky-count" data-sky="count" aria-live="off">01 / 05</span>
+        <button class="sky-arrow" type="button" data-sky="next" aria-label="Следующий проект"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button>
+      </div>
+    </div>
+  </footer>
 </div>
-<a class="auto-all" href="works.html#wk2-auto-h">Все работы по автоматизации</a>
-</section>
-<section id="works" class="pg works">
-<h2 class="wk-h">Работы</h2>
-<article class="wk wk-gloss"><div class="pg-grid">
-<a class="wk-media gl-media" href="gloss/index.html" data-gloss-open aria-label="Открыть демо Глянец">
-<img class="gl-img gl-dirty" src="gloss/dirty.webp" alt="Грязная машина с включённой фарой" width="1920" height="1080" loading="lazy">
-<img class="gl-img gl-clean" src="gloss/clean.webp" alt="" width="1920" height="1080" loading="lazy">
-<span class="gl-line" aria-hidden="true"><span class="gl-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></span></span>
-</a>
-<div class="wk-copy gl-copy">
-<p class="gl-tag">Демо</p>
-<h3>Глянец</h3>
-<p class="wk-demo gl-sub">Сайт и бот для детейлинга</p>
-<p class="gl-text">Клиент отмывает капот, выбирает услугу и время. Даже ночью бот сразу подтверждает запись.</p>
-<a class="btn gl-btn" href="gloss/index.html" data-gloss-open>Попробовать мойку</a>
+
+<section id="auto" class="story intro-wrap" aria-labelledby="auto-h">
+<header class="intro" data-reveal>
+<p class="eyebrow">Демо без регистрации</p>
+<h2 id="auto-h" class="intro-h"><span>Попробуйте</span> <svg class="star intro-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 0 54.1 34.6 75 6.7 61.3 38.7 93.3 25 65.5 45.9 100 50 65.5 54.1 93.3 75 61.3 61.3 75 93.3 54.1 65.5 50 100 45.9 65.5 25 93.3 38.7 61.3 6.7 75 34.6 54.1 0 50 34.6 45.9 6.7 25 38.7 38.7 25 6.7 45.9 34.6Z"/></svg> <span>сами</span></h2>
+<p class="intro-sub">Два сервиса на тестовых данных. Меняйте решения и смотрите, что получится.</p>
+</header>
+<div class="spreads">
+<article class="spread spread--orbit" data-spread data-reveal>
+<img class="spread-bg" src="v2/orbit.webp" alt="" loading="lazy" decoding="async">
+<div class="spread-shade" aria-hidden="true"></div>
+<div class="spread-grid">
+<div class="spread-copy">
+<p class="eyebrow light">01 / ИИ для бизнеса · Демо</p>
+<h3>Орбита</h3>
+<p class="spread-text">В рекламе обещают монтаж за пять дней. По регламенту за это время товар только отгружают. Найдите расхождение и поручите отделам его исправить.</p>
+<div class="spread-acts"><a class="pill" href="orbita/">Открыть демо <span aria-hidden="true">↗</span></a><button type="button" class="tlink light" data-dlg-video="media/auto/orbita.mp4" data-project="Орбита">▶ Видео 75 с</button></div>
 </div>
-</div></article>
-<article class="wk wk-teplo">
-<a class="tp-media" href="teplo/index.html" data-gloss-open data-demo-src="teplo/index.html" data-demo-title="Тёплый контур, демо" aria-label="Открыть демо «Тёплый контур»">
-<img class="tp-night" src="teplo/night.webp" width="1888" height="1062" alt="Загородный дом в зимнем лесу в сумерках" loading="lazy" decoding="async">
-<img class="tp-heat" src="teplo/heat.webp" width="1888" height="1062" alt="" aria-hidden="true" loading="lazy" decoding="async">
-<span class="tp-ring" aria-hidden="true"></span>
-</a>
-<span class="tp-cross" aria-hidden="true"></span>
-<span class="tp-read" aria-hidden="true"><span class="tp-val">−11,3°</span><span class="tp-zone">стена</span></span>
-<div class="tp-copy">
-<p class="tp-tag">Демо</p>
-<h3>Тёплый контур</h3>
-<p class="tp-sub">Сайт для строителя загородных домов</p>
-<p class="tp-text">Посетитель водит тепловизором по дому, разбирает стену по слоям и считает цену под свой проект. Компания вымышлена.</p>
-<a class="btn tp-btn" href="teplo/index.html" data-gloss-open data-demo-src="teplo/index.html" data-demo-title="Тёплый контур, демо">Открыть демо</a>
+<div class="spread-media">
+<div class="mock" data-mock>
+<div class="mock-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="mock-url">orbita · демо</span></div>
+<img src="media/auto/orbita-1.png" alt="Экран демо «Орбита»: директор спрашивает, где реклама расходится с отгрузкой" width="1440" height="900" loading="lazy" decoding="async">
+</div>
+</div>
 </div>
 </article>
-<article class="wk wk-krug"><div class="pg-grid">
-<div class="wk-krug-media">
-<img class="wk-krug-fallback" src="krug/frames/120.webp" alt="Гончар вытягивает вазу на круге" width="1280" height="720" loading="lazy">
-<canvas class="wk-krug-canvas" aria-hidden="true"></canvas>
+<article class="spread spread--flow" data-spread data-reveal>
+<img class="spread-bg" src="v2/flow.webp" alt="" loading="lazy" decoding="async">
+<div class="spread-shade" aria-hidden="true"></div>
+<div class="spread-grid">
+<div class="spread-copy">
+<p class="eyebrow light">02 / Закупки · Демо</p>
+<h3>Поток</h3>
+<p class="spread-text">Загрузите заказ на 40 позиций, выберите замену для двух товаров и согласуйте итоговую сумму.</p>
+<div class="spread-acts"><a class="pill" href="potok/demo/">Открыть демо <span aria-hidden="true">↗</span></a><button type="button" class="tlink light" data-dlg-video="potok/potok.mp4" data-project="Поток">▶ Видео 66 с</button></div>
 </div>
-<div class="wk-krug-copy">
-<p class="wk-krug-tag">Демо-сайт</p>
-<h3>Круг</h3>
-<p class="wk-krug-text">Сайт гончарной мастерской. Посетитель сам лепит вазу, выбирает глазурь и&nbsp;записывается на занятие.</p>
-<a class="btn wk-krug-btn" href="krug/index.html" data-gloss-open data-demo-src="krug/index.html" data-demo-title="Круг, демо">Открыть сайт</a>
-</div>
-</div></article>
-</section>
-<section id="video" class="pg video">
-<div class="mafia">
-<div class="mafia-copy">
-<p class="mafia-kicker">Заказ</p>
-<h2 class="mafia-title">Мафия</h2>
-<p class="mafia-sub">Видеоинтро для игры</p>
-<p class="mafia-text">Город засыпает. Человек в маске выходит из лифта. Так начинается игра.</p>
-<a class="mafia-play" href="media/mafia.mp4" data-full="media/mafia.mp4"><span class="mf-round" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="mf-cta"><b>Смотреть со звуком</b><span>01:27</span></span></a>
-<figure class="mafia-quote"><p>«Замечательный результат, прекрасное ии-видео, все по сценарию…»</p><cite>Мария, «Интро для игры в мафию»</cite></figure>
-</div>
-<div class="mafia-media">
-<video src="media/loop-mafia.mp4" poster="media/mafia.webp" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Петля: человек в маске выходит из лифта"></video>
-<div class="mafia-fan" aria-hidden="true">
-<span class="pcard pcard-s"><span class="pc-i">A<b>♠</b></span><span class="pc-big">♠</span></span>
-<span class="pcard pcard-h"><span class="pc-i">A<b>♥</b></span><span class="pc-big">♥</span></span>
+<div class="spread-media">
+<div class="mock" data-mock>
+<div class="mock-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="mock-url">potok · демо</span></div>
+<img src="potok/cover.webp" alt="Экран демо «Поток»: заказ поставщику на 40 позиций, две требуют замены" width="1440" height="900" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
-<article class="wk wk-avatars">
-<a href="video/#avatars">
-<img src="media/urok.jpg" alt="Кадр мини-урока с ИИ-ведущей" width="1920" height="1080" loading="lazy" decoding="async">
-<div class="wk-avatars-copy"><h3>ИИ-аватары</h3><p>Уроки, экспертные видео и инструктажи без съёмки.</p></div>
-</a>
 </article>
+</div>
 </section>
-<a class="rf-more" href="works.html"><span>Все работы</span><span aria-hidden="true">→</span></a>
+<section id="works" class="works" aria-labelledby="works-h">
+<header class="sec-head" data-reveal>
+<p class="eyebrow">Интерактивные проекты</p>
+<h2 id="works-h" class="sec-h">Сайты в движении</h2>
+<p class="sec-sub">Три живых сайта. Каждый отвечает на ваши действия: ведите курсор, тяните ползунок, листайте страницу.</p>
+</header>
+<div class="wgrid">
+<article class="work work--gloss" data-reveal>
+<a class="work-media cmp" href="gloss/index.html" data-wipe aria-label="Открыть сайт детейлинга «Глянец»">
+<img class="cmp-base" src="gloss/clean.webp" alt="Чистая машина после детейлинга" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="cmp-top" src="gloss/dirty.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+<span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></span></span>
+<span class="cmp-tag cmp-tag-a">До</span><span class="cmp-tag cmp-tag-b">После</span>
+</a>
+<div class="ctrl"><label for="gloss-range">Сдвиньте границу мойки</label><input id="gloss-range" class="rng" type="range" min="0" max="100" value="52" aria-label="Граница между грязной и чистой машиной" data-wipe-range></div>
+<div class="work-meta">
+<h3><a href="gloss/index.html">Глянец</a></h3>
+<p>Проведите по кузову — грязь смывается под курсором. Клиент выбирает мойку и время, бот подтверждает запись даже ночью.</p>
+<a class="tlink" href="gloss/index.html">Открыть сайт <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+<article class="work work--teplo" data-reveal>
+<a class="work-media thermo" href="teplo/index.html" data-thermo aria-label="Открыть сайт строителя «Тёплый контур»">
+<img class="thermo-night" src="teplo/night.webp" alt="Загородный дом в зимнем лесу в сумерках" width="1888" height="1062" loading="lazy" decoding="async">
+<img class="thermo-heat" src="teplo/heat.webp" alt="" aria-hidden="true" width="1888" height="1062" loading="lazy" decoding="async">
+<span class="thermo-ring" aria-hidden="true"></span>
+<span class="thermo-tag" aria-hidden="true">Тепловизор</span>
+</a>
+<div class="ctrl"><label for="teplo-range">Ведите тепловизор по дому</label><input id="teplo-range" class="rng" type="range" min="4" max="96" value="62" aria-label="Положение тепловизора по горизонтали" data-thermo-range></div>
+<div class="work-meta">
+<h3><a href="teplo/index.html">Тёплый контур</a></h3>
+<p>Наведите тепловизор на стену — увидите, где дом теряет тепло. Посетитель разбирает стену по слоям и считает цену под свой проект.</p>
+<a class="tlink" href="teplo/index.html">Открыть сайт <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+<article class="work work--krug" data-reveal>
+<div class="work-media krug" data-krug data-frames="krug/frames/000.webp,krug/frames/008.webp,krug/frames/016.webp,krug/frames/024.webp,krug/frames/032.webp,krug/frames/040.webp,krug/frames/048.webp,krug/frames/056.webp,krug/frames/064.webp,krug/frames/072.webp,krug/frames/080.webp,krug/frames/088.webp,krug/frames/096.webp,krug/frames/104.webp,krug/frames/112.webp,krug/frames/120.webp">
+<img class="krug-img" src="krug/frames/000.webp" alt="Гончар вытягивает вазу на круге" width="1280" height="720" loading="lazy" decoding="async">
+<span class="krug-hint" aria-hidden="true">Листайте — ваза растёт</span>
+</div>
+<div class="work-meta">
+<h3><a href="krug/index.html">Круг</a></h3>
+<p>Прокрутите страницу — кадры сменяются, и на круге вырастает ваза. Дальше посетитель сам выбирает глазурь и записывается на занятие.</p>
+<a class="tlink" href="krug/index.html">Открыть сайт <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+</div>
+</section>
+<section id="video" class="film" aria-labelledby="video-h">
+<header class="film-head" data-reveal>
+<p class="eyebrow light">Интро для игры · Заказ</p>
+<h2 id="video-h">Мафия</h2>
+</header>
+<div class="film-stage">
+<video class="film-video" data-inview-video src="media/loop-mafia.mp4" poster="media/mafia.webp" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Петля: человек в маске выходит из лифта"></video>
+<div class="film-copy" data-reveal>
+<p class="film-text">Город засыпает. Человек в маске выходит из лифта. Так начинается игра.</p>
+<blockquote class="film-quote"><p>«Замечательный результат, прекрасное ии-видео, все по сценарию…»</p><cite>Мария, «Интро для игры в мафию»</cite></blockquote>
+<div class="film-acts"><a class="pill light" href="works.html#wk2-video">Разбор и кадры <span aria-hidden="true">↗</span></a><a class="tlink light" href="video/">Видео и аватары <span aria-hidden="true">↗</span></a><button class="tlink light film-sound" type="button" data-dlg-video="media/mafia.mp4">Смотреть со звуком, 01:27</button></div>
+</div>
+</div>
+</section>
+<section class="archive" aria-label="Полный архив работ">
+<div class="archive-inner" data-reveal>
+<p class="eyebrow light">Полный архив</p>
+<div class="archive-links">
+<a class="archive-big" href="works.html"><span>Все работы</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="archive-sub" href="works.html?view=new"><span>12 новых проектов</span><span class="arr" aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
+<div class="shift-lead" data-reveal>
+<p class="eyebrow">Живая демонстрация</p>
+<p class="shift-lead-text">Типография закрылась, а клиенту нужны визитки. Сделайте пробный заказ и посмотрите, что получит менеджер утром.</p>
+</div>
 <section class="shift" id="shift" data-state="night" data-auto="idle" aria-label="Робот на смене">
 <div class="night">
 <div class="stage" aria-hidden="true">
@@ -250,73 +296,91 @@ p{margin:14px 0 18px}
 </div>
 </div>
 </section>
-<section id="reviews" class="rf-sec">
-<div class="rf-rv-head"><h2>Отзывы</h2><a class="rf-profi" href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></div>
-<div class="rf-rv-grid">
-<blockquote class="rf-quote"><p>«Сейчас бот отвечает клиентам автоматически, разгружает менеджеров.»</p><cite>Влада, Настройка API для бота</cite></blockquote>
-<blockquote class="rf-quote"><p>«Его помощь значительно ускорил мою работу. Рекомендую!»</p><cite>Арина, Урок по парсингу</cite></blockquote>
+<section id="reviews" class="reviews" aria-labelledby="reviews-h">
+<div class="rev-inner">
+<header class="rev-head" data-reveal>
+<p class="eyebrow light">Отзывы</p>
+<h2 id="reviews-h">Говорят клиенты <svg class="star rev-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 0 54.1 34.6 75 6.7 61.3 38.7 93.3 25 65.5 45.9 100 50 65.5 54.1 93.3 75 61.3 61.3 75 93.3 54.1 65.5 50 100 45.9 65.5 25 93.3 38.7 61.3 6.7 75 34.6 54.1 0 50 34.6 45.9 6.7 25 38.7 38.7 25 6.7 45.9 34.6Z"/></svg></h2>
+<a class="rev-link" href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру <span aria-hidden="true">↗</span></a>
+</header>
+<div class="rev-grid">
+<blockquote class="rev-quote" data-reveal><p>«Сейчас бот отвечает клиентам автоматически, разгружает менеджеров.»</p><cite>Влада, Настройка API для бота</cite></blockquote>
+<blockquote class="rev-quote" data-reveal><p>«Его помощь значительно ускорил мою работу. Рекомендую!»</p><cite>Арина, Урок по парсингу</cite></blockquote>
+</div>
 </div>
 </section>
-<section id="prices" class="rf-sec">
-<div class="rf-pr-head"><h2>Цены</h2><p class="rf-pr-note">Цену и срок называю до начала работ.</p></div>
-<div class="rf-mains">
-<article class="rf-main">
+<section id="prices" class="prices" aria-labelledby="prices-h">
+<header class="sec-head" data-reveal>
+<p class="eyebrow">Цены</p>
+<h2 id="prices-h" class="sec-h">Цены</h2>
+<p class="sec-sub">Цену и срок называю до начала работ.</p>
+</header>
+<div class="price-main">
+<article class="price-card" data-reveal>
 <h3>Telegram-бот</h3>
-<p class="rf-sum">4 000 ₽</p>
-<p class="rf-desc">Бот с одним сценарием: вопросы клиенту и ответы менеджеру.</p>
-<div class="rf-acts"><a class="rf-try" href="#shift">Попробовать бота</a><a class="rf-talk" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить</a></div>
+<p class="price-sum">4 000 ₽</p>
+<p class="price-desc">Бот с одним сценарием: вопросы клиенту и ответы менеджеру.</p>
+<div class="price-acts"><a class="pill dark" href="#shift">Попробовать бота</a><a class="tlink" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить <span aria-hidden="true">↗</span></a></div>
 </article>
-<article class="rf-main">
+<article class="price-card" data-reveal>
 <h3>Сайт или лендинг</h3>
-<p class="rf-sum"><span class="rf-from">от</span> 6 000 ₽</p>
-<p class="rf-desc">Одностраничник с формой или калькулятором.</p>
-<div class="rf-acts"><a class="rf-try" href="gloss/index.html">Открыть пример</a><a class="rf-talk" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить</a></div>
+<p class="price-sum"><span class="price-from">от</span> 6 000 ₽</p>
+<p class="price-desc">Одностраничник с формой или калькулятором.</p>
+<div class="price-acts"><a class="pill dark" href="gloss/index.html">Открыть пример</a><a class="tlink" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить <span aria-hidden="true">↗</span></a></div>
 </article>
-<article class="rf-main">
+<article class="price-card" data-reveal>
 <h3>Монтаж рилс или шортс</h3>
-<p class="rf-sum"><span class="rf-from">от</span> 3 000 ₽</p>
-<p class="rf-desc">Отбор моментов, хук, субтитры, музыка. Цена за один ролик.</p>
-<div class="rf-acts"><a class="rf-try" href="video/">Смотреть ролики</a><a class="rf-talk" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить</a></div>
+<p class="price-sum"><span class="price-from">от</span> 3 000 ₽</p>
+<p class="price-desc">Отбор моментов, хук, субтитры, музыка. Цена за один ролик.</p>
+<div class="price-acts"><a class="pill dark" href="video/">Смотреть ролики</a><a class="tlink" href="https://t.me/iconzrus" target="_blank" rel="noopener">Обсудить <span aria-hidden="true">↗</span></a></div>
 </article>
 </div>
-<ul class="rf-rest">
-<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="rf-rest-row"><span class="rf-rest-name">Автоматизация операции</span><span class="rf-rest-price">от 5 000 ₽</span></span><span class="rf-rest-desc">Сверка выгрузок, ежедневный сбор цен, отчёт по кнопке.</span></a></li>
-<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="rf-rest-row"><span class="rf-rest-name">Подключение сервисов</span><span class="rf-rest-price">3 000 ₽</span></span><span class="rf-rest-desc">ИИ-ассистент на сайт, выгрузка заказов в таблицу.</span></a></li>
-<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="rf-rest-row"><span class="rf-rest-name">Парсинг</span><span class="rf-rest-price">1 500 ₽</span></span><span class="rf-rest-desc">Данные с одного сайта в таблицу.</span></a></li>
-<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="rf-rest-row"><span class="rf-rest-name">Excel и Google Таблицы</span><span class="rf-rest-price">2 000 ₽/ч</span></span><span class="rf-rest-desc">Небольшая задача обычно 2‑4&nbsp;часа.</span></a></li>
-<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="rf-rest-row"><span class="rf-rest-name">ИИ-видео</span><span class="rf-rest-price">от 3 000 ₽</span></span><span class="rf-rest-desc">Интро или рекламный ролик.</span></a></li>
+<ul class="price-rest">
+<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-row"><span class="pr-name">Автоматизация операции</span><span class="pr-sum">от 5 000 ₽</span></span><span class="pr-desc">Сверка выгрузок, ежедневный сбор цен, отчёт по кнопке.</span></a></li>
+<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-row"><span class="pr-name">Подключение сервисов</span><span class="pr-sum">3 000 ₽</span></span><span class="pr-desc">ИИ-ассистент на сайт, выгрузка заказов в таблицу.</span></a></li>
+<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-row"><span class="pr-name">Парсинг</span><span class="pr-sum">1 500 ₽</span></span><span class="pr-desc">Данные с одного сайта в таблицу.</span></a></li>
+<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-row"><span class="pr-name">Excel и Google Таблицы</span><span class="pr-sum">2 000 ₽/ч</span></span><span class="pr-desc">Небольшая задача обычно 2‑4&nbsp;часа.</span></a></li>
+<li><a href="https://t.me/iconzrus" target="_blank" rel="noopener"><span class="pr-row"><span class="pr-name">ИИ-видео</span><span class="pr-sum">от 3 000 ₽</span></span><span class="pr-desc">Интро или рекламный ролик.</span></a></li>
 </ul>
 </section>
-<section id="faq" class="rf-sec">
-<h2>Вопросы</h2>
-<dl class="rf-fq">
-<div><dt>Придётся менять 1С или CRM?</dt><dd>Нет. Подключаюсь к тому, что у вас уже работает.</dd></div>
-<div><dt>Что если результат не подойдёт?</dt><dd>Цену и срок согласуем до начала, промежуточный результат показываю по ходу. Правки в рамках задания входят в цену.</dd></div>
-<div><dt>Берёте маленькие задачи?</dt><dd>Да. Например, одну таблицу или один скрипт.</dd></div>
-<div><dt>Кто будет делать?</dt><dd>Я сам. Пишу на Java и Python. Три года разрабатывал «Финуслуги» Московской биржи, до этого работал бухгалтером.</dd></div>
+<section id="faq" class="faq" aria-labelledby="faq-h">
+<div class="faq-grid">
+<header class="faq-head" data-reveal>
+<p class="eyebrow">Вопросы</p>
+<h2 id="faq-h" class="sec-h">Коротко о главном</h2>
+</header>
+<dl class="faq-list">
+<div class="faq-item" data-reveal><dt>Придётся менять 1С или CRM?</dt><dd>Нет. Подключаюсь к тому, что у вас уже работает.</dd></div>
+<div class="faq-item" data-reveal><dt>Что если результат не подойдёт?</dt><dd>Цену и срок согласуем до начала, промежуточный результат показываю по ходу. Правки в рамках задания входят в цену.</dd></div>
+<div class="faq-item" data-reveal><dt>Берёте маленькие задачи?</dt><dd>Да. Например, одну таблицу или один скрипт.</dd></div>
+<div class="faq-item" data-reveal><dt>Кто будет делать?</dt><dd>Я сам. Пишу на Java и Python. Три года разрабатывал «Финуслуги» Московской биржи, до этого работал бухгалтером.</dd></div>
 </dl>
-</section>
-<section id="contact" class="pg contact">
-<div class="ct-grid">
-<div class="ct-copy"><h2>Расскажите о&nbsp;задаче</h2><p>Напишите в Telegram, за день отвечу с ценой и сроком.</p><a class="btn" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать в Telegram</a>
-<div class="ct-owner"><img src="media/owner-suit.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy"><span>Юрий Бишель</span></div></div>
-<div class="ct-eye"><img src="img/portrait.webp" alt="Крупный план глаза робота" width="3061" height="1312"></div>
 </div>
 </section>
-<footer class="ft"><nav aria-label="Разделы сайта внизу"><a href="#auto">Автоматизация</a><a href="works.html">Работы</a><a href="video/">Видео</a><a href="java/"><span class="lg">Обучение&nbsp;</span>Java</a><a href="#prices">Цены</a></nav><a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру</a></footer>
+<section id="contact" class="contact" aria-labelledby="contact-h">
+<div class="contact-inner">
+<div class="contact-copy" data-reveal>
+<p class="eyebrow light">Связь</p>
+<h2 id="contact-h">Расскажите о&nbsp;задаче</h2>
+<p class="contact-text">Напишите в Telegram, за день отвечу с ценой и сроком.</p>
+<a class="pill accent" href="https://t.me/iconzrus" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a>
+</div>
+<figure class="contact-photo" data-reveal>
+<img src="media/owner-suit.webp" alt="Юрий Бишель" width="954" height="954" loading="lazy" decoding="async">
+<figcaption>Юрий Бишель</figcaption>
+</figure>
+</div>
+</section>
+<footer class="ft">
+<nav aria-label="Разделы сайта внизу"><a href="#auto">Автоматизация</a><a href="works.html">Работы</a><a href="video/">Видео</a><a href="java/">Java</a><a href="#prices">Цены</a></nav>
+<a href="https://profi.ru/profile/BishelYV/" target="_blank" rel="noopener">Профиль на Профи.ру <span aria-hidden="true">↗</span></a>
+</footer>
 </main>
-<dialog class="dlg" id="dlg"><button class="btn dlg-close" type="button">Закрыть</button><video class="dlg-video" controls playsinline preload="none"></video></dialog>
-<dialog class="gl-dlg" id="gl-dlg" aria-label="Глянец, демо">
-<div class="gl-bar"><button class="gl-back" type="button">Вернуться к работам</button><button class="gl-x" type="button" aria-label="Закрыть">×</button></div>
-<div class="gl-frame"></div>
+<dialog class="dlg" id="dlg" aria-label="Видео">
+<div class="dlg-bar"><p class="dlg-title">Мафия · интро для игры</p><button class="dlg-close" type="button" data-dlg-close>Закрыть</button></div>
+<video class="dlg-video" controls playsinline preload="none"></video>
 </dialog>
-<dialog class="auto-dlg" id="auto-dlg" aria-label="Экраны работы"><div class="auto-dlg-bar"><button class="auto-dlg-close" type="button">Закрыть</button></div><div class="auto-dlg-body"></div></dialog>
-<script src="js/eye.js?v=4"></script>
-<script src="js/page.js?v=4"></script>
-<script src="js/gloss.js?v=3"></script>
-<script src="js/teplo.js?v=2"></script>
-<script src="js/krug.js?v=2"></script>
-<script src="js/showcase.js?v=1"></script>
 <script src="js/shift.js?v=4"></script>
-<script src="js/cases.js?v=desks1"></script>
+<script src="story.js?v=1"></script>
+<script src="stage.js"></script>
 </body></html>
