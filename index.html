@@ -16,17 +16,22 @@
 @font-face{font-family:T;src:url(fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%;font-display:swap}
 :root{--ink:#10152c;--blue:#134eef;--orange:#ff5c21;--paper:#f7f8fb;--pad:clamp(20px,5vw,88px)}
 </style>
-<link rel="stylesheet" href="story.css?v=1">
+<link rel="stylesheet" href="story.css?v=2">
 <link rel="stylesheet" href="css/shift.css?v=5">
 <link rel="preload" href="v2/sky.webp" as="image">
-<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="stage.css?v=2">
+<link rel="stylesheet" href="v2/flight.css">
 </head><body><main>
-<div class="sky-stage" id="top" data-sky-mode="intro">
+<div class="runway" id="top">
+<div class="sky-stage" data-sky-mode="intro">
+  <div class="camera">
   <div class="sky-bg"><a class="lens" href="#shift" aria-label="Попробовать чат с роботом"><span>Чат с роботом ↓</span></a>
     <div class="sky-layer sky-a" data-sky="layer-a"></div>
     <div class="sky-layer sky-b" data-sky="layer-b"></div>
   </div>
+  </div>
   <div class="sky-tint" aria-hidden="true"></div>
+  <div class="iris" aria-hidden="true"></div>
 
   <header class="sky-head">
     <a class="sky-brand" href="#top" data-sky="reset" aria-label="Юрий Бишель — в начало">
@@ -107,19 +112,16 @@
   </footer>
 </div>
 
+</div>
 <section id="auto" class="story intro-wrap" aria-labelledby="auto-h">
-<header class="intro" data-reveal>
-<p class="eyebrow">Демо без регистрации</p>
-<h2 id="auto-h" class="intro-h"><span>Попробуйте</span> <svg class="star intro-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 0 54.1 34.6 75 6.7 61.3 38.7 93.3 25 65.5 45.9 100 50 65.5 54.1 93.3 75 61.3 61.3 75 93.3 54.1 65.5 50 100 45.9 65.5 25 93.3 38.7 61.3 6.7 75 34.6 54.1 0 50 34.6 45.9 6.7 25 38.7 38.7 25 6.7 45.9 34.6Z"/></svg> <span>сами</span></h2>
-<p class="intro-sub">Два сервиса на тестовых данных. Меняйте решения и смотрите, что получится.</p>
-</header>
+<h2 id="auto-h" class="case-sr">Попробуйте сами. Демо на тестовых данных</h2>
 <div class="spreads">
-<article class="spread spread--orbit" data-spread data-reveal>
-<img class="spread-bg" src="v2/orbit.webp" alt="" loading="lazy" decoding="async">
+<article class="spread spread--orbit" data-spread>
+<img class="spread-bg" src="v2/orbit.webp" alt="" decoding="async">
 <div class="spread-shade" aria-hidden="true"></div>
 <div class="spread-grid">
 <div class="spread-copy">
-<p class="eyebrow light">01 / ИИ для бизнеса · Демо</p>
+<p class="eyebrow light">01 / ИИ для бизнеса · Демо на тестовых данных</p>
 <h3>Орбита</h3>
 <p class="spread-text">В рекламе обещают монтаж за пять дней. По регламенту за это время товар только отгружают. Найдите расхождение и поручите отделам его исправить.</p>
 <div class="spread-acts"><a class="pill" href="orbita/">Открыть демо <span aria-hidden="true">↗</span></a><button type="button" class="tlink light" data-dlg-video="media/auto/orbita.mp4" data-project="Орбита">▶ Видео 75 с</button></div>
@@ -137,7 +139,7 @@
 <div class="spread-shade" aria-hidden="true"></div>
 <div class="spread-grid">
 <div class="spread-copy">
-<p class="eyebrow light">02 / Закупки · Демо</p>
+<p class="eyebrow light">02 / Закупки · Демо на тестовых данных</p>
 <h3>Поток</h3>
 <p class="spread-text">Загрузите заказ на 40 позиций, выберите замену для двух товаров и согласуйте итоговую сумму.</p>
 <div class="spread-acts"><a class="pill" href="potok/demo/">Открыть демо <span aria-hidden="true">↗</span></a><button type="button" class="tlink light" data-dlg-video="potok/potok.mp4" data-project="Поток">▶ Видео 66 с</button></div>
@@ -188,7 +190,7 @@
 </div>
 </article>
 <article class="work work--krug" data-reveal>
-<div class="work-media krug" data-krug data-frames="krug/frames/000.webp,krug/frames/008.webp,krug/frames/016.webp,krug/frames/024.webp,krug/frames/032.webp,krug/frames/040.webp,krug/frames/048.webp,krug/frames/056.webp,krug/frames/064.webp,krug/frames/072.webp,krug/frames/080.webp,krug/frames/088.webp,krug/frames/096.webp,krug/frames/104.webp,krug/frames/112.webp,krug/frames/120.webp">
+<div class="work-media krug" data-krug>
 <img class="krug-img" src="krug/frames/000.webp" alt="Гончар вытягивает вазу на круге" width="1280" height="720" loading="lazy" decoding="async">
 <span class="krug-hint" aria-hidden="true">Листайте — ваза растёт</span>
 </div>
@@ -381,6 +383,7 @@
 <video class="dlg-video" controls playsinline preload="none"></video>
 </dialog>
 <script src="js/shift.js?v=4"></script>
-<script src="story.js?v=1"></script>
+<script src="story.js?v=2"></script>
 <script src="stage.js"></script>
+<script src="v2/flight.js"></script>
 </body></html>

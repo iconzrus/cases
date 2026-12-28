@@ -1,0 +1,74 @@
+/* flight.css — "eyeflight": cinematic hero -> Orbita transition.
+   Driven by v2/flight.js (adds .fl-on / .fl-fly / .fl-iris / .fl-done on .runway).
+   Inactive by default: without .fl-on the hero keeps its exact stage.css geometry. */
+
+.runway{position:relative}
+
+/* .camera wrapper must stay neutral whenever the transition is off */
+.camera{position:absolute;inset:0;z-index:0;transform-origin:0 0}
+
+/* iris portal: hidden until the zoom reaches the glowing lens */
+.iris{
+  position:absolute;inset:0;z-index:2;
+  display:block;visibility:hidden;pointer-events:none;
+  --iris-x:50vw;--iris-y:50vh;--iris-r:0px;
+  background:#050a1c url("../v2/orbit.webp") center center/cover no-repeat;
+  -webkit-clip-path:circle(0px at 50% 50%);
+  clip-path:circle(0px at 50% 50%);
+}
+/* fiery gold rim inside the opening circle */
+.iris::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle var(--iris-r) at var(--iris-x) var(--iris-y),
+    rgba(255,150,60,0) 0,
+    rgba(255,150,60,0) 76%,
+    rgba(255,128,34,.22) 88%,
+    rgba(255,176,86,.6) 95%,
+    rgba(255,234,194,.95) 100%);
+  mix-blend-mode:screen;
+}
+.iris::after{
+  content:"";position:absolute;pointer-events:none;
+  left:calc(var(--iris-x) - var(--iris-r));
+  top:calc(var(--iris-y) - var(--iris-r));
+  width:calc(var(--iris-r) * 2);
+  height:calc(var(--iris-r) * 2);
+  border-radius:50%;
+  box-shadow:inset 0 0 46px 14px rgba(255,146,44,.45),inset 0 0 14px 4px rgba(255,242,210,.7);
+}
+
+/* enabled only with JS + motion allowed + intro mode + hero fits viewport */
+.runway.fl-on{
+  position:relative;z-index:2;
+  pointer-events:none;
+  margin-bottom:calc(-1 * var(--travel,100svh));
+}
+/* A real spacer keeps the sticky child inside the content box. */
+.runway.fl-on::after{content:"";display:block;height:var(--travel,100svh)}
+.runway.fl-on > .sky-stage{
+  position:sticky;top:0;
+  pointer-events:auto;
+}
+.runway.fl-on.fl-fly > .sky-stage{
+  pointer-events:auto;
+  will-change:opacity;
+}
+.runway.fl-on.fl-fly > .sky-stage > .camera{
+  will-change:transform;
+}
+.runway.fl-on.fl-done > .sky-stage{
+  visibility:hidden;pointer-events:none;opacity:0;
+}
+.runway.fl-on.fl-iris > .sky-stage > .iris{
+  visibility:visible;
+  -webkit-clip-path:circle(var(--iris-r) at var(--iris-x) var(--iris-y));
+  clip-path:circle(var(--iris-r) at var(--iris-x) var(--iris-y));
+}
+
+/* belt and braces: reduced motion never enlarges or pins the hero */
+@media (prefers-reduced-motion:reduce){
+  .runway.fl-on{margin-bottom:0}
+  .runway.fl-on::after{display:none}
+  .runway.fl-on > .sky-stage{position:relative;pointer-events:auto}
+  .runway.fl-on .iris{visibility:hidden}
+}

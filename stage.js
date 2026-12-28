@@ -187,7 +187,7 @@
     /* keyboard: arrows cycle works, Escape/Home return to start */
     function inView() {
       var r = root.getBoundingClientRect();
-      return r.bottom > 0 && r.top < window.innerHeight;
+      return !root.inert && r.bottom > 0 && r.top < window.innerHeight && getComputedStyle(root).visibility !== "hidden";
     }
     document.addEventListener('keydown', function (e) {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
