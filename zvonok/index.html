@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звонок в карточку — таблички для офиса</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#card">К карточке</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="5" fill="#161e35"/>
+        <g fill="#7fe3c4">
+          <rect x="8" y="9" width="2.4" height="8" rx="1.2"/>
+          <rect x="12" y="7" width="2.4" height="12" rx="1.2"/>
+          <rect x="16" y="10" width="2.4" height="6" rx="1.2"/>
+          <rect x="20" y="8" width="2.4" height="10" rx="1.2"/>
+        </g>
+      </svg>
+      <span class="brand__name">Строка</span>
+      <span class="brand__sep" aria-hidden="true">/</span>
+      <span class="brand__meta">Звонок в карточку</span>
+    </div>
+    <span class="demo-tag" title="Демонстрация интерфейса">демо · синтезированная запись · распознано локально Whisper</span>
+  </div>
+</header>
+
+<main class="wrap page">
+  <section class="call" aria-labelledby="pageTitle">
+    <div class="call__head">
+      <div>
+        <p class="eyebrow">Разбор входящего звонка</p>
+        <h1 id="pageTitle">Таблички для офиса</h1>
+      </div>
+      <p class="call__hint">Нажмите на реплику или на источник в карточке — запись проиграет нужный момент.</p>
+    </div>
+
+    <div class="player" id="playerPanel">
+      <div class="player__bar">
+        <button type="button" class="playbtn" id="play" aria-label="Воспроизвести запись" aria-pressed="false">
+          <svg class="playbtn__icon playbtn__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="playbtn__icon playbtn__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+        </button>
+        <div class="player__meta">
+          <span class="player__label" id="playerLabel">Входящий звонок</span>
+          <span class="player__scope" id="scope">весь разговор</span>
+        </div>
+        <div class="player__time" aria-live="off">
+          <span id="curTime">0:00</span><span class="player__slash">/</span><span id="durTime">0:53</span>
+        </div>
+      </div>
+      <div class="wavewrap" id="wavewrap" role="slider" tabindex="0" aria-label="Перемотка по волне записи" aria-valuemin="0" aria-valuemax="53" aria-valuenow="0">
+        <canvas id="wave" class="wave"></canvas>
+        <div class="wave__fill" id="waveFill" aria-hidden="true"></div>
+        <div class="wave__cursor" id="waveCursor" aria-hidden="true"></div>
+      </div>
+      <div class="player__foot">
+        <span class="player__note">Образец записи: синтезированные голоса, 53 секунды</span>
+        <span class="player__status" id="status" aria-live="polite"></span>
+      </div>
+      <audio id="player" src="call.mp3" preload="auto"></audio>
+    </div>
+
+    <div class="transcript" id="transcriptWrap">
+      <div class="transcript__head">
+        <h2 class="section-title">Расшифровка</h2>
+        <span class="transcript__legend"><i class="dot dot--mgr"></i>Менеджер <i class="dot dot--cli"></i>Клиент</span>
+      </div>
+      <ol class="lines" id="lines" aria-label="Реплики разговора"></ol>
+    </div>
+  </section>
+
+  <aside class="card" id="card" aria-labelledby="cardTitle">
+    <div class="card__head">
+      <p class="eyebrow eyebrow--card">Карточка звонка</p>
+      <h2 id="cardTitle" class="card__title">Таблички для офиса</h2>
+      <p class="card__sub" id="cardSub">Итог разговора: что заказано, к какому сроку и что осталось решить.</p>
+    </div>
+    <dl class="facts" id="facts"></dl>
+    <div class="card__foot">
+      <button type="button" class="export" id="export">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Скачать карточку .txt
+      </button>
+      <p class="card__disclaimer">Демо на синтезированной записи. Расшифровка выполнена локально моделью Whisper, без отправки во внешние сервисы.</p>
+    </div>
+  </aside>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
