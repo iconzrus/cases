@@ -35,7 +35,7 @@
 .sky-layer{
   position:absolute;
   inset:0;
-  background-image:var(--sky-img,url("v2/sky.webp"));
+  background-image:var(--sky-img,url("img/portrait.webp"));
   background-size:cover;
   background-repeat:no-repeat;
   background-position:52% 45%;
@@ -553,13 +553,19 @@
 }
 
 /* Native-size glass detail shares the base plate’s cover crop and camera. */
+.sky-bg{--eye-target:.78}
+@media(min-width:761px) and (max-aspect-ratio:4/3){.sky-bg{--eye-target:.84}}
+.sky-layer.with-optic{background-position:var(--portrait-left,55%) 50%}
+@media(max-width:760px){.sky-bg{--eye-target:.67;top:27%;mask-image:linear-gradient(transparent,#000 15%)}}
 .sky-layer.with-optic::after{
   content:"";position:absolute;pointer-events:none;
-  left:var(--optic-x);top:var(--optic-y);width:1586px;height:992px;
-  background:url("v2/optic.webp") center/contain no-repeat;
+  left:var(--optic-x);top:var(--optic-y);width:2720px;height:1530px;
+  background:url("img/lens.webp") center/contain no-repeat;
   transform-origin:0 0;will-change:transform;
-  transform:scale3d(var(--optic-scale),var(--optic-scale),1) translate3d(-847px,-479px,0);
-  mask-image:radial-gradient(ellipse 49% 50% at 50% 50%,#000 64%,#000d 77%,transparent 100%);
+  transform:scale3d(var(--optic-scale),var(--optic-scale),1) translate3d(-1577.6px,-758.2px,0);
+  mask-image:radial-gradient(ellipse 41.25% 48.89% at 49.375% 50%,#000 80%,transparent 100%);
 }
 
 .runway.fl-fly .lens::before{animation:none;opacity:0.06}
+
+@media(min-width:761px){.sky-head .sky-nav{margin-left:3vw}}

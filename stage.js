@@ -50,7 +50,7 @@
       primaryIco: primaryIco ? primaryIco.textContent : '↓',
       secondaryHref: secondaryEl.getAttribute('href') || 'video/',
       secondaryTxt: secondaryTxt ? secondaryTxt.textContent : 'Видео',
-      img: 'v2/sky.webp'
+      img: 'img/portrait.webp'
     };
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -81,14 +81,16 @@
     var bg = root.querySelector('.sky-bg');
     var lens = bg.querySelector('.lens');
     function placeLens() {
-      var w = bg.clientWidth, h = bg.clientHeight, unit = Math.max(w / 2, h);
-      var pos = getComputedStyle(layerA);
-      lens.style.left = (unit * 2 * .689 + (w - unit*2) * parseFloat(pos.backgroundPositionX) / 100) + 'px';
-      lens.style.top = (unit * .403 + (h - unit) * parseFloat(pos.backgroundPositionY) / 100) + 'px';
-      // Macro plate: 1586x992, optical centre (847,479); 398px wide in sky.webp.
+      var w = bg.clientWidth, h = bg.clientHeight, unit = Math.max(w / 3061, h / 1312);
+      // Same image coordinates as js/eye.js. Keep the lens and flight on the same pixel.
+      var target = parseFloat(getComputedStyle(bg).getPropertyValue('--eye-target'));
+      var x = Math.min(0, Math.max(w - unit * 3061, w * target - unit * 2074));
+      bg.style.setProperty('--portrait-left', x + 'px');
+      lens.style.left = (unit * 2074 + x) + 'px';
+      lens.style.top = (unit * 464 + (h - unit * 1312) / 2) + 'px';
       bg.style.setProperty('--optic-x', lens.style.left);
       bg.style.setProperty('--optic-y', lens.style.top);
-      bg.style.setProperty('--optic-scale', (398 * unit / (887 * 1586)).toFixed(6));
+      bg.style.setProperty('--optic-scale', (unit / 3.4).toFixed(6));
     }
     new ResizeObserver(placeLens).observe(bg);
     placeLens();

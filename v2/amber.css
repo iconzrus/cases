@@ -1,0 +1,184 @@
+/* amber.css — V2.1 amber palette override for the homepage.
+   Loaded LAST on index.html after stage.css / story.css / css/shift.css / v2/flight.css.
+   Colours only: no layout, geometry or background positioning is changed here. */
+
+:root{
+  --ink:#0c0b0a;
+  --blue:#c94616;          /* replaces cobalt hover/focus accent with burnt amber */
+  --orange:#f05a22;
+  --paper:#fbf4ee;
+  --line:rgba(12,11,10,.14);
+  --muted:rgba(12,11,10,.68);
+  --amber:#e2541c;
+  --amber-deep:#c74615;
+  --coal:#0c0b0a;
+}
+
+/* ============================================================
+   1. FIRST SCREEN — black robot on bright amber, black copy
+   ============================================================ */
+.sky-stage{
+  --sky-navy:#0c0b0a;
+  --sky-cobalt:#e2541c;
+  --sky-orange:#ff8a4c;
+  --sky-ink:#0c0b0a;
+  background:#e2541c;
+  color:#0c0b0a;
+}
+.sky-layer{background-color:#e2541c}
+
+/* Orange wash only under the copy on the left; the robot side stays unfilled. */
+.sky-stage[data-sky-mode=intro] .sky-tint{
+  background:linear-gradient(90deg,rgba(226,84,28,.96) 0%,rgba(226,84,28,.88) 24%,rgba(226,84,28,.5) 42%,rgba(226,84,28,.14) 54%,rgba(226,84,28,0) 64%);
+}
+
+/* header / navigation */
+.sky-brand,.sky-nav a,.sky-burger{color:#0c0b0a}
+.sky-sun{color:#0c0b0a}
+.sky-nav a{opacity:.88}
+.sky-nav a:hover,.sky-nav a:focus-visible{opacity:1}
+.sky-nav a::after{background:#0c0b0a}
+.sky-burger-ico i{background:#0c0b0a}
+.sky-cta{
+  background:#0c0b0a;
+  color:#fff;
+  box-shadow:0 10px 26px rgba(30,12,4,.28);
+}
+.sky-cta span{color:#ffa26b}
+.sky-cta:hover{background:#241a14}
+.sky-brand:focus-visible,.sky-nav a:focus-visible,.sky-cta:focus-visible,.sky-burger:focus-visible{outline:2px solid #0c0b0a;outline-offset:3px}
+
+/* hero copy */
+.sky-kicker{color:rgba(12,11,10,.86)}
+.sky-stage .sky-dot{background:#0c0b0a;box-shadow:none}
+.sky-stage .sky-title{color:#0c0b0a}
+.sky-sub{color:rgba(12,11,10,.86)}
+.sky-stage .sky-btn{background:#0c0b0a;color:#fff}
+.sky-stage .sky-btn:hover,.sky-stage .sky-btn:focus-visible{background:#241a14;color:#fff;box-shadow:0 14px 30px rgba(30,12,4,.35)}
+.sky-play{color:#0c0b0a}
+.sky-play-ico{border-color:rgba(12,11,10,.8);background:rgba(12,11,10,.08)}
+.sky-play:hover .sky-play-ico,.sky-play:focus-visible .sky-play-ico{background:#0c0b0a;border-color:#0c0b0a;color:#fff}
+
+/* filmstrip footer */
+.sky-foot-label{color:rgba(12,11,10,.72)}
+.sky-count{color:rgba(12,11,10,.84)}
+.sky-stage .sky-arrow{color:#0c0b0a;box-shadow:none;border:1px solid rgba(12,11,10,.55)}
+.sky-stage .sky-arrow:hover,.sky-stage .sky-arrow:focus-visible{background:#0c0b0a;color:#fff;border-color:#0c0b0a}
+.sky-arrow:focus-visible{outline:2px solid #0c0b0a;outline-offset:3px}
+.sky-thumb{background:#0c0b0a}
+.sky-thumb::after{background:linear-gradient(0deg,rgba(10,8,7,.88) 0%,rgba(10,8,7,.35) 38%,rgba(10,8,7,0) 62%)}
+.sky-thumb:focus-visible{outline:2px solid #0c0b0a;outline-offset:3px}
+.sky-thumb[aria-pressed="true"]{box-shadow:0 0 0 1.5px #0c0b0a,0 14px 30px rgba(30,12,4,.4)}
+.sky-thumb-go{background:rgba(12,10,8,.5);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.sky-thumb-go:hover,.sky-thumb-go:focus-visible{background:#0c0b0a;color:#fff}
+
+/* lens hotspot label */
+.lens span{background:#0c0b0a;color:#fff}
+
+/* ============================================================
+   2. FLIGHT (hero -> Orbita) — kill the blue plate behind the iris
+   ============================================================ */
+.runway .iris{background-color:#0c0b0a}
+
+/* ============================================================
+   3. STORY / DEMO SPREADS — dark scenes keep white copy, warm blacks
+   ============================================================ */
+#auto .spreads{background:#0c0a09}
+#auto .spread--orbit .spread-shade{background:linear-gradient(90deg,rgba(10,8,7,.9) 0%,rgba(10,8,7,.58) 38%,rgba(10,8,7,.14) 80%)}
+.spread{background:#0c0a09;box-shadow:0 30px 80px rgba(30,14,6,.22)}
+.spread--flow,.spread--flow .spread-shade{background-color:#2b1406}
+.spread-shade{background:linear-gradient(90deg,rgba(10,8,7,.92) 0%,rgba(10,8,7,.7) 32%,rgba(10,8,7,.14) 62%,rgba(10,8,7,0) 100%)}
+.spread--flow .spread-shade{background:linear-gradient(90deg,rgba(36,16,2,.92) 0%,rgba(36,16,2,.68) 32%,rgba(36,16,2,.14) 60%,rgba(36,16,2,0) 100%)}
+
+/* light sections: warm paper, near-black ink, burnt amber accents */
+.eyebrow{color:#c94616}
+.eyebrow.light{color:#ffb48f}
+.pill.dark:hover{background:#c94616}
+.work-media{background:#0d0b0a}
+.ctrl label{color:rgba(12,11,10,.62)}
+.work-meta h3 a:hover{color:#c94616}
+.cmp-tag,.krug-hint,.thermo-tag{background:rgba(12,10,8,.78)}
+.thermo-tag{color:#ffd2a8}
+.price-from{color:rgba(12,11,10,.6)}
+.pr-desc{color:rgba(12,11,10,.62)}
+.faq-item dd{color:rgba(12,11,10,.7)}
+
+/* film + archive: dark, white copy stays white */
+.film{background:#0c0a09}
+.film-video{background:#0a0807}
+.film-copy{background:linear-gradient(to top,rgba(10,8,7,.95) 0%,rgba(10,8,7,.72) 50%,rgba(10,8,7,0) 100%)}
+.archive{background:#0c0a09}
+.archive-big:hover,.archive-sub:hover{color:#ff8a4c}
+.archive-sub:hover{border-color:#ff8a4c}
+
+/* ============================================================
+   4. ROBOT ON SHIFT — warm night, morning stays amber
+   ============================================================ */
+#shift{background:#0c0a09;color:#f6f1ec}
+#shift .tint{background:#3b1e10;opacity:.76}
+#shift .shade{background:linear-gradient(to bottom,rgba(12,10,9,0) 62%,#0c0a09 96%)}
+#shift .night.has-sum .shade{background:linear-gradient(to bottom,rgba(12,10,9,0) 30%,rgba(12,10,9,.92) 72%,#0c0a09 100%)}
+#shift .bubble.bot{background:rgba(14,11,9,.62);border-color:rgba(246,241,236,.16);color:#f6f1ec}
+#shift .note{color:rgba(246,241,236,.72)}
+#shift .label{color:rgba(246,241,236,.8)}
+#shift .mnote{color:rgba(12,11,10,.8)}
+
+/* ============================================================
+   5. REVIEWS / PRICES / FAQ / CONTACT / FOOTER / DIALOG
+   ============================================================ */
+.rev-quote{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.rev-link:hover{background:#fff;color:#0c0b0a;border-color:#fff}
+.pill.accent{background:#ff6a2a;color:#1b0c03}
+.pill.accent:hover{background:#ff8250}
+.price-card{border-top-color:#0c0b0a}
+.faq-list{border-top-color:#0c0b0a}
+.price-rest a:hover{color:#c94616}
+.contact-photo{background:#1a1512}
+.contact-photo figcaption{background:rgba(10,8,7,.72)}
+.ft{border-top-color:rgba(255,255,255,.14)}
+.dlg{background:#0c0a09}
+.dlg-bar{background:#17120f}
+
+/* ============================================================
+   6. RESPONSIVE tints (colour only, same gradients as originals)
+   ============================================================ */
+@media(max-width:820px){
+  #auto .spread--orbit .spread-shade{background:linear-gradient(180deg,rgba(10,8,7,.9),rgba(10,8,7,.55) 40%,rgba(10,8,7,.18) 83%)}
+  .spread-shade{background:linear-gradient(180deg,rgba(10,8,7,.92) 0%,rgba(10,8,7,.72) 52%,rgba(10,8,7,.95) 100%)}
+  .spread--flow .spread-shade{background:linear-gradient(180deg,rgba(36,16,2,.92) 0%,rgba(36,16,2,.74) 52%,rgba(36,16,2,.95) 100%)}
+}
+@media(max-width:760px){
+  .sky-stage{background:#e2541c}
+  .sky-stage[data-sky-mode=intro] .sky-tint{
+    background:
+      linear-gradient(180deg,#ef672b,#ed6328 38%,transparent 48%,transparent 64%,#100b08bd 83%,#100b08 100%);
+  }
+  .sky-stage.sky-js.is-menu-open .sky-nav{background:rgba(14,11,9,.97);box-shadow:0 24px 60px rgba(20,8,2,.55),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .sky-stage.sky-js.is-menu-open .sky-nav a{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
+  .sky-stage.sky-js.is-menu-open .sky-nav-cta{background:#fff;color:#0c0b0a}
+}
+
+/* Foreground contrast on mixed light and dark photographs */
+.sky-stage .sky-cta,.sky-stage .sky-thumb-go,.sky-stage .sky-ctrl,.sky-ctrl .sky-count,.sky-ctrl .sky-arrow{color:white}
+.sky-stage .sky-cta{box-shadow:0 0 0 1px #ffffff55}
+.sky-ctrl .sky-arrow{background:#13100d99;border-color:#ffffff99}
+.sky-ctrl .sky-arrow:hover{color:#111;background:white}
+.sky-ctrl .sky-count{text-shadow:0 1px 4px #000}
+.sky-stage[data-sky-mode=scene],.sky-stage[data-sky-mode=scene] :is(.sky-title,.sky-sub,.sky-brand,.sky-play,.sky-sun,.sky-burger,.sky-kicker,.sky-foot-label){color:white}
+.sky-stage[data-sky-mode=scene] .sky-play-ico{border-color:white}
+.sky-stage[data-sky-mode=scene] .sky-btn{background:white;color:#111}
+.sky-stage[data-sky-mode=scene] .sky-burger-ico i{background:white}
+@media(min-width:761px){
+ .sky-stage[data-sky-mode=scene] .sky-nav a{color:white}
+}
+@media(min-width:761px) and (max-aspect-ratio:4/3){
+ .sky-stage[data-sky-mode=intro] .sky-tint{background:linear-gradient(90deg,#ec6227 30%,#ec6227ed 47%,transparent 68%),linear-gradient(#e76025 0%,transparent 15%)}
+}
+@media(max-width:760px){
+ .sky-stage .sky-foot-label{color:white;text-shadow:0 1px 4px black}
+ .sky-stage.sky-js.is-menu-open .sky-nav a.sky-nav-cta{color:#111}
+ .sky-stage[data-sky-mode=intro] .sky-play{color:#111}
+}
+@media(max-width:760px) and (max-height:745px){
+ .sky-stage[data-sky-mode=intro] .sky-tint{background:linear-gradient(#ef672b,#ed6328 43%,transparent 50%,transparent 61%,#100b08cc 79%,#100b08)}
+}
