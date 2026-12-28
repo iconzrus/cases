@@ -41,9 +41,9 @@
   var SCALE_MAX = 11;    /* drive curve, softened to <6x at the pupil */
   var ZOOM_END = 0.80;   /* zoom reaches max when the iris covers the stage */
   var FOCUS_END = 0.52;  /* lens centre arrives at the viewport centre */
-  var IRIS_IN = 0.39;
+  var IRIS_IN = 0.34;
   var IRIS_OUT = 0.80;
-  var STAGE_FADE = 0.80; /* cross-fade the whole stage over .spread--orbit */
+  var STAGE_FADE = 0.68; /* cross-fade the whole stage over .spread--orbit */
   var TINT_FROM = 0.01, TINT_TO = 0.23;
   var UI_DUR = 0.06;
   var UI_LIFT = 22;
@@ -104,12 +104,14 @@
       W = stage.clientWidth || stage.offsetWidth || 1;
       H = stage.clientHeight || stage.offsetHeight || 1;
       stageH = stage.offsetHeight || H;
-      runway.style.setProperty('--travel', stageH + 'px');
+      runway.style.setProperty('--travel', Math.round(stageH * 1.24) + 'px');
+      runway.style.setProperty('--overlap', stageH + 'px');
       var vh = window.innerHeight || document.documentElement.clientHeight || H;
       var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
       runwayTop = runway.getBoundingClientRect().top + sy;
       delta = Math.max(1, (runway.offsetHeight || stageH) - stageH);
 
+      if (autoSec) autoSec.style.setProperty('--pin-distance', delta + 'px');
       var bcs = null;
       try { bcs = getComputedStyle(bg); } catch (e1) {}
       var bl = pxLen(bcs && bcs.left, W, NaN);
@@ -182,11 +184,6 @@
       dirty = false;
       lastP = p;
 
-      /* .spread--orbit sits under the hero, it slides flush with the top at p=1 */
-      if (autoSec) {
-        var off = p <= 0 ? -stageH : -(stageH * (1 - p));
-        autoSec.style.setProperty('--flight-offset', (Math.abs(off) < 0.05 ? 0 : off).toFixed(2) + 'px');
-      }
       if (p <= 0) { resetVisuals(); return; }
 
       setClass('fl-fly', p > FLY_AT);
@@ -247,14 +244,14 @@
       Ty = clamp(Ty, loY, hiY);
       camera.style.transform = 'translate3d(' + Tx.toFixed(2) + 'px,' + Ty.toFixed(2) + 'px,0) scale(' + S.toFixed(4) + ')';
 
-      /* 4. iris portal opens from the actual on-screen pupil (.39 -> .80) */
+      /* 4. iris portal opens from the actual on-screen pupil (.34 -> .80) */
       var iOn = p >= IRIS_IN;
       setClass('fl-iris', iOn);
       if (iOn) {
         var ex = Tx + S * tgt.x;   /* projected lens centre after clamping */
         var ey = Ty + S * tgt.y;
         var it2 = clamp((p - IRIS_IN) / (IRIS_OUT - IRIS_IN), 0, 1);
-        var ie = Math.pow(it2, 1.75);
+        var ie = smooth(it2 * it2);
         var rx = Math.max(ex, W - ex), ry = Math.max(ey, H - ey);
         var r = (Math.sqrt(rx * rx + ry * ry) + 2) * ie;
         iris.style.setProperty('--iris-x', ex.toFixed(1) + 'px');
@@ -262,7 +259,7 @@
         iris.style.setProperty('--iris-r', r.toFixed(1) + 'px');
       }
 
-      /* 5. .80 -> 1: fade the whole stage over .spread--orbit, then hide it */
+      /* 5. .68 -> 1: fade the whole stage over .spread--orbit, then hide it */
       if (p > STAGE_FADE) {
         var ft = clamp((p - STAGE_FADE) / (1 - STAGE_FADE), 0, 1);
         var so = 1 - smooth(ft);
@@ -294,7 +291,7 @@
       enabled = false;
       resetVisuals();
       runway.classList.remove('fl-on');
-      if (autoSec) autoSec.style.removeProperty('--flight-offset');
+      if (autoSec) autoSec.style.removeProperty('--pin-distance');
       lastP = -1;
       dirty = true;
     }

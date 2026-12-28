@@ -41,7 +41,7 @@
 .runway.fl-on{
   position:relative;z-index:2;
   pointer-events:none;
-  margin-bottom:calc(-1 * var(--travel,100svh));
+  margin-bottom:calc(-1 * var(--overlap,100svh));
 }
 /* A real spacer keeps the sticky child inside the content box. */
 .runway.fl-on::after{content:"";display:block;height:var(--travel,100svh)}
@@ -71,4 +71,23 @@
   .runway.fl-on::after{display:none}
   .runway.fl-on > .sky-stage{position:relative;pointer-events:auto}
   .runway.fl-on .iris{visibility:hidden}
+}
+
+/* Give the first case its own scroll interval before the next panel covers it. */
+@media (prefers-reduced-motion:no-preference){
+  /* The hash target stays at landing height. The browser pins the artwork
+     under the lens even between animation frames on a fast scroll. */
+  .runway.fl-on + #auto{display:flow-root}
+  .runway.fl-on + #auto .spreads{
+    transform:none;
+    display:grid;grid-template-columns:minmax(0,1fr);align-items:start;
+    row-gap:calc(var(--pin-distance, 0px) + clamp(280px,62svh,800px));
+    margin-top:calc(-1 * var(--pin-distance, 0px));
+  }
+  .runway.fl-on + #auto .spread--orbit{
+    position:sticky;
+    top:0;
+    min-height:100dvh;
+    margin-bottom:0;
+  }
 }
