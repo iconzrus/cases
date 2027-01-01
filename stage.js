@@ -37,21 +37,56 @@
         desc: btn.getAttribute('data-desc') || '',
         href: btn.getAttribute('data-href') || '#',
         img: btn.getAttribute('data-img') || '',
+        cat: btn.getAttribute('data-cat') || '',
         btn: btn
       };
     });
     var total = scenes.length;
     var INTRO = {
-      label: 'Разработка и дизайн',
+      label: labelEl.textContent,
       titleHTML: titleEl.innerHTML,
       desc: descEl.textContent,
-      primaryHref: primaryEl.getAttribute('href') || '#auto',
-      primaryTxt: primaryTxt ? primaryTxt.textContent : 'Смотреть работы',
-      primaryIco: primaryIco ? primaryIco.textContent : '↓',
-      secondaryHref: secondaryEl.getAttribute('href') || 'video/',
-      secondaryTxt: secondaryTxt ? secondaryTxt.textContent : 'Видео',
       img: 'img/portrait.webp'
     };
+    var MODES = {
+      all: {
+        label: INTRO.label,
+        titleHTML: INTRO.titleHTML,
+        desc: INTRO.desc,
+        cats: null,
+        archive: { big: 'Каталог проектов', bigHref: 'works.html', sub: '12 новых проектов', subHref: 'works.html?view=new' }
+      },
+      ai: {
+        label: 'ИИ и автоматизация',
+        titleHTML: 'ИИ и боты<br>для бизнеса',
+        desc: 'Боты, сверка данных и отчёты по кнопке. Попробуйте демо «Орбита» и «Поток» на тестовых данных.',
+        cats: { ai: true },
+        archive: { big: 'Автоматизация', bigHref: 'works.html?view=auto', sub: 'Демо «Орбита» и «Поток»', subHref: '#auto' }
+      },
+      video: {
+        label: 'Видео',
+        titleHTML: 'Видео<br>и анимация',
+        desc: 'ИИ-мультфильмы, интро и монтаж роликов для бизнеса. Смотрите «Суперкоманду» — новогодний ИИ-мультфильм.',
+        cats: { video: true },
+        archive: { big: 'Все видео', bigHref: 'video/', sub: 'Кейс «Суперкоманда»', subHref: 'superkomanda/' }
+      }
+    };
+    var SECTION_MAP = {
+      all: { auto: true, works: true, video: true, shift: true },
+      ai: { auto: true, works: false, video: false, shift: true },
+      video: { auto: false, works: false, video: true, shift: false }
+    };
+    var mode = 'all';
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll('.sky-mode'));
+    var elAuto = document.getElementById('auto');
+    var elWorks = document.getElementById('works');
+    var elVideo = document.getElementById('video');
+    var elShift = document.getElementById('shift');
+    var elShiftLead = document.querySelector('.shift-lead');
+    var archiveBig = document.querySelector('.archive .archive-big');
+    var archiveSub = document.querySelector('.archive .archive-sub');
+    var archiveBigTxt = archiveBig ? archiveBig.querySelector('span') : null;
+    var archiveSubTxt = archiveSub ? archiveSub.querySelector('span') : null;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)');
     var current = -1;
@@ -66,16 +101,69 @@
     }
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
+    function allowed(i) {
+      var cats = MODES[mode].cats;
+      return !cats || !!cats[scenes[i].cat];
+    }
+    function visibleIndices() {
+      var list = [];
+      for (var i = 0; i < total; i++) if (allowed(i)) list.push(i);
+      return list;
+    }
+
     function updateCount() {
       if (!countEl) return;
-      var n = current + 2;
-      countEl.textContent = pad(n) + ' / ' + pad(total + 1);
+      var vis = visibleIndices();
+      var pos = current < 0 ? 0 : vis.indexOf(current) + 1;
+      if (pos < 0) pos = 0;
+      countEl.textContent = pad(pos + 1) + ' / ' + pad(vis.length + 1);
     }
 
     function updateThumbs() {
       thumbs.forEach(function (btn, i) {
+        var item = btn.closest ? btn.closest('.sky-item') : null;
+        if (item) item.style.display = allowed(i) ? '' : 'none';
         btn.setAttribute('aria-pressed', i === current ? 'true' : 'false');
       });
+    }
+
+    function updateModeButtons() {
+      modeBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-sky-filter') === mode ? 'true' : 'false');
+      });
+    }
+
+    function setShown(el, on) {
+      if (!el) return;
+      el.style.display = on ? '' : 'none';
+    }
+
+    function applySections() {
+      var map = SECTION_MAP[mode] || SECTION_MAP.all;
+      setShown(elAuto, map.auto);
+      setShown(elWorks, map.works);
+      setShown(elVideo, map.video);
+      setShown(elShiftLead, map.shift);
+      setShown(elShift, map.shift);
+      var a = MODES[mode].archive;
+      if (archiveBig) archiveBig.setAttribute('href', a.bigHref);
+      if (archiveBigTxt) archiveBigTxt.textContent = a.big;
+      if (archiveSub) archiveSub.setAttribute('href', a.subHref);
+      if (archiveSubTxt) archiveSubTxt.textContent = a.sub;
+    }
+
+    function setMode(next) {
+      if (!MODES[next] || next === mode) return;
+      mode = next;
+      updateModeButtons();
+      applySections();
+      if (current >= 0 && !allowed(current)) {
+        show(-1, { animated: true });
+        return;
+      }
+      fillHero();
+      updateThumbs();
+      updateCount();
     }
 
     var bg = root.querySelector('.sky-bg');
@@ -96,15 +184,11 @@
     placeLens();
     function fillHero() {
       if (current < 0) {
-        root.setAttribute('data-sky-mode', 'intro');
-        labelEl.textContent = INTRO.label;
-        titleEl.innerHTML = INTRO.titleHTML;
-        descEl.textContent = INTRO.desc;
-        primaryEl.setAttribute('href', INTRO.primaryHref);
-        if (primaryTxt) primaryTxt.textContent = INTRO.primaryTxt;
-        if (primaryIco) primaryIco.textContent = INTRO.primaryIco;
-        secondaryEl.setAttribute('href', INTRO.secondaryHref);
-        if (secondaryTxt) secondaryTxt.textContent = INTRO.secondaryTxt;
+        var m = MODES[mode];
+        root.setAttribute('data-sky-mode', mode === 'all' ? 'intro' : 'intro-' + mode);
+        labelEl.textContent = m.label;
+        titleEl.innerHTML = m.titleHTML;
+        descEl.textContent = m.desc;
       } else {
         var s = scenes[current];
         root.setAttribute('data-sky-mode', 'scene');
@@ -112,7 +196,7 @@
         titleEl.textContent = s.title;
         descEl.textContent = s.desc;
         primaryEl.setAttribute('href', s.href);
-        if (primaryTxt) primaryTxt.textContent = s.href.includes('wk2-video') ? 'Смотреть кейс' : 'Открыть демо';
+        if (primaryTxt) primaryTxt.textContent = s.cat === 'video' ? 'Смотреть кейс' : 'Открыть демо';
         if (primaryIco) primaryIco.textContent = '↗';
         secondaryEl.setAttribute('href', '#top');
         if (secondaryTxt) secondaryTxt.textContent = 'К началу';
@@ -148,6 +232,7 @@
     function show(index, opts) {
       opts = opts || {};
       if (index < -1 || index >= total) index = -1;
+      if (index >= 0 && !allowed(index)) index = -1;
       if (index === current) return;
       current = index;
       fillHero();
@@ -172,14 +257,55 @@
       });
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', function () {
-      var next = current <= 0 ? (current === 0 ? -1 : total - 1) : current - 1;
-      show(next, { animated: true });
-    });
-    if (nextBtn) nextBtn.addEventListener('click', function () {
-      var next = current >= total - 1 ? -1 : current + 1;
-      show(next, { animated: true });
-    });
+    function move(dir) {
+      var vis = visibleIndices();
+      if (!vis.length || current < 0) {
+        show(dir > 0 ? vis[0] : vis[vis.length - 1], { animated: true });
+        return;
+      }
+      var pos = vis.indexOf(current);
+      var np = pos + dir;
+      if (pos < 0 || np < 0 || np >= vis.length) show(-1, { animated: true });
+      else show(vis[np], { animated: true });
+    }
+    if (prevBtn) prevBtn.addEventListener('click', function () { move(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { move(1); });
+
+    if (modeBtns.length) {
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.getAttribute('data-sky-filter') || 'all');
+        });
+      });
+    }
+
+    /* anchor links: bring back a section hidden by the current filter first */
+    function ensureVisibleFor(id) {
+      if (!id) return;
+      if (id === 'works' && mode !== 'all') setMode('all');
+      else if (id === 'video' && mode === 'ai') setMode('video');
+      else if ((id === 'auto' || id === 'shift') && mode === 'video') setMode('ai');
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = (a.getAttribute('href') || '').slice(1);
+      if (!id || id === 'top') return;
+      ensureVisibleFor(id);
+    }, true);
+    function onHash() {
+      var id = '';
+      try { id = decodeURIComponent((window.location.hash || '').slice(1)); } catch (err) { id = (window.location.hash || '').slice(1); }
+      if (!id) return;
+      ensureVisibleFor(id);
+      var el = document.getElementById(id);
+      if (!el) return;
+      window.requestAnimationFrame(function () {
+        try { el.scrollIntoView({ block: 'start' }); } catch (err) { el.scrollIntoView(); }
+      });
+    }
+    window.addEventListener('hashchange', onHash);
+    if (window.location.hash) onHash();
 
     if (brand) brand.addEventListener('click', function (e) {
       e.preventDefault();
@@ -221,7 +347,7 @@
     root.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1) { touchOk = false; return; }
       var t = e.target;
-      if (t && t.closest && t.closest('.sky-strip, .sky-nav, .sky-burger, .sky-cta, .sky-thumb-go')) {
+      if (t && t.closest && t.closest('.sky-modes, .sky-strip, .sky-burger, .sky-cta, .sky-thumb-go')) {
         touchOk = false;
         return;
       }
@@ -289,6 +415,8 @@
 
     /* boot: paint intro without a wipe, replay stagger */
     setLayerImg(layerA, INTRO.img);
+    applySections();
+    updateModeButtons();
     updateThumbs();
     updateCount();
     replayStagger();

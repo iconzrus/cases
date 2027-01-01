@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="story.css?v=2">
 <link rel="stylesheet" href="css/shift.css?v=5">
 <link rel="preload" href="img/portrait.webp" as="image">
-<link rel="stylesheet" href="stage.css?v=5">
+<link rel="stylesheet" href="stage.css?v=6">
 <link rel="stylesheet" href="v2/flight.css?v=5">
 <link rel="stylesheet" href="v2/amber.css">
 </head><body><main>
@@ -61,7 +61,12 @@
     <h1 class="sky-title" data-sky="title">Сайты, боты<br>и ИИ-сервисы</h1>
     <p class="sky-sub" data-sky="desc">Автоматизирую продажи и закупки. Три года разрабатывал «Финуслуги» Московской биржи на Java.</p>
     <div class="sky-actions">
-      <a class="sky-btn" href="works.html" data-sky="primary"><span data-sky="primary-txt">Все работы</span><span class="sky-btn-ico" data-sky="primary-ico" aria-hidden="true">↗</span></a>
+      <div class="sky-modes" role="group" aria-label="Направления проектов">
+        <button class="sky-mode" type="button" data-sky-filter="all" aria-pressed="true">Все</button>
+        <button class="sky-mode" type="button" data-sky-filter="ai" aria-pressed="false">ИИ и автоматизация</button>
+        <button class="sky-mode" type="button" data-sky-filter="video" aria-pressed="false">Видео</button>
+      </div>
+      <a class="sky-btn" href="works.html" data-sky="primary"><span data-sky="primary-txt">Каталог проектов</span><span class="sky-btn-ico" data-sky="primary-ico" aria-hidden="true">↗</span></a>
       <a class="sky-play" href="video/" data-sky="secondary">
         <span class="sky-play-ico" aria-hidden="true">
           <svg class="sky-ico-play" viewBox="0 0 24 24" width="18" height="18"><path d="M9 5.6v12.8L19.6 12z" fill="currentColor"/></svg>
@@ -77,28 +82,28 @@
     <div class="sky-rail">
       <ul class="sky-strip" data-sky="strip">
         <li class="sky-item">
-          <button class="sky-thumb" type="button" data-index="0" data-title="Орбита" data-label="ИИ для бизнеса · Демо" data-desc="Директор сверяет обещания рекламы с регламентом и ставит задачи двум отделам в одном диалоге." data-href="orbita/" data-img="v2/orbit.webp" aria-pressed="false">
+          <button class="sky-thumb" type="button" data-index="0" data-cat="ai" data-title="Орбита" data-label="ИИ для бизнеса · Демо" data-desc="Директор сверяет обещания рекламы с регламентом и ставит задачи двум отделам в одном диалоге." data-href="orbita/" data-img="v2/orbit.webp" aria-pressed="false">
             <img src="v2/orbit.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
             <span class="sky-thumb-title">Орбита</span>
           </button>
           <a class="sky-thumb-go" href="orbita/" aria-label="Открыть демо: Орбита"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
         </li>
         <li class="sky-item">
-          <button class="sky-thumb" type="button" data-index="1" data-title="Поток" data-label="Закупки · Демо" data-desc="Загрузите заказ из Excel, выберите замену и согласуйте закупку у поставщика." data-href="potok/demo/" data-img="v2/flow.webp" aria-pressed="false">
+          <button class="sky-thumb" type="button" data-index="1" data-cat="ai" data-title="Поток" data-label="Закупки · Демо" data-desc="Загрузите заказ из Excel, выберите замену и согласуйте закупку у поставщика." data-href="potok/demo/" data-img="v2/flow.webp" aria-pressed="false">
             <img src="v2/flow.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
             <span class="sky-thumb-title">Поток</span>
           </button>
           <a class="sky-thumb-go" href="potok/demo/" aria-label="Открыть демо: Поток"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
         </li>
         <li class="sky-item">
-          <button class="sky-thumb" type="button" data-index="2" data-title="Тёплый контур" data-label="Сайт · Демо" data-desc="Осмотрите дом через тепловизор и рассчитайте стоимость строительства." data-href="teplo/" data-img="teplo/night.webp" aria-pressed="false">
+          <button class="sky-thumb" type="button" data-index="2" data-cat="works" data-title="Тёплый контур" data-label="Сайт · Демо" data-desc="Осмотрите дом через тепловизор и рассчитайте стоимость строительства." data-href="teplo/" data-img="teplo/night.webp" aria-pressed="false">
             <img src="teplo/night.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
             <span class="sky-thumb-title">Тёплый контур</span>
           </button>
           <a class="sky-thumb-go" href="teplo/" aria-label="Открыть демо: Тёплый контур"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
         </li>
         <li class="sky-item">
-          <button class="sky-thumb" type="button" data-index="3" data-title="Суперкоманда" data-label="Видео · Заказ" data-desc="Новогодний ИИ-мультфильм. Смотрите сцену с Врединой и волшебными часами." data-href="superkomanda/" data-img="superkomanda/poster.jpg" aria-pressed="false">
+          <button class="sky-thumb" type="button" data-index="3" data-cat="video" data-title="Суперкоманда" data-label="Видео · Заказ" data-desc="Новогодний ИИ-мультфильм. Смотрите сцену с Врединой и волшебными часами." data-href="superkomanda/" data-img="superkomanda/poster.jpg" aria-pressed="false">
             <img src="superkomanda/poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
             <span class="sky-thumb-title">Суперкоманда</span>
           </button>
@@ -221,7 +226,7 @@
 <div class="archive-inner" data-reveal>
 <p class="eyebrow light">Полный архив</p>
 <div class="archive-links">
-<a class="archive-big" href="works.html"><span>Все работы</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="archive-big" href="works.html"><span>Каталог проектов</span><span class="arr" aria-hidden="true">↗</span></a>
 <a class="archive-sub" href="works.html?view=new"><span>12 новых проектов</span><span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </div>
@@ -385,6 +390,6 @@
 </dialog>
 <script src="js/shift.js?v=4"></script>
 <script src="story.js?v=2"></script>
-<script src="stage.js?v=4"></script>
+<script src="stage.js?v=5"></script>
 <script src="v2/flight.js?v=4"></script>
 </body></html>
