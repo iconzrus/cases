@@ -16,6 +16,7 @@
 <style>
 @font-face{font-family:T;src:url(fonts/TikTokSans.woff) format("woff");font-weight:300 900;font-stretch:75% 150%;font-display:swap}
 :root{--ink:#10152c;--blue:#134eef;--orange:#ff5c21;--paper:#f7f8fb;--pad:clamp(20px,5vw,88px)}
+
 </style>
 <link rel="stylesheet" href="story.css?v=2">
 <link rel="stylesheet" href="css/shift.css?v=5">
@@ -46,8 +47,8 @@
  #video #video-h{font-size:min(11.4vw,64px)}
 }
 .sky-stage .sky-hero.is-entering .sky-sub{animation:none}
-/* filmstrip: five cards fit beside the arrows on every desktop width */
-@media (min-width:761px){.sky-stage .sky-item{width:12.4vw}}
+/* Featured projects stay in the left column. */
+
 
 .cat{position:relative;background:#0c0a09;color:#f6f1ec;padding:clamp(58px,7vw,104px) var(--pad) clamp(52px,6vw,92px);overflow:hidden}
 .cat::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 10% 0%,rgba(226,84,28,.24),transparent 70%),radial-gradient(42% 40% at 100% 18%,rgba(255,138,76,.11),transparent 70%);pointer-events:none}
@@ -82,6 +83,7 @@
 .cat-empty{margin:26px 0 0;font-size:17px;color:rgba(246,241,236,.72)}
 .cat-empty a{color:#ff9a63;text-decoration:underline}
 @media (max-width:600px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat-meta{padding:10px 10px 12px}.cat-name{font-size:13.5px}.cat-tag{font-size:9.5px}.cat-h{font-size:clamp(38px,12vw,56px)}.cat-search{flex-basis:100%;max-width:none}.cat-filters{max-width:100%;flex-wrap:nowrap}.cat-filters button{padding:0 12px;font-size:13.5px;white-space:nowrap}}
+@media (max-width:600px){.sky-modes,.cat-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;border-radius:20px;gap:4px}.sky-stage .sky-mode,.cat-filters button{min-width:0;padding:0 8px;font-size:13px;line-height:1.15;white-space:normal}}
 @media (prefers-reduced-motion:reduce){.cat-card,.cat-cover img,.sky-all{transition:none}}
 
 /* flight landing: catalog takes the place of the route to #auto, sticky scene stays */
@@ -90,6 +92,38 @@
   #auto .spreads{margin-top:0;--flight:0px}
 }
 /* Keep the catalog anchor at the end of the flight defined in v2/flight.css. */
+
+.sky-stage[data-sky-mode="intro-sites"] .sky-tint{background:linear-gradient(90deg,#e2541c 15%,#e2541ce0 36%,transparent 68%)}
+.sky-stage[data-sky-mode^="intro"] .sky-ctrl .sky-arrow{color:#110d09;background:#ffffff26;border-color:#110d0966}
+.sky-stage[data-sky-mode^="intro"] .sky-ctrl .sky-arrow:hover{background:#fff}
+.sky-stage[data-sky-mode^="intro"] .sky-count{color:#110d09;text-shadow:none}
+.sky-stage .sky-strip{scrollbar-width:none;overflow-x:auto;scroll-snap-type:x mandatory}
+.sky-stage .sky-strip::-webkit-scrollbar{display:none}
+.sky-stage .sky-item{scroll-snap-align:start}
+@media(min-width:761px){
+ .sky-stage .sky-foot{width:46vw;max-width:1480px;box-sizing:content-box;padding-right:0}
+ .sky-stage .sky-foot-label{height:42px;display:flex;align-items:center;margin:0 0 10px}
+ .sky-stage .sky-ctrl{position:absolute;right:0;top:0;gap:8px}
+ .sky-stage .sky-arrow{width:40px;height:40px}
+ .sky-stage .sky-strip{width:100%;gap:1vw}
+ .sky-stage .sky-item{width:calc((100% - 2vw)/3)}
+ .sky-stage .sky-thumb-title{font-size:clamp(14px,1.25vw,26px);left:6%;bottom:9%}
+ .sky-stage .sky-mode{padding:0 clamp(9px,1vw,23px)}
+ .sky-stage .sky-actions{flex-wrap:wrap;max-width:51vw;gap:12px}
+}
+@media(min-width:761px) and (max-width:1099px){
+ .sky-stage .sky-item{width:calc((100% - 1vw)/2)}
+ .sky-stage .sky-foot-label{font-size:10px}
+ .sky-stage .sky-actions{max-width:56vw}
+}
+@media(max-width:760px){
+ .sky-stage[data-sky-mode^="intro"] .sky-tint{background:linear-gradient(#ef672b,#ed6328 47%,transparent 56%,#100b0833 68%,#100b08 94%)}
+ .sky-stage[data-sky-mode^="intro"] .sky-ctrl .sky-arrow{background:#17110ed9;color:white;border-color:#ffffff80}
+ .sky-stage[data-sky-mode^="intro"] .sky-count{color:white}
+ .sky-stage[data-sky-mode^="intro"] .sky-all:not(:hover){background:#f67940}
+ .sky-stage .sky-actions{flex-wrap:wrap;gap:10px}
+ .sky-stage .sky-modes{max-width:100%}
+}
 </style>
 </head><body><main>
 <div class="runway" id="top">
@@ -132,6 +166,7 @@
       <div class="sky-modes" role="group" aria-label="Направления проектов">
         <button class="sky-mode" type="button" data-sky-filter="all" aria-pressed="true">Все</button>
         <button class="sky-mode" type="button" data-sky-filter="ai" aria-pressed="false">ИИ и автоматизация</button>
+        <button class="sky-mode" type="button" data-sky-filter="sites" aria-pressed="false">Сайты и лендинги</button>
         <button class="sky-mode" type="button" data-sky-filter="video" aria-pressed="false">Видео</button>
       </div>
       <a class="sky-all" href="#catalog"><span>К работам</span><b data-cat-shown>49</b><span class="sky-all-arr" aria-hidden="true">↓</span></a>
@@ -172,14 +207,21 @@
           <a class="sky-thumb-go" href="teplo/" aria-label="Открыть демо: Тёплый контур"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
         </li>
         <li class="sky-item">
-          <button class="sky-thumb" type="button" data-index="3" data-cat="video" data-title="Суперкоманда" data-label="Видео · Заказ" data-desc="Новогодний ИИ-мультфильм. Смотрите сцену с Врединой и волшебными часами." data-href="superkomanda/" data-img="superkomanda/poster.jpg" aria-pressed="false">
+          <button class="sky-thumb" type="button" data-index="3" data-cat="works" data-title="Круг" data-label="Сайт · Демо" data-desc="Попробуйте выточить вазу на гончарном круге и выберите занятие в мастерской." data-href="krug/" data-img="krug/frames/000.webp" aria-pressed="false">
+            <img src="krug/frames/000.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <span class="sky-thumb-title">Круг</span>
+          </button>
+          <a class="sky-thumb-go" href="krug/" aria-label="Открыть демо: Круг"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
+        </li>
+        <li class="sky-item">
+          <button class="sky-thumb" type="button" data-index="4" data-cat="video" data-title="Суперкоманда" data-label="Видео · Заказ" data-desc="Новогодний ИИ-мультфильм. Смотрите сцену с Врединой и волшебными часами." data-href="superkomanda/" data-img="superkomanda/poster.jpg" aria-pressed="false">
             <img src="superkomanda/poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
             <span class="sky-thumb-title">Суперкоманда</span>
           </button>
           <a class="sky-thumb-go" href="superkomanda/" aria-label="Открыть кейс: Суперкоманда"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
         </li>
         <li class="sky-item">
-          <button class="sky-thumb" type="button" data-index="4" data-cat="video" data-title="Мафия" data-label="Видео · Заказ" data-desc="Интро для игры с говорящим персонажем. От выхода из лифта до первой реплики за 87 секунд." data-href="works.html#wk2-video" data-img="reels/mafia.jpg" aria-pressed="false">
+          <button class="sky-thumb" type="button" data-index="5" data-cat="video" data-title="Мафия" data-label="Видео · Заказ" data-desc="Интро для игры с говорящим персонажем. От выхода из лифта до первой реплики за 87 секунд." data-href="works.html#wk2-video" data-img="reels/mafia.jpg" aria-pressed="false">
             <img src="reels/mafia.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
             <span class="sky-thumb-title">Мафия</span>
           </button>
@@ -209,6 +251,7 @@
 <div class="cat-filters" role="group" aria-label="Направление работ">
 <button type="button" data-cat-filter="all" aria-pressed="true">Все</button>
 <button type="button" data-cat-filter="ai" aria-pressed="false">ИИ и автоматизация</button>
+<button type="button" data-cat-filter="sites" aria-pressed="false">Сайты и лендинги</button>
 <button type="button" data-cat-filter="video" aria-pressed="false">Видео</button>
 </div>
 <p class="cat-status" data-cat-status aria-live="polite">Показано 49 из 49 работ</p>
@@ -537,7 +580,7 @@
 </dialog>
 <script src="js/shift.js?v=4"></script>
 <script src="story.js?v=2"></script>
-<script src="stage.js?v=5"></script>
+<script src="stage.js?v=6"></script>
 <script src="v2/flight.js?v=4"></script>
-<script src="js/finder34.js?v=home49"></script>
+<script src="js/finder34.js?v=home50"></script>
 </body></html>

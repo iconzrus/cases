@@ -63,6 +63,13 @@
         cats: { ai: true },
         archive: { big: 'Автоматизация', bigHref: 'works.html?view=auto', sub: 'Демо «Орбита» и «Поток»', subHref: '#auto' }
       },
+      sites: {
+        label: 'Сайты и лендинги',
+        titleHTML: 'Сайты<br>и лендинги',
+        desc: 'Слепите вазу на сайте мастерской «Круг» или рассчитайте стоимость дома в «Тёплом контуре».',
+        cats: { works: true },
+        archive: { big: 'Сайты и лендинги', bigHref: 'works.html?view=sites', sub: 'Мастерская «Круг»', subHref: 'krug/' }
+      },
       video: {
         label: 'Видео',
         titleHTML: 'Видео<br>и анимация',
@@ -74,6 +81,7 @@
     var SECTION_MAP = {
       all: { auto: true, works: true, video: true, shift: true },
       ai: { auto: true, works: false, video: false, shift: true },
+      sites: { auto: false, works: true, video: false, shift: false },
       video: { auto: false, works: false, video: true, shift: false }
     };
     var mode = 'all';
@@ -111,9 +119,20 @@
       return list;
     }
 
+    function pages() {
+      return Math.max(1, Math.round(strip.scrollWidth / Math.max(1, strip.clientWidth)));
+    }
     function updateCount() {
       if (!countEl) return;
       var vis = visibleIndices();
+      var paging = current < 0 && strip && pages() > 1;
+      if (prevBtn) prevBtn.setAttribute('aria-label', paging ? 'Предыдущие проекты' : 'Предыдущий проект');
+      if (nextBtn) nextBtn.setAttribute('aria-label', paging ? 'Следующие проекты' : 'Следующий проект');
+      if (paging) {
+        var page = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+        countEl.textContent = pad(page + 1) + ' / ' + pad(pages());
+        return;
+      }
       var pos = current < 0 ? 0 : vis.indexOf(current) + 1;
       if (pos < 0) pos = 0;
       countEl.textContent = pad(pos + 1) + ' / ' + pad(vis.length + 1);
@@ -155,6 +174,7 @@
     function setMode(next) {
       if (!MODES[next] || next === mode) return;
       mode = next;
+      if (strip) strip.scrollLeft = 0;
       updateModeButtons();
       applySections();
       if (current >= 0 && !allowed(current)) {
@@ -237,9 +257,11 @@
       current = index;
       fillHero();
       updateThumbs();
-      if (current >= 0 && matchMedia('(max-width:760px)').matches) {
+      if (current >= 0) {
         const rail = thumbs[current].closest('.sky-strip');
-        rail.scrollLeft += thumbs[current].getBoundingClientRect().left - rail.getBoundingClientRect().left;
+        var box = thumbs[current].getBoundingClientRect();
+        var edge = rail.getBoundingClientRect();
+        if (box.left < edge.left - 1 || box.right > edge.right + 1) rail.scrollLeft += box.left - edge.left;
       }
       updateCount();
       wipeTo(current < 0 ? INTRO.img : scenes[current].img);
@@ -257,7 +279,18 @@
       });
     }
 
+    if (strip) {
+      strip.addEventListener('scroll', updateCount, {passive:true});
+      window.addEventListener('resize', updateCount);
+    }
     function move(dir) {
+      if (strip && current < 0 && pages() > 1) {
+        var n = pages();
+        var page = Math.round(strip.scrollLeft / strip.clientWidth);
+        var target = (page + dir + n) % n;
+        strip.scrollTo({left:target * (strip.scrollWidth - strip.clientWidth) / (n - 1),behavior:reduce && reduce.matches ? 'instant' : 'smooth'});
+        return;
+      }
       var vis = visibleIndices();
       if (!vis.length || current < 0) {
         show(dir > 0 ? vis[0] : vis[vis.length - 1], { animated: true });
@@ -282,9 +315,10 @@
     /* anchor links: bring back a section hidden by the current filter first */
     function ensureVisibleFor(id) {
       if (!id) return;
-      if (id === 'works' && mode !== 'all') setMode('all');
-      else if (id === 'video' && mode === 'ai') setMode('video');
-      else if ((id === 'auto' || id === 'shift') && mode === 'video') setMode('ai');
+      var next = id === 'works' ? 'sites' : id === 'video' ? 'video' : (id === 'auto' || id === 'shift') ? 'ai' : null;
+      if (!next || mode === 'all' || next === mode) return;
+      var btn = root.querySelector('[data-sky-filter="' + next + '"]');
+      if (btn) btn.click();
     }
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;

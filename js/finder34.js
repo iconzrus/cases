@@ -280,7 +280,7 @@
     }
 
     function setCat(next, fromTop) {
-      if (next !== 'ai' && next !== 'video') next = 'all';
+      if (next !== 'ai' && next !== 'sites' && next !== 'video') next = 'all';
       state.cat = next;
       render();
       if (!fromTop) {
