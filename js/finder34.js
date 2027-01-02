@@ -1,7 +1,9 @@
-/* works.html: библиотека портфолио — вкладки, поиск, счётчик, якоря */
+/* works.html: библиотека портфолио — вкладки, поиск, счётчик, якоря; index.html: сетка всех работ */
 (function () {
   'use strict';
   var doc = document;
+
+  function initWorks() {
   var q = doc.getElementById('wk3-q');
   var clearBtn = doc.getElementById('wk3-clear');
   var resetBtn = doc.getElementById('wk3-reset');
@@ -13,7 +15,7 @@
   if (!q || !tabs.length) return;
 
   var items = Array.prototype.slice.call(doc.querySelectorAll(
-    '.wk2-card, #wk2-video, .wk2-reels:not(.wk3-films), #final-reels figure, #wk2-mini .wk2-case'
+    '.wk2-card, #movies .wk2-case, .wk2-reels:not(.wk3-films), #final-reels figure, #wk2-mini .wk2-case'
   )).filter(function (el) {
     return !el.closest('#dlg, #auto-dlg');
   });
@@ -54,7 +56,7 @@
 
   function catOf(el) {
     if (el.closest('.wk2-mini-sec')) return 'mini';
-    if (el.matches('.wk2-reels, #wk2-video, #final-reels figure')) return 'video';
+    if (el.matches('.wk2-reels, #movies .wk2-case, #final-reels figure')) return 'video';
     if (el.closest('.wk2-auto') || el.closest('.wk3-featured')) return 'auto';
     if (el.closest('.wk2-sites')) return 'sites';
     return 'auto';
@@ -229,4 +231,83 @@
   if (!location.hash && tabs.some(function (t) { return t.dataset.tab === initial; })) setTab(initial);
   apply();
   revealHash();
+  }
+
+  /* ---------- index.html: сетка всех работ, поиск, счётчик, фильтры ---------- */
+  function initCatalog() {
+    var grid = doc.getElementById('cat-grid');
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.cat-card[data-work-id]'));
+    var input = doc.getElementById('cat-q');
+    var emptyBox = doc.querySelector('[data-cat-empty]');
+    var shownEls = Array.prototype.slice.call(doc.querySelectorAll('[data-cat-shown]'));
+    var statusEl = doc.querySelector('[data-cat-status]');
+    var localBtns = Array.prototype.slice.call(doc.querySelectorAll('[data-cat-filter]'));
+    var topBtns = Array.prototype.slice.call(doc.querySelectorAll('.sky-mode[data-sky-filter]'));
+    var total = cards.length;
+    var state = { cat: 'all', query: '' };
+
+    function norm(v) {
+      return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»“”"„]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    var recs = cards.map(function (el) {
+      return { el: el, cat: el.getAttribute('data-cat') || '', hay: norm(el.getAttribute('data-q') || el.textContent) };
+    });
+
+    function matches(rec, tokens) {
+      for (var i = 0; i < tokens.length; i++) {
+        if (tokens[i] && rec.hay.indexOf(tokens[i]) === -1) return false;
+      }
+      return true;
+    }
+
+    function render() {
+      var tokens = norm(state.query).split(' ').filter(Boolean);
+      var shown = 0;
+      recs.forEach(function (rec) {
+        var ok = (state.cat === 'all' || rec.cat === state.cat) && matches(rec, tokens);
+        rec.el.hidden = !ok;
+        if (ok) shown++;
+      });
+      shownEls.forEach(function (el) { el.textContent = String(shown); });
+      if (statusEl) {
+        statusEl.textContent = shown === total ? ('Все ' + total + ' работ') : ('Показано ' + shown + ' из ' + total + ' работ');
+      }
+      if (emptyBox) emptyBox.hidden = shown !== 0;
+      localBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-cat-filter') === state.cat ? 'true' : 'false');
+      });
+    }
+
+    function setCat(next, fromTop) {
+      if (next !== 'ai' && next !== 'video') next = 'all';
+      state.cat = next;
+      render();
+      if (!fromTop) {
+        var top = topBtns.filter(function (b) { return b.getAttribute('data-sky-filter') === next; })[0];
+        if (top) top.click();
+      }
+    }
+
+    localBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setCat(b.getAttribute('data-cat-filter') || 'all', false); });
+    });
+    topBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setCat(b.getAttribute('data-sky-filter') || 'all', true); });
+    });
+    if (input) {
+      input.addEventListener('input', function () { state.query = input.value; render(); });
+      input.addEventListener('search', function () { state.query = input.value; render(); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && input.value) { input.value = ''; state.query = ''; render(); }
+      });
+    }
+
+    var pressed = topBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+    state.cat = pressed ? (pressed.getAttribute('data-sky-filter') || 'all') : 'all';
+    render();
+  }
+
+  if (doc.getElementById('cat-grid')) initCatalog();
+  initWorks();
 })();

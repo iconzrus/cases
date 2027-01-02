@@ -23,6 +23,78 @@
 <link rel="stylesheet" href="stage.css?v=6">
 <link rel="stylesheet" href="v2/flight.css?v=5">
 <link rel="stylesheet" href="v2/amber.css">
+<style>
+/* --- home catalog grid + hero link (index.html only) --- */
+.cat,.cat *{box-sizing:border-box}
+.sky-all{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid #0c0b0a;color:#0c0b0a;font-weight:700;font-size:clamp(15px,1.05vw,17px);letter-spacing:-.01em;transition:background-color .2s,color .2s,transform .2s}
+.sky-all b{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;border-radius:999px;background:#0c0b0a;color:#fff;font-size:.8em;font-variant-numeric:tabular-nums;transition:background-color .2s,color .2s}
+.sky-all-arr{font-size:1.05em;line-height:1;transition:transform .22s}
+.sky-all:hover,.sky-all:focus-visible{background:#0c0b0a;color:#fff;transform:translateY(-2px)}
+.sky-all:hover b,.sky-all:focus-visible b{background:#fff;color:#0c0b0a}
+.sky-all:hover .sky-all-arr{transform:translateY(3px)}
+.sky-all:focus-visible{outline:2px solid #0c0b0a;outline-offset:3px}
+.sky-stage[data-sky-mode="scene"] .sky-all{color:#fff;border-color:rgba(255,255,255,.7)}
+.sky-stage[data-sky-mode="scene"] .sky-all b{background:#fff;color:#0c0b0a}
+@media (max-width:760px){.sky-stage[data-sky-mode="intro"] .sky-all:not(:hover):not(:focus-visible){background:#f67940}.sky-stage .sky-all{min-height:44px;padding:0 14px;font-size:14px}}
+@media (max-width:380px){.sky-actions{flex-wrap:wrap;row-gap:10px}}
+
+
+@media(max-width:760px){
+ .sky-stage .sky-strip{width:100%;margin-right:0;padding-right:0}
+ .sky-stage .sky-item{width:calc(50% - 5px)}
+ .sky-stage .sky-thumb-title{font-size:clamp(13px,4vw,16px)}
+ #video #video-h{font-size:min(11.4vw,64px)}
+}
+.sky-stage .sky-hero.is-entering .sky-sub{animation:none}
+/* filmstrip: five cards fit beside the arrows on every desktop width */
+@media (min-width:761px){.sky-stage .sky-item{width:12.4vw}}
+
+.cat{position:relative;background:#0c0a09;color:#f6f1ec;padding:clamp(58px,7vw,104px) var(--pad) clamp(52px,6vw,92px);overflow:hidden}
+.cat::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 10% 0%,rgba(226,84,28,.24),transparent 70%),radial-gradient(42% 40% at 100% 18%,rgba(255,138,76,.11),transparent 70%);pointer-events:none}
+.cat>*{position:relative}
+.cat-head{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(24px,3.2vw,44px)}
+.cat-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.16em;font-family:T,system-ui,sans-serif;font-weight:900;font-size:clamp(42px,6.6vw,112px);line-height:.9;letter-spacing:-.05em;color:#fff}
+.cat-num{font-size:.4em;font-weight:800;letter-spacing:-.02em;color:#ff8a4c;font-variant-numeric:tabular-nums}
+.cat-lead{margin:0;max-width:36em;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:rgba(246,241,236,.74)}
+.cat-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:clamp(4px,.9vw,10px)}
+.cat-search{position:relative;flex:1 1 260px;max-width:520px;min-width:0}
+.cat-search svg{position:absolute;left:18px;top:50%;width:18px;height:18px;margin-top:-9px;color:rgba(246,241,236,.55);pointer-events:none}
+.cat-search input{width:100%;height:54px;padding:0 18px 0 48px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;outline:none;transition:border-color .2s,background-color .2s}
+.cat-search input::placeholder{color:rgba(246,241,236,.5)}
+.cat-search input:focus-visible{border-color:#ff8a4c;background:rgba(255,255,255,.09)}
+.cat-filters{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.cat-filters button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:rgba(246,241,236,.82);font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s,color .2s}
+.cat-filters button:hover{background:rgba(255,255,255,.09);color:#fff}
+.cat-filters button[aria-pressed="true"]{background:#e2541c;color:#fff}
+.cat-filters button:focus-visible{outline:2px solid #ff8a4c;outline-offset:2px}
+.cat-status{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.06em;color:rgba(246,241,236,.62);font-variant-numeric:tabular-nums}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,224px),1fr));gap:clamp(12px,1.3vw,20px)}
+.cat-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;background:#161210;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cat-card:hover,.cat-card:focus-visible{transform:translateY(-4px);border-color:rgba(255,138,76,.6);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cat-card:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}
+.cat-cover{display:block;aspect-ratio:16/10;background:#1d1714;overflow:hidden}
+.cat-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.cat-card:hover .cat-cover img,.cat-card:focus-visible .cat-cover img{transform:scale(1.05)}
+.cat-meta{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;min-width:0}
+.cat-tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#ff9a63}
+.cat-name{font-weight:700;font-size:clamp(14.5px,1.02vw,16.5px);line-height:1.28;letter-spacing:-.01em;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat-card[hidden]{display:none}
+.cat-empty{margin:26px 0 0;font-size:17px;color:rgba(246,241,236,.72)}
+.cat-empty a{color:#ff9a63;text-decoration:underline}
+@media (max-width:600px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat-meta{padding:10px 10px 12px}.cat-name{font-size:13.5px}.cat-tag{font-size:9.5px}.cat-h{font-size:clamp(38px,12vw,56px)}.cat-search{flex-basis:100%;max-width:none}.cat-filters{max-width:100%;flex-wrap:nowrap}.cat-filters button{padding:0 12px;font-size:13.5px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.cat-card,.cat-cover img,.sky-all{transition:none}}
+
+/* flight landing: catalog takes the place of the route to #auto, sticky scene stays */
+@media (prefers-reduced-motion:no-preference){
+  #auto{display:flow-root}
+  #auto .spreads{margin-top:0;--flight:0px}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* pull the catalog up under the flight backdrop; content starts where the flight ends */
+  .runway.fl-on{margin-bottom:calc(-1 * var(--travel,124svh))}
+  .runway.fl-on + .cat{padding-top:24svh}
+}
+</style>
 </head><body><main>
 <div class="runway" id="top">
 <div class="sky-stage" data-sky-mode="intro">
@@ -66,6 +138,7 @@
         <button class="sky-mode" type="button" data-sky-filter="ai" aria-pressed="false">ИИ и автоматизация</button>
         <button class="sky-mode" type="button" data-sky-filter="video" aria-pressed="false">Видео</button>
       </div>
+      <a class="sky-all" href="#catalog"><span>К работам</span><b data-cat-shown>49</b><span class="sky-all-arr" aria-hidden="true">↓</span></a>
       <a class="sky-btn" href="works.html" data-sky="primary"><span data-sky="primary-txt">Каталог проектов</span><span class="sky-btn-ico" data-sky="primary-ico" aria-hidden="true">↗</span></a>
       <a class="sky-play" href="video/" data-sky="secondary">
         <span class="sky-play-ico" aria-hidden="true">
@@ -109,10 +182,17 @@
           </button>
           <a class="sky-thumb-go" href="superkomanda/" aria-label="Открыть кейс: Суперкоманда"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
         </li>
+        <li class="sky-item">
+          <button class="sky-thumb" type="button" data-index="4" data-cat="video" data-title="Мафия" data-label="Видео · Заказ" data-desc="Интро для игры с говорящим персонажем. От выхода из лифта до первой реплики за 87 секунд." data-href="works.html#wk2-video" data-img="reels/mafia.jpg" aria-pressed="false">
+            <img src="reels/mafia.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <span class="sky-thumb-title">Мафия</span>
+          </button>
+          <a class="sky-thumb-go" href="works.html#wk2-video" aria-label="Открыть кейс: Мафия"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg></a>
+        </li>
       </ul>
       <div class="sky-ctrl">
         <button class="sky-arrow" type="button" data-sky="prev" aria-label="Предыдущий проект"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button>
-        <span class="sky-count" data-sky="count" aria-live="off">01 / 05</span>
+        <span class="sky-count" data-sky="count" aria-live="off">01 / 06</span>
         <button class="sky-arrow" type="button" data-sky="next" aria-label="Следующий проект"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button>
       </div>
     </div>
@@ -120,6 +200,77 @@
 </div>
 
 </div>
+<section class="cat" id="catalog" aria-labelledby="cat-h">
+<header class="cat-head">
+<p class="eyebrow light">Все работы</p>
+<h2 id="cat-h" class="cat-h">Работы <span class="cat-num" data-cat-shown>49</span></h2>
+<p class="cat-lead">Сайты, боты, ИИ-сервисы и видео. Найдите нужное поиском или выберите направление — карточка открывает работу в полном каталоге.</p>
+<div class="cat-bar">
+<div class="cat-search">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="m13 13 4.2 4.2"/></svg>
+<input id="cat-q" type="search" autocomplete="off" placeholder="Название или задача" aria-label="Поиск по работам">
+</div>
+<div class="cat-filters" role="group" aria-label="Направление работ">
+<button type="button" data-cat-filter="all" aria-pressed="true">Все</button>
+<button type="button" data-cat-filter="ai" aria-pressed="false">ИИ и автоматизация</button>
+<button type="button" data-cat-filter="video" aria-pressed="false">Видео</button>
+</div>
+<p class="cat-status" data-cat-status aria-live="polite">Показано 49 из 49 работ</p>
+</div>
+</header>
+<div class="cat-grid" id="cat-grid">
+<a class="cat-card" href="works.html#orbita" data-work-id="orbita" data-cat="ai" data-q="Орбита · ИИ для директора и двух отделов Реклама обещает монтаж за пять дней. По регламенту за это время товар только отгружают. orbita saas b2b мультиагентная система business os"><span class="cat-cover"><img src="media/auto/orbita-1.png" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Орбита · ИИ для директора и двух отделов</span></span></a>
+<a class="cat-card" href="works.html#potok" data-work-id="potok" data-cat="ai" data-q="Поток · закупка на 40 позиций одним заказом Заменить две позиции без остатка и согласовать заказ на сумму выше лимита без пересылки таблиц. potok saas b2b закупки"><span class="cat-cover"><img src="potok/cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Поток · закупка на 40 позиций одним заказом</span></span></a>
+<a class="cat-card is-new" href="works.html#ceny-postavshchika" data-work-id="ceny-postavshchika" data-cat="ai" data-q="Как меняются цены поставщика Закупщик мебельной мастерской сверяет цены материалов вручную. мониторинг закупочных цен поставщика"><span class="cat-cover"><img src="media/auto/ceny-postavshchika-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Как меняются цены поставщика</span></span></a>
+<a class="cat-card" href="works.html#ozon-pribyl" data-work-id="ozon-pribyl" data-cat="ai" data-q="Прибыль магазина на Ozon по неделям Продажи видно в кабинете, а сколько осталось после комиссии, логистики, возвратов и рекламы, непонятно. "><span class="cat-cover"><img src="media/auto/ozon-pribyl-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Прибыль магазина на Ozon по неделям</span></span></a>
+<a class="cat-card" href="works.html#ostatki-obmen" data-work-id="ostatki-obmen" data-cat="ai" data-q="Остатки МойСклад сразу в десяти кабинетах Товар один, а кабинетов на Ozon, Wildberries и Яндекс Маркете десять. Последнюю штуку покупают дважды. "><span class="cat-cover"><img src="media/auto/ostatki-obmen-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Остатки МойСклад сразу в десяти кабинетах</span></span></a>
+<a class="cat-card" href="works.html#otzyvy-marketplejsov" data-work-id="otzyvy-marketplejsov" data-cat="ai" data-q="Отзывы Wildberries и Ozon в одной очереди Отзывы копятся в двух кабинетах, плохие теряются среди хороших и неделями висят без ответа. "><span class="cat-cover"><img src="media/auto/otzyvy-marketplejsov-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Отзывы Wildberries и Ozon в одной очереди</span></span></a>
+<a class="cat-card" href="works.html#sklad-skaner" data-work-id="sklad-skaner" data-cat="ai" data-q="Склад по штрихкодам с телефона Остатки записывают в конце дня, и к утру они уже не сходятся. "><span class="cat-cover"><img src="media/auto/sklad-skaner-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Склад по штрихкодам с телефона</span></span></a>
+<a class="cat-card" href="works.html#avito-v-tablicu" data-work-id="avito-v-tablicu" data-cat="ai" data-q="Заказы и сообщения с Авито в одной таблице Заказы лежат на Авито, учёт в таблице, а сообщения покупателей теряются. "><span class="cat-cover"><img src="media/auto/avito-v-tablicu-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Заказы и сообщения с Авито в одной таблице</span></span></a>
+<a class="cat-card" href="works.html#prajsy-v-katalog" data-work-id="prajsy-v-katalog" data-cat="ai" data-q="Пять прайсов поставщиков в одном каталоге Каждый поставщик присылает свой Excel или CSV, и цены сравнивают руками. "><span class="cat-cover"><img src="media/auto/prajsy-v-katalog-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Пять прайсов поставщиков в одном каталоге</span></span></a>
+<a class="cat-card" href="works.html#competitor-prices" data-work-id="competitor-prices" data-cat="ai" data-q="Цены конкурентов в одной таблице Каждое утро знать, у кого товар дешевле. "><span class="cat-cover"><img src="media/case-ceny.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Цены конкурентов в одной таблице</span></span></a>
+<a class="cat-card is-new" href="works.html#zvonok" data-work-id="zvonok" data-cat="ai" data-q="Из звонка в карточку клиента Менеджеру нужно быстро проверить заказ и срок по записи разговора. разбор звонка звонки"><span class="cat-cover"><img src="media/case-zvonok.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Из звонка в карточку клиента</span></span></a>
+<a class="cat-card" href="works.html#kviz-smeta" data-work-id="kviz-smeta" data-cat="ai" data-q="Расчёт шкафа по размерам Клиент не знает, сколько будет стоить шкаф по своим размерам, а мастер считает каждую заявку вручную. "><span class="cat-cover"><img src="media/auto/kviz-smeta-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Расчёт шкафа по размерам</span></span></a>
+<a class="cat-card" href="works.html#kabinet-zakaza" data-work-id="kabinet-zakaza" data-cat="ai" data-q="Кабинет покупателя Покупатель звонит в магазин, чтобы узнать, где заказ, попросить счёт или повторить покупку. "><span class="cat-cover"><img src="media/auto/kabinet-zakaza-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Кабинет покупателя</span></span></a>
+<a class="cat-card" href="works.html#pisma-v-sdelki" data-work-id="pisma-v-sdelki" data-cat="ai" data-q="Письма клиентов сами становятся сделками Заявки приходят на почту, и менеджер переносит их в Битрикс24 руками. "><span class="cat-cover"><img src="media/auto/pisma-v-sdelki-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Письма клиентов сами становятся сделками</span></span></a>
+<a class="cat-card" href="works.html#zayavka-ne-teryaetsya" data-work-id="zayavka-ne-teryaetsya" data-cat="ai" data-q="Заявка в Битрикс24 не остаётся без ответа Заявка приходит, менеджер занят, и о ней вспоминают, когда клиент уже ушёл. "><span class="cat-cover"><img src="media/auto/zayavka-ne-teryaetsya-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Заявка в Битрикс24 не остаётся без ответа</span></span></a>
+<a class="cat-card" href="works.html#sajt-i-1s" data-work-id="sajt-i-1s" data-cat="ai" data-q="Обмен сайта с 1С без двойных заказов Заказы с сайта перебивают в 1С вручную, а цены и остатки на сайте отстают. "><span class="cat-cover"><img src="media/auto/sajt-i-1s-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Обмен сайта с 1С без двойных заказов</span></span></a>
+<a class="cat-card" href="works.html#magazin-kraski" data-work-id="magazin-kraski" data-cat="ai" data-q="Магазин краски с расчётом банок и счётом Покупатель выбирает цвет, но не знает, сколько брать, а компании нужен счёт. "><span class="cat-cover"><img src="media/auto/magazin-kraski-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Магазин краски с расчётом банок и счётом</span></span></a>
+<a class="cat-card" href="works.html#amocrm" data-work-id="amocrm" data-cat="ai" data-q="Заявки с сайта сами попадают в amoCRM Не переносить заявки в CRM руками и не терять их. "><span class="cat-cover"><img src="media/case-amocrm.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Заявки с сайта сами попадают в amoCRM</span></span></a>
+<a class="cat-card is-new" href="works.html#excel-crm" data-work-id="excel-crm" data-cat="ai" data-q="Excel в мини-CRM без дублей В таблице 14 строк с контактами: телефоны записаны по-разному, а у двух разных людей один номер. импорт excel в crm"><span class="cat-cover"><img src="media/case-excel-crm.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Excel в мини-CRM без дублей</span></span></a>
+<a class="cat-card is-new" href="works.html#bot-kursa" data-work-id="bot-kursa" data-cat="ai" data-q="Бот открывает уроки по расписанию Автору курса нужно выдавать уроки по одному после оплаты. бот курса оплата уроков"><span class="cat-cover"><img src="media/auto/bot-kursa-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Бот открывает уроки по расписанию</span></span></a>
+<a class="cat-card" href="works.html#podderzhka-dialog" data-work-id="podderzhka-dialog" data-cat="ai" data-q="Бот передаёт разговор оператору Покупатель пишет в чат магазина, а оператор вручную отвечает на одинаковые вопросы и не видит, кому нужен человек. "><span class="cat-cover"><img src="media/auto/podderzhka-dialog-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Бот передаёт разговор оператору</span></span></a>
+<a class="cat-card" href="works.html#dostup-v-kanal" data-work-id="dostup-v-kanal" data-cat="ai" data-q="Бот продаёт доступ в закрытый канал Оплаты проверяют вручную, а тех, у кого закончился срок, забывают убрать из канала. "><span class="cat-cover"><img src="media/auto/dostup-v-kanal-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Бот продаёт доступ в закрытый канал</span></span></a>
+<a class="cat-card" href="works.html#razbor-zayavok-ii" data-work-id="razbor-zayavok-ii" data-cat="ai" data-q="ИИ разбирает заявки на ремонт Клиенты пишут как удобно, и диспетчер сам ищет в тексте телефон, технику и поломку. "><span class="cat-cover"><img src="media/auto/razbor-zayavok-ii-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">ИИ разбирает заявки на ремонт</span></span></a>
+<a class="cat-card" href="works.html#zapis-k-masteru" data-work-id="zapis-k-masteru" data-cat="ai" data-q="Бот записывает клиентов в салон и ночью Клиенты пишут вечером и ночью, утром администратор отвечает, а человек уже записался в другое место. "><span class="cat-cover"><img src="media/auto/zapis-k-masteru-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Бот записывает клиентов в салон и ночью</span></span></a>
+<a class="cat-card" href="works.html#baza-znanij" data-work-id="baza-znanij" data-cat="ai" data-q="ИИ отвечает сотрудникам по документам Сотрудники спрашивают одно и то же, а нужный пункт лежит в одном из двенадцати документов. "><span class="cat-cover"><img src="media/auto/baza-znanij-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">ИИ отвечает сотрудникам по документам</span></span></a>
+<a class="cat-card" href="works.html#kofe-k-vremeni" data-work-id="kofe-k-vremeni" data-cat="ai" data-q="Заказ кофе к нужному времени в Telegram Утром очередь, гости уходят, а бариста не знает, сколько заказов придёт через десять минут. "><span class="cat-cover"><img src="media/auto/kofe-k-vremeni-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Заказ кофе к нужному времени в Telegram</span></span></a>
+<a class="cat-card" href="works.html#otchet-utrom" data-work-id="otchet-utrom" data-cat="ai" data-q="Утренний отчёт директору в Telegram Чтобы узнать вчерашнюю выручку, директор собирает цифры из касс, 1С и доставки. "><span class="cat-cover"><img src="media/auto/otchet-utrom-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Утренний отчёт директору в Telegram</span></span></a>
+<a class="cat-card" href="works.html#print-bot" data-work-id="print-bot" data-cat="ai" data-q="Бот принимает заказы типографии ночью Не терять клиентов, которые пишут после закрытия. "><span class="cat-cover"><img src="media/case-bot.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Бот принимает заказы типографии ночью</span></span></a>
+<a class="cat-card is-new" href="works.html#otchet-stroy" data-work-id="otchet-stroy" data-cat="ai" data-q="Отчёты со стройки в одном PDF Прораб пишет отчёты в общий чат, а руководителю к концу недели нужна сводка по объекту. стройка отчеты со стройки"><span class="cat-cover"><img src="media/case-otchet-stroy.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Отчёты со стройки в одном PDF</span></span></a>
+<a class="cat-card is-new" href="works.html#tabel-smen" data-work-id="tabel-smen" data-cat="ai" data-q="Табель и оплата ночных смен Управляющей пекарни нужно сверить часы перед выплатой. табель смены зарплата"><span class="cat-cover"><img src="media/case-tabel-smen.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Табель и оплата ночных смен</span></span></a>
+<a class="cat-card" href="works.html#sverka-oplat" data-work-id="sverka-oplat" data-cat="ai" data-q="Сверка оплат ЮKassa с заказами Деньги пришли, а заказ висит неоплаченным. Или заказ отправили, а платежа нет. "><span class="cat-cover"><img src="media/auto/sverka-oplat-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Сверка оплат ЮKassa с заказами</span></span></a>
+<a class="cat-card" href="works.html#dolgi-napominaniya" data-work-id="dolgi-napominaniya" data-cat="ai" data-q="Напоминания о неоплаченных счетах Бухгалтер помнит о крупных долгах, а про остальные клиентам не пишет никто. "><span class="cat-cover"><img src="media/auto/dolgi-napominaniya-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Напоминания о неоплаченных счетах</span></span></a>
+<a class="cat-card" href="works.html#dogovor-schet-akt" data-work-id="dogovor-schet-akt" data-cat="ai" data-q="Договор, счёт и акт из одной строки таблицы На каждую сделку заново заполняют договор, счёт и акт, и в реквизитах появляются ошибки. "><span class="cat-cover"><img src="media/auto/dogovor-schet-akt-cover.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Договор, счёт и акт из одной строки таблицы</span></span></a>
+<a class="cat-card" href="works.html#bank-match" data-work-id="bank-match" data-cat="ai" data-q="Сверка счетов 1С с выпиской банка Узнать, кто оплатил счета, без ручной проверки выписки. "><span class="cat-cover"><img src="media/case-sverka.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация</span><span class="cat-title">Сверка счетов 1С с выпиской банка</span></span></a>
+<a class="cat-card is-new" href="works.html#nakladnye" data-work-id="nakladnye" data-cat="ai" data-q="Сверка накладных со скана Накладные перебивают в таблицу вручную, а ошибку в сумме замечают уже после проведения. сверка накладных"><span class="cat-cover"><img src="media/case-nakladnye.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Сверка накладных со скана</span></span></a>
+<a class="cat-card is-new" href="works.html#soglasovanie" data-work-id="soglasovanie" data-cat="ai" data-q="Согласование счетов по лимиту Счета теряются в переписке, а решение зависит от суммы: до 100 000 ₽ хватает руководителя отдела. согласование счетов"><span class="cat-cover"><img src="media/case-soglasovanie.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Автоматизация · Новое</span><span class="cat-title">Согласование счетов по лимиту</span></span></a>
+<a class="cat-card" href="works.html#superkomanda" data-work-id="superkomanda" data-cat="video" data-q="Суперкоманда · новогодний ИИ-мультфильм Превратить семейный сценарий в десятиминутную новогоднюю сказку с пятью героями. мультфильм мультик ии видео анимация нейросети"><span class="cat-cover"><img src="superkomanda/poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Видео</span><span class="cat-title">Суперкоманда · новогодний ИИ-мультфильм</span></span></a>
+<a class="cat-card" href="works.html#wk2-video" data-work-id="wk2-video" data-cat="video" data-q="Мафия · ИИ-интро с говорящим персонажем Начать игру в мафию с короткого фильма, где таинственный персонаж читает монолог по сценарию клиентки. "><span class="cat-cover"><img src="media/mafia.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Видео</span><span class="cat-title">Мафия · ИИ-интро с говорящим персонажем</span></span></a>
+<a class="cat-card" href="works.html#shorts" data-work-id="shorts" data-cat="video" data-q="Рилсы из длинного видео Сделать из длинной горизонтальной записи короткие ролики для ленты. рилсы психолог юрист подкаст короткие видео"><span class="cat-cover"><img src="media/psiholog.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Видео</span><span class="cat-title">Рилсы из длинного видео</span></span></a>
+<a class="cat-card" href="works.html#avatars" data-work-id="avatars" data-cat="video" data-q="ИИ-ведущие для обучения и соцсетей Три формата с виртуальными ведущими. Сценарии написаны для демонстрации. ИИ аватар нейроведущий обучение reels эксперт инструктаж озвучка"><span class="cat-cover"><img src="media/urok.jpg" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Видео</span><span class="cat-title">ИИ-ведущие для обучения и соцсетей</span></span></a>
+<a class="cat-card is-new" href="works.html#reel-minutka" data-work-id="reel-minutka" data-cat="video" data-q="Ролик товара «Минутка» Ролик товара «Минутка», 16 секунд. Анимированный концепт настольного таймера, синтезированная озвучка. минутка предметный ролик таймер"><span class="cat-cover"><img src="reels/minutka.jpg" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Видео · Новое</span><span class="cat-title">Ролик товара «Минутка»</span></span></a>
+<a class="cat-card is-new" href="works.html#reel-polnoch" data-work-id="reel-polnoch" data-cat="video" data-q="«Ночная смена» «Ночная смена», 35 секунд. Как вычесть перерыв и получить 4 080 ₽ за смену по условной ставке. ночная смена полночь инфографика"><span class="cat-cover"><img src="reels/polnoch.jpg" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Видео · Новое</span><span class="cat-title">«Ночная смена»</span></span></a>
+<a class="cat-card is-new" href="works.html#raskroy" data-work-id="raskroy" data-cat="sites" data-q="Калькулятор раскроя и смета в PDF Мастерской нужно оценить партию табличек и объяснить заказчику цену. раскрой резка смета калькулятор"><span class="cat-cover"><img src="media/case-raskroy.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Сайт · Новое</span><span class="cat-title">Калькулятор раскроя и смета в PDF</span></span></a>
+<a class="cat-card is-new" href="works.html#karta-tc" data-work-id="karta-tc" data-cat="sites" data-q="План торгового центра из Excel Показать покупателю свободные помещения и лоты с арендаторами. карта тц аренда помещений"><span class="cat-cover"><img src="media/case-karta-tc.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Сайт · Новое</span><span class="cat-title">План торгового центра из Excel</span></span></a>
+<a class="cat-card" href="works.html#gloss" data-work-id="gloss" data-cat="sites" data-q="Глянец · запись в студию детейлинга Помочь водителю выбрать уход за машиной без звонка в студию. "><span class="cat-cover"><img src="gloss/clean.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Сайт</span><span class="cat-title">Глянец · запись в студию детейлинга</span></span></a>
+<a class="cat-card" href="works.html#teplo" data-work-id="teplo" data-cat="sites" data-q="Тёплый контур · сайт с расчётом цены загородного дома Показать, чем тёплый дом отличается от обычного и сколько он стоит. "><span class="cat-cover"><img src="media/case-teplo.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Сайт</span><span class="cat-title">Тёплый контур · сайт с расчётом цены загородного дома</span></span></a>
+<a class="cat-card" href="works.html#krug" data-work-id="krug" data-cat="sites" data-q="Круг · сайт гончарной мастерской, где гость лепит вазу сам Дать гостю попробовать занятие до записи. "><span class="cat-cover"><img src="media/case-krug.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Сайт</span><span class="cat-title">Круг · сайт гончарной мастерской, где гость лепит вазу сам</span></span></a>
+<a class="cat-card" href="works.html#transport" data-work-id="transport" data-cat="sites" data-q="Сайт грузоперевозчика на WordPress Называть цену перевозки сразу на сайте. "><span class="cat-cover"><img src="media/case-gruz.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Сайт</span><span class="cat-title">Сайт грузоперевозчика на WordPress</span></span></a>
+<a class="cat-card" href="works.html#dating" data-work-id="dating" data-cat="mini" data-q="Мини-апп знакомств в Telegram Анкеты, лайки и взаимная симпатия. Контакт открывается, когда понравились друг другу. "><span class="cat-cover"><img src="media/mini-1.webp" alt="" loading="lazy" decoding="async"></span><span class="cat-meta"><span class="cat-tag">Мини-апп</span><span class="cat-title">Мини-апп знакомств в Telegram</span></span></a>
+</div>
+<p class="cat-empty" data-cat-empty hidden>Ничего не нашлось. <a href="works.html">Открыть весь каталог</a></p>
+</section>
 <section id="auto" class="story intro-wrap" aria-labelledby="auto-h">
 <h2 id="auto-h" class="case-sr">Попробуйте сами. Демо на тестовых данных</h2>
 <div class="spreads">
@@ -392,4 +543,5 @@
 <script src="story.js?v=2"></script>
 <script src="stage.js?v=5"></script>
 <script src="v2/flight.js?v=4"></script>
+<script src="js/finder34.js?v=home49"></script>
 </body></html>
