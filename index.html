@@ -89,11 +89,7 @@
   #auto{display:flow-root}
   #auto .spreads{margin-top:0;--flight:0px}
 }
-@media (prefers-reduced-motion:no-preference){
-  /* pull the catalog up under the flight backdrop; content starts where the flight ends */
-  .runway.fl-on{margin-bottom:calc(-1 * var(--travel,124svh))}
-  .runway.fl-on + .cat{padding-top:24svh}
-}
+/* Keep the catalog anchor at the end of the flight defined in v2/flight.css. */
 </style>
 </head><body><main>
 <div class="runway" id="top">
